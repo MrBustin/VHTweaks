@@ -3,7 +3,7 @@ package xyz.iwolfking.woldsvaults.network.message;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
-import xyz.iwolfking.woldsvaults.api.extension.PlayerCustomisationStationContainerExtension;
+import xyz.iwolfking.woldsvaults.world.data.DiscoveredCapesData;
 
 import javax.annotation.Nullable;
 import java.util.function.Supplier;
@@ -31,8 +31,13 @@ public record SelectCapeMessage(@Nullable String capeId, boolean enabled) {
                 return;
             }
 
-            if (player.containerMenu instanceof PlayerCustomisationStationContainerExtension extension) {
-                extension.woldsvaults$applyCapeSelection(player, message.capeId, message.enabled);
+            DiscoveredCapesData data = DiscoveredCapesData.get(player.getLevel());
+            if (message.capeId == null || message.capeId.isEmpty()) {
+                data.setSelectedCape(player.getUUID(), null);
+                data.setCapeEnabled(player.getUUID(), false);
+            } else if (data.hasDiscoveredCape(player.getUUID(), message.capeId)) {
+                data.setSelectedCape(player.getUUID(), message.capeId);
+                data.setCapeEnabled(player.getUUID(), message.enabled);
             }
         });
         context.setPacketHandled(true);

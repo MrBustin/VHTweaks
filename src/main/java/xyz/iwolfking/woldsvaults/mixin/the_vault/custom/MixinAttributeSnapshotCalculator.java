@@ -18,7 +18,7 @@ public class MixinAttributeSnapshotCalculator {
         float thornsScaling = snapshot.getAttributeValue(ModGearAttributes.THORNS_ADAPTATION, VaultGearAttributeTypeMerger.floatSum());
         if (thornsScaling > 0) {
             double attackDamage = AttackDamageHelper.getAttackDamage(player, snapshot);
-            snapshot.addAttributeValue(iskallia.vault.init.ModGearAttributes.THORNS_DAMAGE_FLAT, (float) (attackDamage * thornsScaling));
+            snapshot.addAttributeValue("woldsvaults:thorns_scaling", iskallia.vault.init.ModGearAttributes.THORNS_DAMAGE_FLAT, (float) (attackDamage * thornsScaling));
         }
     }
 }

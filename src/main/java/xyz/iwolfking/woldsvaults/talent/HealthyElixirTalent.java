@@ -3,7 +3,6 @@ package xyz.iwolfking.woldsvaults.talent;
 import com.google.gson.JsonObject;
 import iskallia.vault.core.data.adapter.Adapters;
 import iskallia.vault.core.net.BitBuffer;
-import iskallia.vault.item.bottle.BottleItem;
 import iskallia.vault.skill.base.LearnableSkill;
 import iskallia.vault.skill.base.Skill;
 import iskallia.vault.skill.tree.TalentTree;
@@ -40,15 +39,13 @@ public class HealthyElixirTalent extends LearnableSkill {
             TalentTree tree = PlayerTalentsData.get(player.getServer()).getTalents(player);
 
             for (HealthyElixirTalent talent : tree.getAll(HealthyElixirTalent.class, Skill::isUnlocked)) {
-                if(data.getType().isPresent()) {
-                    BottleItem.Type type = data.getType().get();
-                    switch (type) {
-                        case VIAL -> player.heal(player.getMaxHealth() * (talent.getAdditionalMaxHealthHealed() * 0.5F));
-                        case POTION -> player.heal(player.getMaxHealth() * (talent.getAdditionalMaxHealthHealed() * 0.75F));
-                        case MIXTURE -> player.heal(player.getMaxHealth() * (talent.getAdditionalMaxHealthHealed()));
-                        case BREW -> player.heal(player.getMaxHealth() * (talent.getAdditionalMaxHealthHealed() * 1.5F));
-                    }
-                }
+                float multiplier = switch (data.getTierIndex()) {
+                    case 0 -> 0.5F;
+                    case 1 -> 0.75F;
+                    case 2 -> 1.0F;
+                    default -> 1.5F;
+                };
+                player.heal(player.getMaxHealth() * talent.getAdditionalMaxHealthHealed() * multiplier);
             }
         }
     }

@@ -1,14 +1,13 @@
 package xyz.iwolfking.woldsvaults.events.vault;
 
 import iskallia.vault.core.event.Event;
-import iskallia.vault.item.bottle.BottleEffect;
-import iskallia.vault.item.bottle.BottleItem;
+
+import iskallia.vault.item.bottle.PotionTiers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import java.util.Optional;
 
 public class UsedVaultBottleEvent extends Event<UsedVaultBottleEvent, UsedVaultBottleEvent.Data> {
     public UsedVaultBottleEvent() {
@@ -22,27 +21,27 @@ public class UsedVaultBottleEvent extends Event<UsedVaultBottleEvent, UsedVaultB
         return new UsedVaultBottleEvent(this);
     }
 
-    public Data invoke(Level world, BlockPos pos, ServerPlayer player, ItemStack bottleStack, BottleEffect effect, BottleItem.Type bottleType) {
-        return this.invoke(new Data(world, pos, player, bottleStack, effect, bottleType));
+    public Data invoke(Level world, BlockPos pos, ServerPlayer player, ItemStack bottleStack) {
+        return this.invoke(new Data(world, pos, player, bottleStack));
     }
 
     public static class Data {
         private final Level world;
         private final BlockPos pos;
         private final ItemStack bottleStack;
-        private BottleEffect effect;
-        private final BottleItem.Type type;
+
+        private final int tierIndex;
         private final ServerPlayer player;
         private boolean cancelled = false;
         private boolean consumeCharge = true;
 
-        public Data(Level world, BlockPos pos, ServerPlayer player, ItemStack bottleStack, BottleEffect effect, BottleItem.Type bottleType) {
+        public Data(Level world, BlockPos pos, ServerPlayer player, ItemStack bottleStack) {
             this.world = world;
             this.pos = pos;
             this.player = player;
             this.bottleStack = bottleStack;
-            this.effect = effect;
-            this.type = bottleType;
+
+            this.tierIndex = PotionTiers.tierIndexOf(player);
         }
 
         public Level getWorld() {
@@ -57,16 +56,8 @@ public class UsedVaultBottleEvent extends Event<UsedVaultBottleEvent, UsedVaultB
             return this.bottleStack;
         }
 
-        public Optional<BottleEffect> getEffect() {
-            return Optional.ofNullable(effect);
-        }
-
-        public void setEffect(BottleEffect effect) {
-             this.effect = effect;
-        }
-
-        public Optional<BottleItem.Type> getType() {
-            return Optional.ofNullable(type);
+        public int getTierIndex() {
+            return tierIndex;
         }
 
         public ServerPlayer getDrinker() {

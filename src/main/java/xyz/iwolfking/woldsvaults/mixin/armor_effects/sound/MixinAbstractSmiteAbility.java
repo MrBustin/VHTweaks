@@ -15,7 +15,7 @@ import xyz.iwolfking.woldsvaults.util.SoundChoice;
 
 @Mixin(AbstractSmiteAbility.class)
 public abstract class MixinAbstractSmiteAbility {
-    @Redirect(method = {"strike", "castExtraBolt"}, at = @At(value = "INVOKE",
+    @Redirect(method = {"strike", "castTwinThunderEchoBolt"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V", ordinal = 1))
     private void woldsvaults$archonBoltSound(Level level, Player excluded, double x, double y, double z,
                                            SoundEvent event, SoundSource source, float volume, float pitch,

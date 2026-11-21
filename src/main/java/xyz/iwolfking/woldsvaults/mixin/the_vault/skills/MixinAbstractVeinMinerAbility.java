@@ -34,6 +34,7 @@ public abstract class MixinAbstractVeinMinerAbility extends HoldAbility implemen
 
     @Inject(method = "<init>*", at = @At("TAIL"))
     public void replaceHandlerInstance(CallbackInfo ci) {
+        if (!((Object) this instanceof xyz.iwolfking.woldsvaults.abilities.VeinMinerChainAbility)) return;
         blockBreakHandler = new ChainBreakHandler() {
             @Override
             protected int getBlockLimit(Player player) {

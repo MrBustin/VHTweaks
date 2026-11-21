@@ -58,6 +58,7 @@ import net.minecraftforge.network.PacketDistributor;
 import vazkii.quark.content.mobs.entity.Wraith;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.util.ObjectiveHelper;
+import xyz.iwolfking.woldsvaults.api.util.HauntedBrazierState;
 
 import java.util.*;
 
@@ -77,9 +78,9 @@ public class HauntedBraziersObjective extends MonolithObjective {
         this.set(TARGET, target);
         this.set(BASE_TARGET, target);
         this.set(OBJECTIVE_PROBABILITY, objectiveProbability);
-        this.set(STACK_MODIFIER_POOL, stackModifierPool);
-        this.set(OVER_STACK_MODIFIER_POOL, overStackModifierPool);
-        this.set(OVER_STACK_LOOT_TABLE, lootTable);
+        this.set(LEGACY_STACK_MODIFIER_POOL, stackModifierPool);
+        this.set(LEGACY_OVER_STACK_MODIFIER_POOL, overStackModifierPool);
+        this.set(LEGACY_OVER_STACK_LOOT_TABLE, lootTable);
     }
 
     public static HauntedBraziersObjective of(int target, float objectiveProbability, ResourceLocation stackModifierPool, ResourceLocation overStackModifierPool, ResourceLocation overStackLootTable) {
@@ -134,7 +135,7 @@ public class HauntedBraziersObjective extends MonolithObjective {
                         }
 
                         if (overStacking) {
-                            LootTableKey table = VaultRegistry.LOOT_TABLE.getKey(this.get(OVER_STACK_LOOT_TABLE));
+                            LootTableKey table = VaultRegistry.LOOT_TABLE.getKey(this.get(LEGACY_OVER_STACK_LOOT_TABLE));
                             if (table == null) {
                                 return;
                             }
@@ -160,8 +161,8 @@ public class HauntedBraziersObjective extends MonolithObjective {
                         }
 
                         if (data.getWorld().getBlockEntity(pos) instanceof MonolithTileEntity tile) {
-                            if (!tile.getModifiers().isEmpty()) {
-                                Iterator<Map.Entry<ResourceLocation, Integer>> it = tile.getModifiers().entrySet().iterator();
+                            if (!HauntedBrazierState.of(tile).getModifiers().isEmpty()) {
+                                Iterator<Map.Entry<ResourceLocation, Integer>> it = HauntedBrazierState.of(tile).getModifiers().entrySet().iterator();
                                 TextComponent suffix = new TextComponent("");
 
                                 while(it.hasNext()) {
@@ -174,13 +175,13 @@ public class HauntedBraziersObjective extends MonolithObjective {
                                 }
 
                                 TextComponent text = new TextComponent("");
-                                if (!tile.getModifiers().isEmpty()) {
+                                if (!HauntedBrazierState.of(tile).getModifiers().isEmpty()) {
                                     text.append(data.getPlayer().getDisplayName()).append((new TextComponent(" added ")).withStyle(ChatFormatting.GRAY)).append(suffix).append((new TextComponent(".")).withStyle(ChatFormatting.GRAY));
                                 }
 
                                 ChunkRandom random = ChunkRandom.any();
                                 random.setBlockSeed(vault.get(Vault.SEED), data.getPos(), 90039737L);
-                                tile.getModifiers().forEach((modifierx, count) ->
+                                HauntedBrazierState.of(tile).getModifiers().forEach((modifierx, count) ->
                                     vault.get(Vault.MODIFIERS).addModifier(VaultModifierRegistry.get(modifierx), count, true, random));
                                 vault.get(Vault.LISTENERS).getAll().forEach(listener ->
                                     listener.getPlayer().ifPresent((other) -> {
@@ -197,21 +198,21 @@ public class HauntedBraziersObjective extends MonolithObjective {
         });
         CommonEvents.MONOLITH_UPDATE.register(this, (data) -> {
             if (data.getWorld() == world) {
-                if (!data.getEntity().isGenerated() || data.getEntity().isOverStacking() != this.get(COUNT) >= this.get(TARGET) && data.getState().getValue(MonolithBlock.STATE) == MonolithBlock.State.EXTINGUISHED) {
-                    data.getEntity().setOverStacking(this.get(COUNT) >= this.get(TARGET));
-                    if (data.getEntity().isOverStacking()) {
-                        data.getEntity().removeModifiers();
+                if (!HauntedBrazierState.of(data.getEntity()).isGenerated() || HauntedBrazierState.of(data.getEntity()).isOverStacking() != this.get(COUNT) >= this.get(TARGET) && data.getState().getValue(MonolithBlock.STATE) == MonolithBlock.State.EXTINGUISHED) {
+                    HauntedBrazierState.of(data.getEntity()).setOverStacking(this.get(COUNT) >= this.get(TARGET));
+                    if (HauntedBrazierState.of(data.getEntity()).isOverStacking()) {
+                        HauntedBrazierState.of(data.getEntity()).removeModifiers();
                     }
 
-                    ResourceLocation pool = data.getEntity().isOverStacking() ? this.get(OVER_STACK_MODIFIER_POOL) : this.get(STACK_MODIFIER_POOL);
+                    ResourceLocation pool = HauntedBrazierState.of(data.getEntity()).isOverStacking() ? this.get(LEGACY_OVER_STACK_MODIFIER_POOL) : this.get(LEGACY_STACK_MODIFIER_POOL);
                     if (pool != null) {
                         int level = vault.get(Vault.LEVEL).getOr(VaultLevel.VALUE, 0);
                         ChunkRandom random = ChunkRandom.any();
                         random.setBlockSeed(vault.get(Vault.SEED), data.getPos(), 90039737L);
-                        ModConfigs.VAULT_MODIFIER_POOLS.getRandom(pool, level, random).forEach(data.getEntity()::addModifier);
+                        ModConfigs.VAULT_MODIFIER_POOLS.getRandom(pool, level, random).forEach(HauntedBrazierState.of(data.getEntity())::addModifier);
                     }
 
-                    data.getEntity().setGenerated(true);
+                    HauntedBrazierState.of(data.getEntity()).setGenerated(true);
                 }
             }
         });
@@ -247,7 +248,6 @@ public class HauntedBraziersObjective extends MonolithObjective {
         }
     }
 
-    @Override
     protected void playActivationEffects(VirtualWorld world, BlockPos pos, boolean overStacking) {
         if (overStacking) {
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, world.getBlockState(pos));

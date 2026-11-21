@@ -2,19 +2,12 @@ package xyz.iwolfking.woldsvaults.mixin.the_vault.custom;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.core.event.CommonEvents;
-import iskallia.vault.core.event.common.EntityChainAttackedEvent;
 import iskallia.vault.core.event.common.EntityDamageBlockEvent;
 import iskallia.vault.core.event.common.EntityStunnedEvent;
 import iskallia.vault.event.ActiveFlags;
 import iskallia.vault.event.GearAttributeEvents;
-import iskallia.vault.event.PlayerActiveFlags;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
-import iskallia.vault.gear.data.VaultGearData;
-import iskallia.vault.gear.item.VaultGearItem;
-import iskallia.vault.init.ModDynamicModels;
 import iskallia.vault.init.ModGearAttributes;
-import iskallia.vault.init.ModNetwork;
-import iskallia.vault.network.message.ChainingParticleMessage;
 import iskallia.vault.snapshot.AttributeSnapshot;
 import iskallia.vault.snapshot.AttributeSnapshotHelper;
 import iskallia.vault.util.EffectInstances;
@@ -25,23 +18,15 @@ import iskallia.vault.util.calc.BlockChanceHelper;
 import iskallia.vault.util.calc.EffectDurationHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -53,80 +38,49 @@ import xyz.iwolfking.woldsvaults.init.ModSounds;
 import xyz.iwolfking.woldsvaults.mixin.LivingEntityAccessor;
 import xyz.iwolfking.woldsvaults.talent.VoltaicDistanceTalent;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
 
 @Mixin (value = GearAttributeEvents.class, remap = false)
 public class MixinGearAttributeEvents {
 
-    /**
-     * @author aida
-     * @reason safer spaces + block w/o shield
-     */
-    @SubscribeEvent
-    @Overwrite
-    public static void blockAttack(LivingAttackEvent event) {
+    // Leave VH4's normal/half-block dispatch intact; Safer Spaces is a separate full-hit ward.
+    @Inject(method = "blockAttack", at = @At("HEAD"), cancellable = true)
+    private static void blockWithSaferSpaces(LivingAttackEvent event, CallbackInfo ci) {
         LivingEntity attacked = event.getEntityLiving();
-        DamageSource damageSource = event.getSource();
-        if (VesselMechanicDamageSource.isUnreducible(damageSource)) return;
-        if (!attacked.getLevel().isClientSide() && !damageSource.isBypassInvul()) {
-            float blockChance = 0.0f;
-            if (AttributeSnapshotHelper.canHaveSnapshot(attacked))
-                blockChance = BlockChanceHelper.getBlockChance(attacked);
+        DamageSource source = event.getSource();
+        if (attacked.getLevel().isClientSide() || source.isBypassInvul()
+                || VesselMechanicDamageSource.isUnreducible(source) || !attacked.hasEffect(ModEffects.SAFER_SPACE)) return;
 
-            if (attacked.hasEffect(ModEffects.SAFER_SPACE)) {
-                MobEffectInstance currentSpace = attacked.getEffect(ModEffects.SAFER_SPACE);
-                int currentAmp = currentSpace.getAmplifier();
-                if (currentAmp >= 255)
-                    CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(true, damageSource, attacked));
-                else {
-                    event.setCanceled(true);
-                    ((LivingEntityAccessor)attacked).setLastHurt(6.9f*currentAmp);
-                    attacked.invulnerableTime = attacked.invulnerableDuration;
-
-                    CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(false, damageSource, attacked));
-                    int unsafeDuration = (int) (200*(1.0f-blockChance));
-                    int safeDuration = currentSpace.getDuration();
-
-                    attacked.removeEffect(ModEffects.SAFER_SPACE);
-                    if(currentAmp > 0)
-                        attacked.addEffect(new MobEffectInstance(ModEffects.SAFER_SPACE, safeDuration+unsafeDuration, currentAmp-1, true, true, true));
-                    attacked.addEffect(new MobEffectInstance(ModEffects.SAFER_SPACE, unsafeDuration, 255, true, false, false));
-
-                    if(attacked instanceof Player player)
-                        player.playNotifySound(ModSounds.SAFERSPACES_PROC, SoundSource.PLAYERS, 0.4f, 1.0f);
-                    attacked.playSound(ModSounds.SAFERSPACES_PROC, 0.4f, 1.0f);
-                }
-            }
-            else if (!damageSource.isFall() && AttributeSnapshotHelper.canHaveSnapshot(attacked)) {
-                if (!Entropy.canExecute(attacked, Entropy.Stat.BLOCK, blockChance)) {
-                    CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(true, damageSource, attacked));
-                } else {
-                    event.setCanceled(true);
-                    CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(false, damageSource, attacked));
-
-                    ItemStack mainHandStack = attacked.getItemInHand(InteractionHand.MAIN_HAND);
-                    ItemStack offHandStack = attacked.getItemInHand(InteractionHand.OFF_HAND);
-                    ItemStack shieldStack = mainHandStack.getItem() instanceof ShieldItem
-                            ? mainHandStack
-                            : (offHandStack.getItem() instanceof ShieldItem ? offHandStack : null);
-                    if (shieldStack != null && shieldStack.getItem() instanceof VaultGearItem) {
-                        VaultGearData gearData = VaultGearData.read(shieldStack);
-                        gearData.getFirstValue(ModGearAttributes.GEAR_MODEL)
-                                .flatMap(ModDynamicModels.Shields.REGISTRY::get)
-                                .ifPresent(shieldModel -> shieldModel.onBlocked(attacked, damageSource));
-                    }
-
-                    attacked.getLevel().broadcastEntityEvent(attacked, (byte) 29);
-                    if (attacked instanceof Player player) {
-                        BlockChanceHelper.setPlayerBlocking(player);
-                    }
-                }
-            }
+        MobEffectInstance ward = attacked.getEffect(ModEffects.SAFER_SPACE);
+        int amplifier = ward.getAmplifier();
+        if (amplifier >= 255) {
+            CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(true, source, attacked));
+        } else {
+            float blockChance = AttributeSnapshotHelper.canHaveSnapshot(attacked) ? BlockChanceHelper.getBlockChance(attacked) : 0.0F;
+            event.setCanceled(true);
+            ((LivingEntityAccessor) attacked).setLastHurt(6.9F * amplifier);
+            attacked.invulnerableTime = attacked.invulnerableDuration;
+            CommonEvents.ENTITY_DAMAGE_BLOCK.invoke(new EntityDamageBlockEvent.Data(false, source, attacked));
+            int unsafeDuration = (int) (200 * (1.0F - blockChance));
+            attacked.removeEffect(ModEffects.SAFER_SPACE);
+            if (amplifier > 0) attacked.addEffect(new MobEffectInstance(ModEffects.SAFER_SPACE, ward.getDuration() + unsafeDuration, amplifier - 1, true, true, true));
+            attacked.addEffect(new MobEffectInstance(ModEffects.SAFER_SPACE, unsafeDuration, 255, true, false, false));
+            if (attacked instanceof Player player) player.playNotifySound(ModSounds.SAFERSPACES_PROC, SoundSource.PLAYERS, 0.4F, 1.0F);
+            attacked.playSound(ModSounds.SAFERSPACES_PROC, 0.4F, 1.0F);
         }
+        ci.cancel();
     }
 
+    @Inject(method = "rollAndPlayBlock", at = @At("HEAD"), cancellable = true)
+    private static void skipBlockDuringSaferSpaces(LivingEntity attacked, DamageSource source,
+                                                  org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        if (attacked.hasEffect(ModEffects.SAFER_SPACE)) cir.setReturnValue(false);
+    }
+
+    @com.llamalad7.mixinextras.injector.ModifyExpressionValue(method = "rollAndPlayBlock",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z", remap = true))
+    private static boolean allowShieldlessBlocking(boolean empty) {
+        return false;
+    }
 
     /**
      * @author aida
@@ -180,7 +134,7 @@ public class MixinGearAttributeEvents {
     }
 
     @Redirect(
-            method = "lambda$triggerKnockbackAttack$16",
+            method = "lambda$triggerKnockbackAttack$11",
             at = @At(
                     value = "INVOKE",
                     target = "Liskallia/vault/util/EntityHelper;knockbackIgnoreResist(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/LivingEntity;F)V"
@@ -191,7 +145,7 @@ public class MixinGearAttributeEvents {
         EntityHelper.knockbackIgnoreResist(target, attacker, strength + distanceIncrease);
     }
 
-    @Redirect(method = "lambda$triggerEffectCloudsActive$18", at = @At(value = "INVOKE", target = "Liskallia/vault/util/Entropy;canExecute(Lnet/minecraft/world/entity/Entity;Liskallia/vault/util/Entropy$Stat;F)Z"))
+    @Redirect(method = "lambda$triggerEffectCloudsActive$15", at = @At(value = "INVOKE", target = "Liskallia/vault/util/Entropy;canExecute(Lnet/minecraft/world/entity/Entity;Liskallia/vault/util/Entropy$Stat;F)Z"))
     private static boolean addEffectCloudChanceFromAttributeActive(Entity entity, Entropy.Stat stat, float chance) {
         if(entity instanceof LivingEntity living && living instanceof Player) {
             float increasedEffectCloudChance = AttributeSnapshotHelper.getInstance().getSnapshot(living).getAttributeValue(xyz.iwolfking.woldsvaults.init.ModGearAttributes.INCREASED_EFFECT_CLOUD_CHANCE, VaultGearAttributeTypeMerger.floatSum());

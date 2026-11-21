@@ -1,11 +1,8 @@
 package xyz.iwolfking.woldsvaults.mixin.armor_effects;
 
 import xyz.iwolfking.woldsvaults.configs.Configs;
-import xyz.iwolfking.woldsvaults.mixin.accessors.AccessorAttributeSnapshot;
-import xyz.iwolfking.woldsvaults.mixin.accessors.InvokeAttributeSnapshotAttributeValue;
 import xyz.iwolfking.woldsvaults.gear.effect.AttributeTransmogEffect;
 import xyz.iwolfking.woldsvaults.gear.effect.VanillaAttributeArmorTransmogEffect;
-import iskallia.vault.gear.attribute.VaultGearAttribute;
 import iskallia.vault.snapshot.AttributeSnapshot;
 import iskallia.vault.snapshot.AttributeSnapshotCalculator;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,14 +34,8 @@ public class MixinAttributeSnapshotCalculator {
                 vanillaEffect.apply(player);
             }
 
-            Map<VaultGearAttribute<?>, AttributeSnapshot.AttributeValue<?, ?>> gearAttributeValues = ((AccessorAttributeSnapshot) snapshot).getGearAttributeValues();
-            VaultGearAttribute<?> attribute = effect.getVaultGearAttributeInstance().getAttribute();
-            AttributeSnapshot.AttributeValue<?, ?> attributeSnapshotValue = gearAttributeValues.computeIfAbsent(
-                    attribute,
-                    attr -> InvokeAttributeSnapshotAttributeValue.invokeConstructor()
-            );
-            InvokeAttributeSnapshotAttributeValue snapshotInvoker = (InvokeAttributeSnapshotAttributeValue) attributeSnapshotValue;
-            snapshotInvoker.invokeAddCachedValue(effect.getVaultGearAttributeInstance().getValue());
+            snapshot.addAttributeValue("woldsvaults:armor_sets",
+                    effect.getVaultGearAttributeInstance().getAttribute(), effect.getVaultGearAttributeInstance().getValue());
         }
 
         List<AttributeTransmogEffect> oldEffects = woldsvaults$setEffects.remove(player.getUUID());

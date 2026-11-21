@@ -44,7 +44,8 @@ public abstract class MixinSkill extends TypeSupplierAdapter<Skill> {
         //Talents
         this.register("crit_hit_chance", CritHitChanceTalent.class, CritHitChanceTalent::new);
         this.register("crit_hit_damage", CritHitDamageTalent.class, CritHitDamageTalent::new);
-        this.register("potent_elixir", PotentElixirTalent.class, PotentElixirTalent::new);
+        // Temporarily disabled for VH4; restore alongside PotentElixirTalent.
+        // this.register("potent_elixir", PotentElixirTalent.class, PotentElixirTalent::new);
         this.register("healthy_elixir", HealthyElixirTalent.class, HealthyElixirTalent::new);
         this.register("execution_lucky_hit", ExecutionDamageLuckyHitTalent.class, ExecutionDamageLuckyHitTalent::new);
         this.register("cooldown_lucky_hit", CooldownReductionLuckyHitTalent.class, CooldownReductionLuckyHitTalent::new);

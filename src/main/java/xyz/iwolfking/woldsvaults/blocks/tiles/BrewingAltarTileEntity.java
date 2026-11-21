@@ -1,14 +1,15 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
-import iskallia.vault.block.entity.AlchemyTableTileEntity;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.DustParticleOptions;
+import com.mojang.math.Vector3f;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.init.ModNetwork;
-import iskallia.vault.network.message.ClientboundAlchemyParticleMessage;
-import iskallia.vault.network.message.ClientboundAlchemySecondParticleMessage;
+
+
 import iskallia.vault.network.message.ClientboundTESyncMessage;
 import iskallia.vault.world.data.ServerVaults;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -282,16 +283,16 @@ public class BrewingAltarTileEntity extends BlockEntity {
 
                 if(cookingTimer > 40 && cookingTimer < 60 - 2){
 
-                    float f = 1 - ((cookingTimer - 40) / (float)(AlchemyTableTileEntity.CRAFTING_COOLDOWN - 40));
-                    f = AlchemyTableTileEntity.ease(f);
+                    float f = 1 - ((cookingTimer - 40) / (float)(60 - 40));
+                    f = f * f * (3.0F - 2.0F * f);
                     float yOffset = (float)Math.sin(f * Math.PI / 1.5f) / 8;
 
 
 
-                    ModNetwork.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(worldPosition)), new ClientboundAlchemyParticleMessage(this.getBlockPos(), Direction.NORTH, color, yOffset));
+                    ((ServerLevel) level).sendParticles(new DustParticleOptions(new Vector3f((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F), 1F), blockPos.getX() + 0.5, blockPos.getY() + 0.7 + yOffset, blockPos.getZ() + 0.5, 2, 0.2, 0.1, 0.2, 0.01);
                 }
                 if(cookingTimer == 20) {
-                    ModNetwork.CHANNEL.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(worldPosition)), new ClientboundAlchemySecondParticleMessage(this.getBlockPos(), color));
+                    ((ServerLevel) level).sendParticles(new DustParticleOptions(new Vector3f((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F), 1F), blockPos.getX() + 0.5, blockPos.getY() + 0.9, blockPos.getZ() + 0.5, 30, 0.2, 0.05, 0.2, 0.02);
                 }
 
                 cookingTimer--;

@@ -21,7 +21,7 @@ import xyz.iwolfking.woldsvaults.modifiers.gear.special.FireballModification;
 @Mixin(value = FireballAbility.class, remap = false)
 public abstract class MixinFireballAbility {
     @Shadow private static void shootTrinity(ServerPlayer player, float share) { throw new AssertionError(); }
-    @Shadow private static void shootFireball(ServerPlayer player, float yaw, float share) { throw new AssertionError(); }
+    @Shadow private static void shootFireball(ServerPlayer player, float yaw, float share, boolean splitByEtching) { throw new AssertionError(); }
 
     @Inject(method = "lambda$doAction$0", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V", remap = true))
@@ -32,7 +32,7 @@ public abstract class MixinFireballAbility {
                     if (AbilitySuppressorTileEntity.hasAbilitySuppressorAround(player)) return;
                     var trinity = EtchingHelper.getBestEtchingValue(player, EtchingGearAttributes.FIREBALL_SPLIT);
                     if (trinity.isPresent()) shootTrinity(player, trinity.get());
-                    else shootFireball(player, 0.0F, 1.0F);
+                    else shootFireball(player, 0.0F, 1.0F, false);
                     player.level.playSound((Player) null, player, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
                 });
             }

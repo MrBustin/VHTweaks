@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import iskallia.vault.core.data.adapter.Adapters;
 import iskallia.vault.core.net.BitBuffer;
 import iskallia.vault.event.ActiveFlags;
+import iskallia.vault.gear.etching.EtchingHitShare;
 import iskallia.vault.init.ModNetwork;
 import iskallia.vault.network.message.NovaParticleMessage;
 import iskallia.vault.skill.ability.effect.spi.AbstractNovaAbility;
@@ -48,18 +49,19 @@ public class NovaBurnAbility extends AbstractNovaAbility {
     }
 
     @Override
-    protected void burstAt(ServerPlayer player, Vec3 position, float damage, boolean isExtraCast) {
+    protected void burstAt(ServerPlayer player, Vec3 position, float unetchedDamage, EtchingHitShare hitShare, boolean isExtraCast) {
         int durationTicks = this.getDurationTicks(player);
+        float damage = hitShare.abilityPowerDamageOverTime(player, unetchedDamage);
         for (LivingEntity targetEntity : this.getTargetEntities(player.level, player, position)) {
             if (!isExtraCast) {
-                DamageOverTimeHelper.invalidateAll(targetEntity);
+                DamageOverTimeHelper.invalidateSpellFromAttacker(targetEntity, player, "woldsvaults:fire_nova");
             }
             ActiveFlags.IS_AP_ATTACKING.push();
             try {
                 ActiveFlags.IS_EFFECT_ATTACKING.push();
                 try {
                     DamageOverTimeHelper.applyDamageOverTime(targetEntity, DamageSource.playerAttack(player),
-                            damage, durationTicks, WoldActiveFlags.IS_FIRE_NOVA_ATTACKING);
+                            damage, durationTicks, WoldActiveFlags.IS_FIRE_NOVA_ATTACKING, "woldsvaults:fire_nova");
                 } finally {
                     ActiveFlags.IS_EFFECT_ATTACKING.pop();
                 }
