@@ -165,7 +165,6 @@
     "the_vault.custom.MixinVaultXPFoodItem",
     "the_vault.custom.MixinWildSpawnerTileEntity",
     "the_vault.custom.VaultAltarIngredientsConfigMixin",
-    "the_vault.custom.artisan.MixinArtisanActions",
     "the_vault.custom.artisan.MixinArtisanActionStates",
     "the_vault.custom.artisan.MixinArtisanCatalogue",
     "the_vault.custom.artisan.MixinArtisanFocusButtons",
