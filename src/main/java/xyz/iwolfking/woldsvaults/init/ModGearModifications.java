@@ -7,6 +7,8 @@ import xyz.iwolfking.woldsvaults.api.gear.modification.BlazingGearModification;
 import xyz.iwolfking.woldsvaults.api.gear.modification.EmpoweredFundamentalGearModification;
 import xyz.iwolfking.woldsvaults.api.gear.modification.unusual.UnusualGearModification;
 
+import java.util.List;
+
 public class ModGearModifications {
     public static final UnusualGearModification UNUSUAL_GEAR_MODIFICATION = new UnusualGearModification();
     public static final BlazingGearModification BLAZING_GEAR_MODIFICATION = new BlazingGearModification();
@@ -17,5 +19,10 @@ public class ModGearModifications {
         registry.register(BLAZING_GEAR_MODIFICATION);
         registry.register(UNUSUAL_GEAR_MODIFICATION);
         registry.register(EMPOWERED_FUNDAMENTAL_GEAR_MODIFICATION);
+    }
+
+
+    public static List<GearModification> getWoldGearModifications() {
+        return List.of(UNUSUAL_GEAR_MODIFICATION, BLAZING_GEAR_MODIFICATION, EMPOWERED_FUNDAMENTAL_GEAR_MODIFICATION);
     }
 }
