@@ -6,11 +6,11 @@
     },
     {
       "item": "woldsvaults:crystal_reinforcement",
-      "value": "Use with Vault Tool in an anvil to add 10 capacity."
+      "value": "Use with Vault Tool in an anvil to add 1 capacity."
     },
     {
       "item": "woldsvaults:resonating_reinforcement",
-      "value": "Use with Vault Tool in an anvil to add 10 capacity. (max: 20 additional capacity)"
+      "value": "Use with Vault Tool in an anvil to add 1 capacity. (max: 20 additional capacity)"
     },
     {
       "item": "woldsvaults:repair_augmenter",

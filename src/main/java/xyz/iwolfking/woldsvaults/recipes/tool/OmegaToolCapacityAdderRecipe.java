@@ -30,7 +30,7 @@ public class OmegaToolCapacityAdderRecipe extends VanillaAnvilRecipe {
                 return false;
             }
 
-            gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY, toolCapacity + 10);
+            gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY, toolCapacity + 1);
 
             gear.write(output);
             context.setOutput(output);
