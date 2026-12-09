@@ -562,7 +562,8 @@
 		},
 		"ground": {
 			"rotation": [0, 0, 180],
-			"translation": [0, -4.25, 0]
+			"translation": [0, -4.25, 0],
+			"scale": [0.75, 0.75, 0.75]
 		},
 		"gui": {
 			"rotation": [90, -45, -90],

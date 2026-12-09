@@ -199,7 +199,7 @@
 		"ground": {
 			"rotation": [45, 0, 0],
 			"translation": [0, 6, 0],
-			"scale": [1.4, 1.7, 1.4]
+			"scale": [0.75, 0.75, 0.75]
 		},
 		"gui": {
 			"rotation": [0, 0, -45],

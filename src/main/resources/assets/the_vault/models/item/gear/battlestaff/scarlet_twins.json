@@ -3063,7 +3063,7 @@
 		},
 		"ground": {
 			"translation": [0, 21, 0],
-			"scale": [3, 3, 3]
+			"scale": [0.75, 0.75, 0.75]
 		},
 		"gui": {
 			"rotation": [0, 0, -45],
