@@ -177,6 +177,9 @@ public class ModItems {
     public static BasicItem BLAZING_FOCUS;
     public static BasicItem ECCENTRIC_FOCUS;
     public static BasicItem EMPOWERED_FUNDAMENTAL_FOCUS;
+    public static BasicItem ORB_FRAME;
+    public static BasicItem SKILL_ESSENCE;
+    public static BasicItem SKILL_SHARD;
 
 
 
@@ -292,6 +295,9 @@ public class ModItems {
         BLAZING_FOCUS = new BasicItem(WoldsVaults.id("blazing_focus"));
         ECCENTRIC_FOCUS = new BasicItem(WoldsVaults.id("eccentric_focus"));
         EMPOWERED_FUNDAMENTAL_FOCUS = new BasicItem(WoldsVaults.id("empowered_fundamental_focus"));
+        ORB_FRAME = new BasicItem(WoldsVaults.id("orb_frame"));
+        SKILL_ESSENCE = new BasicItem(WoldsVaults.id("skill_essence"));
+        SKILL_SHARD = new BasicItem(WoldsVaults.id("skill_shard"));
         GREED_TREE_RESET_ITEM = new GreedTreeResetItem(WoldsVaults.id("greed_neuralizer"));
 
 
@@ -405,6 +411,9 @@ public class ModItems {
         registry.register(ECCENTRIC_FOCUS);
         registry.register(EMPOWERED_FUNDAMENTAL_FOCUS);
         registry.register(GREED_TREE_RESET_ITEM);
+        registry.register(ORB_FRAME);
+        registry.register(SKILL_ESSENCE);
+        registry.register(SKILL_SHARD);
 
     }
 
