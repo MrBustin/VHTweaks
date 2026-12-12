@@ -2,21 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " T ",
-    "ERE",
+    "BRB",
     "BBB"
   ],
   "key": {
     "T": {
       "item": "woldsvaults:tome_of_tenos"
     },
-    "E": {
-      "item": "the_vault:eternal_soul"
-    },
     "R": {
       "item": "woldsvaults:general_decor_scroll"
     },
     "B": {
-      "item": "the_vault:tenos_brick"
+      "item": "the_vault:polished_vault_Stone"
     }
   },
   "result": {

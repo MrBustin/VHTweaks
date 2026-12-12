@@ -2,21 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " V ",
-    "ERE",
+    "BRB",
     "BBB"
   ],
   "key": {
     "V": {
       "item": "woldsvaults:velara_apple"
     },
-    "E": {
-      "item": "the_vault:eternal_soul"
-    },
     "R": {
       "item": "woldsvaults:general_decor_scroll"
     },
     "B": {
-      "item": "the_vault:velara_brick"
+      "item": "the_vault:polished_vault_Stone"
     }
   },
   "result": {

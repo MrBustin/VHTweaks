@@ -2,21 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " W ",
-    "ERE",
+    "BRB",
     "BBB"
   ],
   "key": {
     "W": {
       "item": "woldsvaults:wendarr_gem"
     },
-    "E": {
-      "item": "the_vault:eternal_soul"
-    },
     "R": {
       "item": "woldsvaults:general_decor_scroll"
     },
     "B": {
-      "item": "the_vault:wendarr_brick"
+      "item": "the_vault:polished_vault_stone"
     }
   },
   "result": {

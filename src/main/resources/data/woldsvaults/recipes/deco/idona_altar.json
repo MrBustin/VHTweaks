@@ -2,21 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     " I ",
-    "ERE",
+    "BRB",
     "BBB"
   ],
   "key": {
     "I": {
       "item": "woldsvaults:idona_dagger"
     },
-    "E": {
-      "item": "the_vault:eternal_soul"
-    },
     "R": {
       "item": "woldsvaults:general_decor_scroll"
     },
     "B": {
-      "item": "the_vault:idona_brick"
+      "item": "the_vault:polished_vault_Stone"
     }
   },
   "result": {

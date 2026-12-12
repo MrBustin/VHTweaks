@@ -7,10 +7,10 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:amethyst_block"
+      "item": "the_vault:polished_vault_stone"
     },
     "X": {
-      "item": "the_vault:gem_wutodie"
+      "item": "minecraft:amethyst_shard"
     },
     "R": {
       "item": "woldsvaults:general_decor_scroll"

@@ -7,10 +7,10 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:smooth_stone"
+      "item": "the_vault:polished_vault_stone"
     },
     "X": {
-      "item": "the_vault:gem_alexandrite"
+      "item": "the_vault:gem_painite"
     },
     "R": {
       "item": "woldsvaults:general_decor_scroll"
