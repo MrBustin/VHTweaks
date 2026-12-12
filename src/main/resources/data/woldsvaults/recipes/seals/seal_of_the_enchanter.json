@@ -7,16 +7,16 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:enchanting_table"
+      "item": "minecraft:lapis_lazuli"
     },
     "X": {
-      "item": "woldsvaults:compressed_vault_essence"
+      "item": "the_vault:vault_essence"
     },
     "R": {
-      "item": "the_vault:crystal_seal_sage"
+      "item": "the_vault:crystal_seal_empty"
     },
     "B": {
-      "item": "the_vault:extraordinary_alexandrite"
+      "item": "the_vault:perfect_alexandrite"
     }
   },
   "result": {

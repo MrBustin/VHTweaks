@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "XGX",
-    "WRW",
+    "XRX",
     "XBX"
   ],
   "key": {
@@ -10,16 +10,13 @@
       "item": "the_vault:crystal_seal_empty"
     },
     "G": {
-      "item": "minecraft:brewing_stand"
+      "item": "minecraft:ghast_tear"
     },
     "B": {
-      "item": "the_vault:mystical_powder"
+      "item": "the_vault:perfect_alexandrite"
     },
     "X": {
-      "item": "woldsvaults:chromatic_gold_ingot"
-    },
-    "W": {
-      "item": "the_vault:extraordinary_wutodie"
+      "item": "the_vault:vault_essence"
     }
   },
   "result": {

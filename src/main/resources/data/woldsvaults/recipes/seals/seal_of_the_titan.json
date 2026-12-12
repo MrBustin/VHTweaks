@@ -7,16 +7,16 @@
   ],
   "key": {
     "G": {
-      "item": "minecraft:diamond_sword"
+      "item": "minecraft:iron_ingot"
     },
     "X": {
-      "item": "woldsvaults:compressed_vault_essence"
+      "item": "the_vault:vault_essence"
     },
     "R": {
-      "item": "the_vault:crystal_seal_executioner"
+      "item": "the_vault:crystal_seal_empty"
     },
     "B": {
-      "item": "the_vault:vault_diamond_block"
+      "item": "the_vault:perfect_alexandrite"
     }
   },
   "result": {

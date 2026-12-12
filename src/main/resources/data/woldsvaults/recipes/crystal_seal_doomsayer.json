@@ -7,16 +7,16 @@
   ],
   "key": {
     "X": {
-      "item": "woldsvaults:compressed_vault_essence"
+      "item": "the_vault:vault_essence"
     },
     "O": {
-      "item": "the_vault:crystal_seal_prophet"
+      "item": "the_vault:crystal_seal_empty"
     },
     "G": {
-      "item": "minecraft:ender_eye"
+      "item": "minecraft:gunpowder"
     },
     "B": {
-      "item": "the_vault:vault_diamond_block"
+      "item": "the_vault:perfect_alexandrite"
     }
   },
   "result": {
