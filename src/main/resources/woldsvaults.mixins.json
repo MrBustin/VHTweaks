@@ -167,6 +167,7 @@
     "the_vault.custom.artisan.MixinArtisanCatalogue",
     "the_vault.custom.artisan.MixinArtisanFocusButtons",
     "the_vault.custom.artisan.MixinArtisanStationTileEntity",
+    "the_vault.custom.crystal_workbench.MixinCrystalAugmentsTab",
     "the_vault.custom.crystal_workbench.MixinCrystalCraftTab",
     "the_vault.fixes.MixinBingoObjective",
     "the_vault.fixes.MixinDamageImmunityTrinket",
