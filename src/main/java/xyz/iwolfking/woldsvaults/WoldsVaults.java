@@ -54,21 +54,13 @@ import xyz.iwolfking.woldsvaults.events.overworld.ServerTickEvent;
 import xyz.iwolfking.woldsvaults.events.SetupEvents;
 import xyz.iwolfking.woldsvaults.events.overworld.StructureTrackingEventHandler;
 import xyz.iwolfking.woldsvaults.events.overworld.VaultLifecycleEventHandler;
-import xyz.iwolfking.woldsvaults.init.ModCustomVaultGearEntries;
-import xyz.iwolfking.woldsvaults.init.ModCustomVaultObjectiveEntries;
-import xyz.iwolfking.woldsvaults.init.ModCrystalObjectives;
-import xyz.iwolfking.woldsvaults.init.ModGameRules;
-import xyz.iwolfking.woldsvaults.init.ModVaultFilterAttributes;
+import xyz.iwolfking.woldsvaults.init.*;
 import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
-import xyz.iwolfking.woldsvaults.init.ModBlocks;
 import xyz.iwolfking.woldsvaults.init.additions.ModCreativeTab;
-import xyz.iwolfking.woldsvaults.init.ModItems;
 import xyz.iwolfking.woldsvaults.init.additions.ModKeybinds;
 import xyz.iwolfking.woldsvaults.init.client.ModModels;
 import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
-import xyz.iwolfking.woldsvaults.init.ModParticles;
 import xyz.iwolfking.woldsvaults.init.client.ModScreens;
-import xyz.iwolfking.woldsvaults.init.ModSounds;
 import xyz.iwolfking.woldsvaults.gear.gecko.armor.VaultGeckoArmorRenderer;
 import xyz.iwolfking.woldsvaults.init.overworld.OverworldVaultSounds;
 import xyz.iwolfking.woldsvaults.models.AdditionalModels;
@@ -126,6 +118,7 @@ public class WoldsVaults {
         ModCrystalObjectives.init();
         OverworldVaultSounds.register(modEventBus);
         OverworldVaultStructures.register(modEventBus);
+        ModVaultToolMaterials.init();
         new AdditionalModels();
 
         if (FMLEnvironment.dist == Dist.DEDICATED_SERVER && !ModList.get().isLoaded("worldborderfixer")) {
