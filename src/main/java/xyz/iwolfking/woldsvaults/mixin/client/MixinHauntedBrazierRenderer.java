@@ -23,7 +23,8 @@ public abstract class MixinHauntedBrazierRenderer {
     @Inject(method = "render(Liskallia/vault/block/entity/MonolithTileEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V", at = @At("TAIL"))
     private void drawHauntedModifiers(MonolithTileEntity tile, float partialTicks, PoseStack pose,
                                       MultiBufferSource buffer, int light, int overlay, CallbackInfo ci) {
-        if (!tile.getTileData().contains(HauntedBrazierState.KEY)
+        if (tile.getBlessing().isPresent()
+                || !tile.getTileData().contains(HauntedBrazierState.KEY)
                 || !GreedMatrixTileEntity.isLookedAtByLocalPlayer(tile.getBlockPos())) return;
         HauntedBrazierState state = HauntedBrazierState.of(tile);
         List<Component> lines = new ArrayList<>();
