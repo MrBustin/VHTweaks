@@ -127,6 +127,7 @@ public class WoldsVaults {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(ModVaultCrateTypes::init);
         PacketHandler.init();
         ModGameRules.initialize();
         ModVaultFilterAttributes.initAttributes();

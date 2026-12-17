@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
 import com.google.gson.JsonObject;
-import iskallia.vault.block.VaultCrateBlock;
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import iskallia.vault.core.data.adapter.Adapters;
 import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.vault.ClassicPortalLogic;
@@ -35,7 +35,7 @@ public class AlchemyCrystalObjective extends WoldCrystalObjective {
 
             objectives.add(AlchemyObjective.of(this.objectiveProbability, level, requiredProgress)
                     .add(FindExitObjective.create(ClassicPortalLogic.EXIT))
-                    .add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.valueOf("ALCHEMY"), "alchemy", level, true)));
+                    .add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.ALCHEMY, "alchemy", level, true)));
 
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));
             objectives.add(DeathObjective.create(true));

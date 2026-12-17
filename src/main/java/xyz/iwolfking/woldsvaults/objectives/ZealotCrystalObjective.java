@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
 import com.google.gson.JsonObject;
-import iskallia.vault.block.VaultCrateBlock;
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import iskallia.vault.core.data.adapter.Adapters;
 import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.vault.ClassicPortalLogic;
@@ -32,7 +32,7 @@ public class ZealotCrystalObjective extends WoldCrystalObjective {
     public void configure(Vault vault, RandomSource random, @Nullable String sigil) {
         int level = vault.get(Vault.LEVEL).get();
         vault.ifPresent(Vault.OBJECTIVES, (objectives) -> {
-            objectives.add(ZealotObjective.of(this.target.get(random), 0).add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.MONOLITH, "zealot", level, true)));
+            objectives.add(ZealotObjective.of(this.target.get(random), 0).add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.ZEALOT, "zealot", level, true)));
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));
             objectives.add(DeathObjective.create(true));
             objectives.set(Objectives.KEY, CrystalData.OBJECTIVE.getType(this));

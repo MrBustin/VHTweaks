@@ -8,6 +8,8 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import xyz.iwolfking.woldsvaults.init.ModObjectiveHudPreviewKinds;
+import xyz.iwolfking.woldsvaults.init.ModObjectiveSealLooks;
 import xyz.iwolfking.woldsvaults.init.ModParticles;
 import xyz.iwolfking.woldsvaults.init.client.ModEntityRenderers;
 import xyz.iwolfking.woldsvaults.particle.BloodParticle;
@@ -17,6 +19,8 @@ public class ClientSetupEvents {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void setupClient(FMLClientSetupEvent event) {
         ModEntityRenderers.register(event);
+        ModObjectiveHudPreviewKinds.init();
+        ModObjectiveSealLooks.init();
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

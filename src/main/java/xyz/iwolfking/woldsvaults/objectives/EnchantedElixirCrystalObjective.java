@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.objectives;
 
 import com.google.gson.JsonObject;
-import iskallia.vault.block.VaultCrateBlock;
+import xyz.iwolfking.woldsvaults.init.ModVaultCrateTypes;
 import iskallia.vault.config.sigil.SigilConfig;
 import iskallia.vault.core.data.adapter.Adapters;
 import iskallia.vault.core.random.RandomSource;
@@ -32,7 +32,7 @@ public class EnchantedElixirCrystalObjective extends WoldCrystalObjective {
         Optional<SigilConfig.LevelEntry> entry = SigilConfig.getConfig(sigil).map(config -> config.getLevel(level));
         float targetMultiplier = entry.map(SigilConfig.LevelEntry::getElixirTargetMultiplier).orElse(1.0F);
         vault.ifPresent(Vault.OBJECTIVES, (objectives) -> {
-            objectives.add(EnchantedElixirObjective.create().withTargetMultiplier(targetMultiplier).add(LodestoneObjective.of(this.objectiveProbability).add(AwardCrateObjective.ofConfig(VaultCrateBlock.Type.ELIXIR, "enchanted_elixir", level, true)).add(VictoryObjective.of(300))));
+            objectives.add(EnchantedElixirObjective.create().withTargetMultiplier(targetMultiplier).add(LodestoneObjective.of(this.objectiveProbability).add(AwardCrateObjective.ofConfig(ModVaultCrateTypes.ENCHANTED_ELIXIR, "enchanted_elixir", level, true)).add(VictoryObjective.of(300))));
             objectives.add(BailObjective.create(true, ClassicPortalLogic.EXIT));
             objectives.add(DeathObjective.create(true));
             objectives.set(Objectives.KEY, CrystalData.OBJECTIVE.getType(this));

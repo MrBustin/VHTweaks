@@ -40,6 +40,9 @@ import xyz.iwolfking.woldsvaults.blocks.renderers.DungeonPedestalRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.SurvivalMobBarrierRenderer;
 import xyz.iwolfking.woldsvaults.blocks.tiles.*;
 
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import net.minecraft.world.item.CreativeModeTab;
@@ -91,11 +94,7 @@ public class ModBlocks {
     public static final CoinPileDecorBlock VAULT_PALLADIUM_PILE;
     public static final CoinPileDecorBlock VAULT_IRIDIUM_PILE;
     public static final BrewingAltar BREWING_ALTAR;
-    public static final VaultCrateBlock VAULT_CRATE_ALCHEMY;
-    public static final VaultCrateBlock VAULT_CRATE_BRUTAL_BOSSES;
-    public static final VaultCrateBlock VAULT_CRATE_HAUNTED_BRAZIERS;
-    public static final VaultCrateBlock VAULT_CRATE_BALLISTIC_BINGO;
-    public static final VaultCrateBlock VAULT_CRATE_UNHINGED_SCAVENGER;
+
     public static final BreakableCrateBlock CRYSTALLIZED_STONE;
     public static BlockItem VAULT_PALLADIUM;
     public static BlockItem VAULT_IRIDIUM;
@@ -137,16 +136,16 @@ public class ModBlocks {
     public static final BlockEntityType<CardboardBoxTileEntity> BLUE_CARDBOARD_BOX_TILE_ENTITY;
 
     public static final BackpackBlock XL_BACKPACK;
+    public static final Map<String, VaultCrateBlock> CUSTOM_VAULT_CRATES = new LinkedHashMap<>();
 
     static {
         VAULT_PALLADIUM_PILE = new CoinPileDecorBlock();
         VAULT_IRIDIUM_PILE = new CoinPileDecorBlock();
         BREWING_ALTAR = new BrewingAltar();
-        VAULT_CRATE_ALCHEMY = new VaultCrateBlock();
-        VAULT_CRATE_BRUTAL_BOSSES = new VaultCrateBlock();
-        VAULT_CRATE_HAUNTED_BRAZIERS = new VaultCrateBlock();
-        VAULT_CRATE_BALLISTIC_BINGO = new VaultCrateBlock();
-        VAULT_CRATE_UNHINGED_SCAVENGER = new VaultCrateBlock();
+        ModCustomVaultObjectiveEntries.getEntries().forEach(entry ->
+                CUSTOM_VAULT_CRATES.put(entry.getId(), new VaultCrateBlock()));
+        // Keep the existing block available while the Brutal Bosses objective is disabled.
+        CUSTOM_VAULT_CRATES.put("brutal_bosses", new VaultCrateBlock());
         CRYSTALLIZED_STONE = new BreakableCrateBlock();
         VAULT_PALLADIUM  = new CoinBlockItem(VAULT_PALLADIUM_PILE, new Item.Properties().tab(iskallia.vault.init.ModItems.VAULT_MOD_GROUP));
         VAULT_IRIDIUM  = new CoinBlockItem(VAULT_IRIDIUM_PILE, new Item.Properties().tab(iskallia.vault.init.ModItems.VAULT_MOD_GROUP));
@@ -236,11 +235,8 @@ public class ModBlocks {
         registerBlock(event, VAULT_PALLADIUM_PILE, WoldsVaults.id("vault_palladium"));
         registerBlock(event, VAULT_IRIDIUM_PILE, WoldsVaults.id("vault_iridium"));
         registerBlock(event, BREWING_ALTAR, WoldsVaults.id("brewing_altar"));
-        registerBlock(event, VAULT_CRATE_ALCHEMY, WoldsVaults.id("vault_crate_alchemy"));
-        registerBlock(event, VAULT_CRATE_BRUTAL_BOSSES, WoldsVaults.id("vault_crate_brutal_bosses"));
-        registerBlock(event, VAULT_CRATE_HAUNTED_BRAZIERS, WoldsVaults.id("vault_crate_haunted_braziers"));
-        registerBlock(event, VAULT_CRATE_BALLISTIC_BINGO, WoldsVaults.id("vault_crate_ballistic_bingo"));
-        registerBlock(event, VAULT_CRATE_UNHINGED_SCAVENGER, WoldsVaults.id("vault_crate_unhinged_scavenger"));
+        CUSTOM_VAULT_CRATES.forEach((objective, crate) ->
+                registerBlock(event, crate, WoldsVaults.id("vault_crate_" + objective)));
         registerBlock(event, CRYSTALLIZED_STONE, WoldsVaults.id("crystallized_stone"));
         registerBlock(event, CHROMATIC_GOLD_BLOCK, WoldsVaults.id("chromatic_gold_block"));
         registerBlock(event, OMEGA_POG_BLOCK, WoldsVaults.id("omega_pog_block"));
@@ -333,11 +329,8 @@ public class ModBlocks {
         registerBlockItem(event, VAULT_PALLADIUM_PILE, VAULT_PALLADIUM);
         registerBlockItem(event, VAULT_IRIDIUM_PILE, VAULT_IRIDIUM);
         registerBlockItem(event, BREWING_ALTAR);
-        registerBlockItem(event, VAULT_CRATE_ALCHEMY);
-        registerBlockItem(event, VAULT_CRATE_BRUTAL_BOSSES);
-        registerBlockItem(event, VAULT_CRATE_HAUNTED_BRAZIERS);
-        registerBlockItem(event, VAULT_CRATE_BALLISTIC_BINGO);
-        registerBlockItem(event, VAULT_CRATE_UNHINGED_SCAVENGER);
+        CUSTOM_VAULT_CRATES.values().forEach(crate ->
+                registerBlockItem(event, crate, 1, Item.Properties::fireResistant));
         registerBlockItem(event, CRYSTALLIZED_STONE);
         registerBlockItem(event, RED_CARDBOARD_BOX);
         registerBlockItem(event, YELLOW_CARDBOARD_BOX);
@@ -641,6 +634,10 @@ public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(For
                 new Item.Properties().tab(tab)));
     }
 
+    public static VaultCrateBlock getCrateFor(String objective) {
+        VaultCrateBlock crate = CUSTOM_VAULT_CRATES.get(objective.toLowerCase(Locale.ROOT));
+        return crate != null ? crate : iskallia.vault.init.ModBlocks.VAULT_CRATE;
+    }
 
     private static ColoredVelvetBed bed(DyeColor pColor) {
         return new ColoredVelvetBed(pColor, BlockBehaviour.Properties.of(Material.WOOL,
