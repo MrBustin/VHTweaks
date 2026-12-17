@@ -56,6 +56,10 @@ public class OmegaToolCapacityAdderRecipe extends VanillaAnvilRecipe {
             }
 
             gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY, toolCapacity + CAPACITY_PER_REINFORCEMENT);
+
+            int addedCapacity = gear.getFirstValue(ModGearAttributes.TOOL_CAPACITY_ADDED).orElse(0);
+            gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY_ADDED, addedCapacity + 1);
+
             gear.write(output);
 
             tag.putInt(REINFORCEMENT_COUNT_TAG, reinforcementsApplied + 1);

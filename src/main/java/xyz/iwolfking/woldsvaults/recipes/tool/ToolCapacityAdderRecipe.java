@@ -27,10 +27,10 @@ public class ToolCapacityAdderRecipe extends VanillaAnvilRecipe {
 
         ItemStack primary = context.getInput()[0];
         ItemStack secondary = context.getInput()[1];
-        if (primary.getItem() instanceof ToolItem tool && secondary.getItem() == ModItems.RESONATING_REINFORCEMENT) {
+        if (primary.getItem() instanceof ToolItem && secondary.getItem() == ModItems.RESONATING_REINFORCEMENT) {
             ItemStack output = primary.copy();
             VaultGearData gear = ToolGearData.read(output);
-            int toolCapacity = 0;
+            int toolCapacity;
             if(gear.getFirstValue(ModGearAttributes.TOOL_CAPACITY).isPresent()) {
                 toolCapacity = gear.getFirstValue(ModGearAttributes.TOOL_CAPACITY).get();
             }
@@ -50,6 +50,10 @@ public class ToolCapacityAdderRecipe extends VanillaAnvilRecipe {
             }
 
             gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY, toolCapacity + 1);
+
+            int addedCapacity = gear.getFirstValue(ModGearAttributes.TOOL_CAPACITY_ADDED).orElse(0);
+            gear.createOrReplaceAttributeValue(ModGearAttributes.TOOL_CAPACITY_ADDED, addedCapacity + 1);
+
             gear.write(output);
 
             reinforcementsApplied++;
