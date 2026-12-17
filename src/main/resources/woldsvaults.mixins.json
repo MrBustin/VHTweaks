@@ -16,7 +16,6 @@
     "MixinLoaderRegistry",
     "MixinMultiJumpTrinket",
     "MixinPlayerInventory",
-    "MixinPlayerTabNameEvent",
     "MixinThrownTrident",
     "MixinVaultChestBlock",
     "MixinVaultMessageUnload",

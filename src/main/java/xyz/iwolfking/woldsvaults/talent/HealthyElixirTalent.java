@@ -30,7 +30,7 @@ public class HealthyElixirTalent extends LearnableSkill {
     }
 
     private static void applyBonus(UsedVaultBottleEvent.Data data) {
-        if(data.isCancelled()) {
+        if (data.isCancelled()) {
             return;
         }
 
@@ -39,13 +39,7 @@ public class HealthyElixirTalent extends LearnableSkill {
             TalentTree tree = PlayerTalentsData.get(player.getServer()).getTalents(player);
 
             for (HealthyElixirTalent talent : tree.getAll(HealthyElixirTalent.class, Skill::isUnlocked)) {
-                float multiplier = switch (data.getTierIndex()) {
-                    case 0 -> 0.5F;
-                    case 1 -> 0.75F;
-                    case 2 -> 1.0F;
-                    default -> 1.5F;
-                };
-                player.heal(player.getMaxHealth() * talent.getAdditionalMaxHealthHealed() * multiplier);
+                player.heal(player.getMaxHealth() * talent.getAdditionalMaxHealthHealed());
             }
         }
     }
