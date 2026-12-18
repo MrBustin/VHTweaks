@@ -28,41 +28,41 @@ public class AlchemyObjectiveConfig extends Config {
         levels = new LevelEntryList<>();
 
         levels.put(new Entry(
-                0,
-                VaultMod.id("alchemy_strong_negative"),
-                VaultMod.id("alchemy_negative"),
-                VaultMod.id("alchemy_positive"),
-                VaultMod.id("alchemy_strong_positive"),
-                0.5F,
-                0.005F,
-                0.005F,
-                new WeightedList<ItemStack>()
-                        .add(new ItemStack(ModItems.ROTTEN_HEART), 1) // DEADLY
-                        .add(new ItemStack(ModItems.ROTTEN_APPLE), 4) // RUTHLESS
-                        .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8) // NEUTRAL
-                        .add(new ItemStack(ModItems.ERRATIC_EMBER), 2) // VOLATILE
-                        .add(new ItemStack(ModItems.REFINED_POWDER), 4) // REFINED
-                        .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1), // EMPOWERED
-                new WeightedList<ItemStack>()
-                        .add(new ItemStack(ModItems.ROTTEN_HEART), 1)
-                        .add(new ItemStack(ModItems.ROTTEN_APPLE), 4)
-                        .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8)
-                        .add(new ItemStack(ModItems.ERRATIC_EMBER), 2)
-                        .add(new ItemStack(ModItems.REFINED_POWDER), 4)
-                        .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1),
-                new WeightedList<ItemStack>()
-                        .add(new ItemStack(ModItems.ROTTEN_HEART), 1)
-                        .add(new ItemStack(ModItems.ROTTEN_APPLE), 4)
-                        .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8)
-                        .add(new ItemStack(ModItems.ERRATIC_EMBER), 2)
-                        .add(new ItemStack(ModItems.REFINED_POWDER), 4)
-                        .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1),
-                0.30F,
-                0.10F,
-                0.05F,
-                new FloatRangeEntry(-0.3F, 0.3F),
-                -0.10F,
-                -0.30F
+                        0,
+                        VaultMod.id("alchemy_strong_negative"),
+                        VaultMod.id("alchemy_negative"),
+                        VaultMod.id("alchemy_positive"),
+                        VaultMod.id("alchemy_strong_positive"),
+                        0.5F,
+                        0.005F,
+                        0.005F,
+                        new WeightedList<ItemStack>()
+                                .add(new ItemStack(ModItems.ROTTEN_HEART), 1) // DEADLY
+                                .add(new ItemStack(ModItems.ROTTEN_APPLE), 4) // RUTHLESS
+                                .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8) // NEUTRAL
+                                .add(new ItemStack(ModItems.ERRATIC_EMBER), 2) // VOLATILE
+                                .add(new ItemStack(ModItems.REFINED_POWDER), 4) // REFINED
+                                .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1), // EMPOWERED
+                        new WeightedList<ItemStack>()
+                                .add(new ItemStack(ModItems.ROTTEN_HEART), 1)
+                                .add(new ItemStack(ModItems.ROTTEN_APPLE), 4)
+                                .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8)
+                                .add(new ItemStack(ModItems.ERRATIC_EMBER), 2)
+                                .add(new ItemStack(ModItems.REFINED_POWDER), 4)
+                                .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1),
+                        new WeightedList<ItemStack>()
+                                .add(new ItemStack(ModItems.ROTTEN_HEART), 1)
+                                .add(new ItemStack(ModItems.ROTTEN_APPLE), 4)
+                                .add(new ItemStack(ModItems.VERDANT_GLOBULE), 8)
+                                .add(new ItemStack(ModItems.ERRATIC_EMBER), 2)
+                                .add(new ItemStack(ModItems.REFINED_POWDER), 4)
+                                .add(new ItemStack(ModItems.AURIC_CRYSTAL), 1),
+                        0.30F,
+                        0.10F,
+                        0.05F,
+                        new FloatRangeEntry(-0.3F, 0.3F),
+                        -0.10F,
+                        -0.30F
                 )
         );
     }

@@ -77,10 +77,10 @@ public class AlchemyIngredientItem extends BasicItem {
     public static MutableComponent getEffectComponent(AlchemyIngredientType type, int percentage) {
         return switch(type) {
             case DEADLY -> new TextComponent(percentage + "% Chance ").withStyle(Style.EMPTY.withColor(0xF0E68C))
-                        .append(new TextComponent("to apply a ").withStyle(Style.EMPTY.withColor(0xFFFFFF)))
-                        .append(new TextComponent("Strong ").withStyle(Style.EMPTY.withColor(0xF75625)))
-                        .append(new TextComponent("Negative ").withStyle(Style.EMPTY.withColor(0x910000)))
-                        .append(new TextComponent("Modifier").withStyle(Style.EMPTY.withColor(0xFFFFFF)));
+                    .append(new TextComponent("to apply a ").withStyle(Style.EMPTY.withColor(0xFFFFFF)))
+                    .append(new TextComponent("Strong ").withStyle(Style.EMPTY.withColor(0xF75625)))
+                    .append(new TextComponent("Negative ").withStyle(Style.EMPTY.withColor(0x910000)))
+                    .append(new TextComponent("Modifier").withStyle(Style.EMPTY.withColor(0xFFFFFF)));
             case RUTHLESS -> new TextComponent(percentage + "% Chance ").withStyle(Style.EMPTY.withColor(0xF0E68C))
                     .append(new TextComponent("to apply a ").withStyle(Style.EMPTY.withColor(0xFFFFFF)))
                     .append(new TextComponent("Negative ").withStyle(Style.EMPTY.withColor(0x910000)))

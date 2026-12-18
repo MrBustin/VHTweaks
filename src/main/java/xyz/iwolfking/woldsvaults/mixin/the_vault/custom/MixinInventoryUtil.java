@@ -11,8 +11,10 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.api.inventory.WoldInventoryUtil;
 import xyz.iwolfking.woldsvaults.items.ItemScavengerPouch;
+import xyz.iwolfking.woldsvaults.items.alchemy.AlchemyIngredientItem;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,6 +42,13 @@ public abstract class MixinInventoryUtil {
     private static void clearScavPouch(Player player, CallbackInfo ci, @Local ItemStack stack) {
         if(stack.getItem() instanceof ItemScavengerPouch) {
             ItemScavengerPouch.setStoredStacks(stack, new ArrayList<>());
+        }
+    }
+
+    @Inject(method = "doesRotten(Lnet/minecraft/world/item/ItemStack;)Z", at = @At("HEAD"), cancellable = true)
+    private static void treatAlchemyIngredientsAsRotten(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        if (stack.getItem() instanceof AlchemyIngredientItem) {
+            cir.setReturnValue(true);
         }
     }
 }
