@@ -271,6 +271,8 @@ public class ModBlocks {
         registerBlock(event, PROTECT_VILLAGER_CONTROLLER, WoldsVaults.id("protect_villager_controller"));
         registerBlock(event, TEMPLE_CONTROLLER, WoldsVaults.id("temple_controller"));
         registerBlock(event, NULLITE_ORE, WoldsVaults.id("nullite_ore"));
+        registerBlock(event, FRACTURED_OBELISK, WoldsVaults.id("fractured_obelisk"));
+        registerBlock(event, MONOLITH_CONTROLLER, WoldsVaults.id("monolith_controller"));
 
     }
     public static void registerTileEntities(RegistryEvent.Register<BlockEntityType<?>> event) {
@@ -294,6 +296,8 @@ public class ModBlocks {
         registerTileEntity(event, DECO_WENDARR_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE, WoldsVaults.id("god_altar.wendarr_deco_tile_entity"));
         registerTileEntity(event, DECO_VELARA_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE, WoldsVaults.id("god_altar.velara_deco_tile_entity"));
         registerTileEntity(event, BREWING_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE, WoldsVaults.id("brewing_altar_tile_entity"));
+        registerTileEntity(event, FRACTURED_OBELISK_TILE_ENTITY_BLOCK_ENTITY_TYPE, WoldsVaults.id("fractured_obelisk_tile_entity"));
+        registerTileEntity(event, MONOLITH_CONTROLLER_BLOCK_ENTITY_TYPE, WoldsVaults.id("monolith_controller_tile_entity"));
         registerTileEntity(event, RED_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("red_cardboard_box_tile_entity"));
         registerTileEntity(event, YELLOW_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("yellow_cardboard_box_tile_entity"));
         registerTileEntity(event, GREEN_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("green_cardboard_box_tile_entity"));
