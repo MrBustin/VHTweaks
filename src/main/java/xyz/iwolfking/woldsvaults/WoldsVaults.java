@@ -97,6 +97,7 @@ public class WoldsVaults {
         modEventBus.addListener(this::registerRenderers);
         FMLJavaModLoadingContext.get().getModEventBus().addListener(AddonLoader::onAddPackFinders);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, SetupEvents::registerCustomModelRolls);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, ModVaultToolMaterials::registerRecipes);
         MinecraftForge.EVENT_BUS.addListener(this::onVHAPIProcessorEnd);
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
