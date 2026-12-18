@@ -50,7 +50,7 @@ public class UnhingedScavengerCrystalObjective extends WoldCrystalObjective {
     @Override
     public void addText(List<Component> tooltip, int minIndex, TooltipFlag flag, float time, int level) {
         tooltip.add((new TextComponent("Objective: "))
-                .append(new TranslatableComponent("vault_objective.woldsvaults.unhinged_scavenger"))
+                .append(new TranslatableComponent("objective.woldsvaults.unhinged_scavenger"))
                 .withStyle(Style.EMPTY.withColor(getColor(time).orElseThrow())));
     }
 

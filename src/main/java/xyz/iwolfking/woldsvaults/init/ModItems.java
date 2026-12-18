@@ -185,7 +185,6 @@ public class ModItems {
     public static LootStatueBlockItem LOOT_STATUE_GIFT;
     public static LootStatueBlockItem LOOT_STATUE_GIFT_MEGA;
     public static LootStatueBlockItem LOOT_STATUE_ARENA;
-    public static BasicItem SHIELD;
     public static RaidPlaqueBlockItem RAID_PLAQUE_BLOCK_ITEM;
     public static BasicItem POWER_DUST;
     public static BasicItem POWER_SHARD;
@@ -336,7 +335,6 @@ public class ModItems {
         LOOT_STATUE_GIFT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift"), ModBlocks.LOOT_STATUE_GIFT);
         LOOT_STATUE_GIFT_MEGA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift_mega"), ModBlocks.LOOT_STATUE_GIFT_MEGA);
         LOOT_STATUE_ARENA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_arena"), ModBlocks.LOOT_STATUE_ARENA);
-        SHIELD = new BasicItem(WoldsVaults.id("shield"));
         RAID_PLAQUE_BLOCK_ITEM = new RaidPlaqueBlockItem(WoldsVaults.id("raid_plaque"), ModBlocks.RAID_PLAQUE);
         POWER_DUST = new BasicItem(WoldsVaults.id("power_dust"));
         POWER_SHARD = new BasicItem(WoldsVaults.id("power_shard"));
@@ -481,7 +479,6 @@ public class ModItems {
         registry.register(LOOT_STATUE_GIFT);
         registry.register(LOOT_STATUE_GIFT_MEGA);
         registry.register(LOOT_STATUE_ARENA);
-        registry.register(SHIELD);
         registry.register(RAID_PLAQUE_BLOCK_ITEM);
         registry.register(POWER_DUST);
         registry.register(POWER_SHARD);

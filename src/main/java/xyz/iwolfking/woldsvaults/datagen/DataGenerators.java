@@ -21,6 +21,7 @@ public class DataGenerators {
         }
 
         if (event.includeClient()) {
+            gen.addProvider(new ModLanguageProvider(gen));
             gen.addProvider(new ModBlockStateProvider(gen, efh));
             gen.addProvider(new ModItemModelProvider(gen, efh));
         }

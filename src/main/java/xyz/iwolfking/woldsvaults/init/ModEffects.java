@@ -26,8 +26,8 @@ public class ModEffects {
     public static final MobEffect SHIELD_WALL = new ShieldWallAbility.ShieldWallEffect(MobEffectCategory.BENEFICIAL, Color.GRAY.getRGB(), WoldsVaults.id("shield_wall"));
     public static final ToggleAbilityEffect LEGACY_MANA_SHIELD = new LegacyManaShieldAbility.LegacyManaShieldEffect(Color.CYAN.getRGB(), WoldsVaults.id("legacy_mana_shield"));
     public static final ThresholdEffect MOMENTUM_ENGINE = new ThresholdEffect(0xceffff, WoldsVaults.id("momentum_engine"));
-    public static final MobEffect BURN = new PercentBurnEffect();
-    public static final MobEffect STACKING_BURN = new StackingBurnEffect();
+    public static final MobEffect       BURN = new PercentBurnEffect();
+    public static final MobEffect       STACKING_BURN = new StackingBurnEffect();
     public static final ThresholdEffect BLOOD_CHAKRA = new ThresholdEffect(0xa83262, WoldsVaults.id("blood_chakra"));
     public static final ThresholdEffect DISARMING_MOMENTUM = new ThresholdEffect(0xa83262, WoldsVaults.id("disarming_momentum"));
 
