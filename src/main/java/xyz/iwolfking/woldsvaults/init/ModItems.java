@@ -181,6 +181,8 @@ public class ModItems {
     public static BasicItem SKILL_ESSENCE;
     public static BasicItem SKILL_SHARD;
 
+    public static DecayingItem RUINED_ESSENCE;
+    public static LocatorItem OBELISK_RESONATOR;
 
 
     @SubscribeEvent

@@ -1,12 +1,6 @@
 package xyz.iwolfking.woldsvaults.init;
 
-import xyz.iwolfking.vhapi.api.lib.core.readers.CustomVaultConfigReader;
-import xyz.iwolfking.vhapi.api.util.JsonUtils;
-import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.configs.*;
-
-import java.io.IOException;
-import java.io.InputStream;
 
 public class ModConfigs {
     public static GemBoxConfig GEM_BOX;
@@ -19,6 +13,7 @@ public class ModConfigs {
     public static VaultarBoxConfig VAULTAR_BOX;
     public static UnhingedScavengerConfig UNHINGED_SCAVENGER;
     public static BallisticBingoConfig BALLISTIC_BINGO_CONFIG;
+    public static CorruptedObjectiveConfig CORRUPTED_OBJECTIVE;
 
     public static HauntedBraziersConfig HAUNTED_BRAZIERS;
     public static EnchantedElixirConfig ENCHANTED_ELIXIR;

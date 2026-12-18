@@ -67,6 +67,9 @@ public class ModBlocks {
     public static final Block COMPRESSED_VAULT_ESSENCE_2;
     public static final Block COMPRESSED_VAULT_CARBON;
     public static final Block KNOWLEDGE_STAR_BLOCK;
+    public static final FracturedObelisk FRACTURED_OBELISK;
+    public static final MonolithControllerBlock MONOLITH_CONTROLLER;
+    public static final Block NULLITE_ORE;
 
 
     public static final HellishSandBlock WENDARR_SAND;
@@ -129,6 +132,8 @@ public class ModBlocks {
     public static final BlockEntityType<DecoWendarrAltarTileEntity> DECO_WENDARR_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE;
     public static final BlockEntityType<DecoVelaraAltarTileEntity> DECO_VELARA_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE;
     public static final BlockEntityType<BrewingAltarTileEntity> BREWING_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE;
+    public static final BlockEntityType<FracturedObeliskTileEntity> FRACTURED_OBELISK_TILE_ENTITY_BLOCK_ENTITY_TYPE;
+    public static final BlockEntityType<MonolithControllerTileEntity> MONOLITH_CONTROLLER_BLOCK_ENTITY_TYPE;
     public static final BlockEntityType<BackpackBlockEntity> SOPHISTICATED_BACKPACK;
     public static final BlockEntityType<CardboardBoxTileEntity> RED_CARDBOARD_BOX_TILE_ENTITY;
     public static final BlockEntityType<CardboardBoxTileEntity> YELLOW_CARDBOARD_BOX_TILE_ENTITY;
@@ -173,6 +178,9 @@ public class ModBlocks {
         OMEGA_POG_BLOCK = new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).strength(9.0F, 60000.0F));
         ECHO_POG_BLOCK = new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).strength(6.0F, 40000.0F));
         GEM_POG_BLOCK = new Block(BlockBehaviour.Properties.copy(Blocks.NETHERITE_BLOCK).strength(3.0F, 1000.0F));
+        FRACTURED_OBELISK = new FracturedObelisk();
+        MONOLITH_CONTROLLER = new MonolithControllerBlock();
+        NULLITE_ORE = new Block(BlockBehaviour.Properties.of(Material.STONE).strength(250F, 1500F));
         COMPRESSED_VAULT_CARBON = new Block(BlockBehaviour.Properties.copy(Blocks.GOLD_BLOCK).strength(3.0F, 6.0F));
         COMPRESSED_VAULT_DIAMOND_BLOCK = new Block(BlockBehaviour.Properties.copy(Blocks.DIAMOND_BLOCK).strength(5.0F, 500.0F));
         COMPRESSED_VAULT_ESSENCE = new Block(BlockBehaviour.Properties.copy(Blocks.SAND).strength(8.0F, 200.0F));
@@ -198,6 +206,8 @@ public class ModBlocks {
         DECO_WENDARR_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(DecoWendarrAltarTileEntity::new, new Block[]{DECO_WENDARR_ALTAR_BLOCK}).build((Type)null);
         DECO_VELARA_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(DecoVelaraAltarTileEntity::new, new Block[]{DECO_VELARA_ALTAR_BLOCK}).build((Type)null);
         BREWING_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(BrewingAltarTileEntity::new, new Block[]{BREWING_ALTAR}).build((Type)null);
+        FRACTURED_OBELISK_TILE_ENTITY_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(FracturedObeliskTileEntity::new, new Block[]{FRACTURED_OBELISK}).build(null);
+        MONOLITH_CONTROLLER_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(MonolithControllerTileEntity::new, new Block[]{MONOLITH_CONTROLLER}).build(null);
         SOPHISTICATED_BACKPACK = BlockEntityType.Builder.of(BackpackBlockEntity::new, new Block[]{XL_BACKPACK}).build((Type)null);
 
         PROTECT_VILLAGER_CONTROLLER_PROXY = new ProtectVillagerControllerProxyBlock();
@@ -260,6 +270,7 @@ public class ModBlocks {
         registerBlock(event, TEMPLE_CONTROLLER_PROXY, WoldsVaults.id("temple_controller_proxy"));
         registerBlock(event, PROTECT_VILLAGER_CONTROLLER, WoldsVaults.id("protect_villager_controller"));
         registerBlock(event, TEMPLE_CONTROLLER, WoldsVaults.id("temple_controller"));
+        registerBlock(event, NULLITE_ORE, WoldsVaults.id("nullite_ore"));
 
     }
     public static void registerTileEntities(RegistryEvent.Register<BlockEntityType<?>> event) {
@@ -336,7 +347,7 @@ public class ModBlocks {
         registerBlockItem(event, YELLOW_CARDBOARD_BOX);
         registerBlockItem(event, GREEN_CARDBOARD_BOX);
         registerBlockItem(event, BLUE_CARDBOARD_BOX);
-
+        registerBlockItem(event, NULLITE_ORE);
     }
 
     public static void registerTileEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {

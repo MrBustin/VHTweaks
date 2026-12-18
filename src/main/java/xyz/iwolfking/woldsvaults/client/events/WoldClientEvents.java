@@ -4,6 +4,7 @@ import iskallia.vault.core.event.Event;
 import xyz.iwolfking.woldsvaults.mixin.accessors.ClientEventsAccessor;
 
 public class WoldClientEvents {
+    public static final RenderTickEvent RENDER_TICK_EVENT = register(new RenderTickEvent());
     public static final TooltipEvent TOOLTIP_EVENT = register(new TooltipEvent());
 
 
