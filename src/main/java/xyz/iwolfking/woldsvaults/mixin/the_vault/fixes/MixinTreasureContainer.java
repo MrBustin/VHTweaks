@@ -9,11 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public class MixinTreasureContainer {
 
     // Match the development and production names of this Minecraft override.
-    @ModifyConstant(
-            method = {"broadcastChanges()V"},
-            constant = @Constant(intValue = 18),
-            remap = false
-    )
+    @ModifyConstant(method = {"broadcastChanges()V"}, constant = @Constant(intValue = 18), remap = true)
     private int speedUpReveal(int original) {
         return 4; // Reveal one occupied slot every 4 ticks
     }

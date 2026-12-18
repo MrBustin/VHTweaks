@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerLevel;
 
 @Mixin(value = WildWestChallengeManager.class, remap = false)
 public abstract class MixinWildWestChallengeManager {
+    //Remove this Mixin when updating to 4.0.2
     @Shadow private BlockCuboid zone;
     @Unique private boolean woldsvaults$activatingRewards;
 
