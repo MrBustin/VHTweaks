@@ -1,6 +1,5 @@
 package xyz.iwolfking.woldsvaults.items;
 
-import iskallia.vault.item.BasicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

@@ -32,8 +32,8 @@ public class AddonLoader {
 
     private static void registerAddon(final AddPackFindersEvent event, final String packName) {
         event.addRepositorySource((packConsumer, constructor) -> {
-            Pack pack = Pack.create(WoldsVaults.MODID + ":" + packName, true, () -> {
-                Path path = ModList.get().getModFileById(WoldsVaults.MODID).getFile().findResource("/" + packName);
+            Pack pack = Pack.create(WoldsVaults.MOD_ID + ":" + packName, true, () -> {
+                Path path = ModList.get().getModFileById(WoldsVaults.MOD_ID).getFile().findResource("/" + packName);
                 return new PathResourcePack(packName, path);
             }, constructor, Pack.Position.TOP, PackSource.DEFAULT);
 

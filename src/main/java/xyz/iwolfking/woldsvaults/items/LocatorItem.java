@@ -1,8 +1,6 @@
 package xyz.iwolfking.woldsvaults.items;
 
-import iskallia.vault.init.ModItems;
 import iskallia.vault.init.ModParticles;
-import iskallia.vault.item.BasicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -12,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -29,7 +26,7 @@ public class LocatorItem extends BasicItem {
     private final int yLevelFilter;
 
     public LocatorItem(ResourceLocation id, Block blockToLocate, int yLevelFilter) {
-        super(id, new Item.Properties().tab(ModItems.VAULT_MOD_GROUP));
+        super(id);
         this.blockToLocate = blockToLocate;
         this.yLevelFilter = yLevelFilter;
     }

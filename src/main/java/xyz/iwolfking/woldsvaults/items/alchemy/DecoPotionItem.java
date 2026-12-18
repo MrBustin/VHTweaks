@@ -1,8 +1,8 @@
 package xyz.iwolfking.woldsvaults.items.alchemy;
 
-import iskallia.vault.item.BasicItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import xyz.iwolfking.woldsvaults.items.BasicItem;
 
 import java.util.List;
 

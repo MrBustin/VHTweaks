@@ -1,8 +1,7 @@
 package xyz.iwolfking.woldsvaults.items;
 
-
-import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.configs.Configs;
+import xyz.iwolfking.woldsvaults.init.ModCreativeTabs;
 import xyz.iwolfking.woldsvaults.util.StatueLootSanitizer;
 import iskallia.vault.init.ModBlocks;
 import net.minecraft.ChatFormatting;
@@ -22,7 +21,7 @@ import java.util.List;
 
 public class LootStatueBlockItem extends BlockItem {
     public LootStatueBlockItem(Block block) {
-        super(block, (new Item.Properties()).tab(WoldsVaults.VAULT_ADDITIONS_TAB).stacksTo(1));
+        super(block, (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
     }
 
     @OnlyIn(Dist.CLIENT)

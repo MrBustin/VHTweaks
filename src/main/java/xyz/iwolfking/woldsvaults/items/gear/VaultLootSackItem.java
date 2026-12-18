@@ -6,7 +6,6 @@ import iskallia.vault.gear.VaultGearHelper;
 import iskallia.vault.gear.VaultGearState;
 import iskallia.vault.gear.VaultGearType;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
-import iskallia.vault.gear.crafting.ProficiencyType;
 import iskallia.vault.gear.data.GearDataCache;
 import iskallia.vault.gear.data.VaultGearData;
 import iskallia.vault.gear.item.VaultGearItem;
@@ -49,12 +48,6 @@ public class VaultLootSackItem extends BasicItem implements VaultGearItem {
         return VaultGearClassification.FOCUS;
     }
 
-//    @NotNull
-//    @Override
-//    public ProficiencyType getCraftingProficiencyType(ItemStack itemStack) {
-//        return ProficiencyType.FOCUS;
-//    }
-
     @NotNull
     @Override
     public VaultGearType getGearType(ItemStack itemStack) {
@@ -62,11 +55,6 @@ public class VaultLootSackItem extends BasicItem implements VaultGearItem {
     }
 
     @Nullable
-    public EquipmentSlot getIntendedSlot(ItemStack itemStack) {
-        return EquipmentSlot.OFFHAND;
-    }
-
-    @javax.annotation.Nullable
     public ResourceLocation getRandomModel(ItemStack stack, Random random, @javax.annotation.Nullable Player player, @javax.annotation.Nullable DiscoveredModelsData discoveredModelsData) {
         VaultGearData gearData = VaultGearData.read(stack);
         EquipmentSlot intendedSlot = this.getGearType(stack).getEquipmentSlot();
@@ -101,7 +89,7 @@ public class VaultLootSackItem extends BasicItem implements VaultGearItem {
     }
 
     public int getMaxDamage(ItemStack stack) {
-        return (Integer)VaultGearData.read(stack).get(ModGearAttributes.DURABILITY, VaultGearAttributeTypeMerger.intSum());
+        return VaultGearData.read(stack).get(ModGearAttributes.DURABILITY, VaultGearAttributeTypeMerger.intSum());
     }
 
     public Component getName(ItemStack stack) {

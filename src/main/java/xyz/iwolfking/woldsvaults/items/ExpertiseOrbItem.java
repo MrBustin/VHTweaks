@@ -1,6 +1,5 @@
 package xyz.iwolfking.woldsvaults.items;
 
-import iskallia.vault.item.BasicItem;
 import iskallia.vault.skill.PlayerVaultStats;
 import iskallia.vault.world.data.PlayerVaultStatsData;
 import net.minecraft.network.chat.Component;

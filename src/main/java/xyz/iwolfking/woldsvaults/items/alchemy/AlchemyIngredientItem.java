@@ -1,6 +1,5 @@
 package xyz.iwolfking.woldsvaults.items.alchemy;
 
-import iskallia.vault.item.BasicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.ResourceLocation;
@@ -12,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import xyz.iwolfking.woldsvaults.api.util.ColorUtil;
 import xyz.iwolfking.woldsvaults.api.util.ComponentUtils;
+import xyz.iwolfking.woldsvaults.items.BasicItem;
 
 import java.util.*;
 import java.util.stream.Collectors;

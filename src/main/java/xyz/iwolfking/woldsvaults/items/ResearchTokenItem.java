@@ -1,7 +1,6 @@
 package xyz.iwolfking.woldsvaults.items;
 
 import iskallia.vault.init.ModConfigs;
-import iskallia.vault.item.BasicItem;
 import iskallia.vault.research.ResearchTree;
 import iskallia.vault.research.type.Research;
 import iskallia.vault.world.data.PlayerResearchesData;
@@ -20,21 +19,21 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
+import xyz.iwolfking.woldsvaults.init.ModCreativeTabs;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 
 import javax.annotation.Nullable;
 import java.util.List;
 
 public class ResearchTokenItem extends BasicItem {
-    public ResearchTokenItem(ResourceLocation id, Item.Properties properties) {
-        super(id, properties);
+    public ResearchTokenItem(ResourceLocation id) {
+        super(id);
     }
 
     @Nullable
@@ -68,7 +67,7 @@ public class ResearchTokenItem extends BasicItem {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, InteractionHand hand) {
         ItemStack heldStack = player.getMainHandItem();
         if(!hand.equals(InteractionHand.MAIN_HAND) || !(heldStack.getItem() instanceof ResearchTokenItem) || !player.isShiftKeyDown()) {
             return InteractionResultHolder.pass(heldStack);
@@ -111,7 +110,7 @@ public class ResearchTokenItem extends BasicItem {
 
     @Override
     public void fillItemCategory(CreativeModeTab category, @NotNull NonNullList<ItemStack> items) {
-        if (category.equals(iskallia.vault.init.ModItems.VAULT_MOD_GROUP)) {
+        if (category.equals(ModCreativeTabs.WOLDS_VAULTS)) {
             items.add(create("Waystones"));
         }
     }

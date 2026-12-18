@@ -4,7 +4,6 @@ import iskallia.vault.VaultMod;
 import iskallia.vault.gear.attribute.VaultGearAttribute;
 import iskallia.vault.gear.attribute.VaultGearAttributeRegistry;
 import iskallia.vault.gear.reader.VaultGearModifierReader;
-import iskallia.vault.item.BasicItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -12,13 +11,13 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
+import xyz.iwolfking.woldsvaults.init.ModCreativeTabs;
 import xyz.iwolfking.woldsvaults.init.ModItems;
 
 import javax.annotation.Nullable;
@@ -28,9 +27,8 @@ public class ToolModifierNullifyingItem extends BasicItem {
 
     List<String> CHISELING_MODIFIER_TYPES = List.of("copiously", "reaping", "picking", "axing", "shovelling", "ornate_affinity", "coin_affinity", "gilded_affinity", "living_affinity", "wooden_affinity", "hammering", "hydrovoid", "rotating", "durability", "immortality", "mining_speed", "item_quantity", "item_rarity", "trap_disarming", "soulbound", "smelting", "pulverizing");
 
-
-    public ToolModifierNullifyingItem(ResourceLocation id, Item.Properties properties) {
-        super(id, properties);
+    public ToolModifierNullifyingItem(ResourceLocation id) {
+        super(id);
     }
 
     @Nullable
@@ -64,12 +62,6 @@ public class ToolModifierNullifyingItem extends BasicItem {
         return stack;
     }
 
-    public static void setModifierTag(ItemStack stack, String tag) {
-        if (!stack.isEmpty() && stack.getItem() instanceof ToolModifierNullifyingItem) {
-            stack.getOrCreateTag().putString("modifier", tag);
-        }
-    }
-
     @OnlyIn(Dist.CLIENT)
     public void appendHoverText(ItemStack stack, Level worldIn, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, worldIn, tooltip, flag);
@@ -88,7 +80,7 @@ public class ToolModifierNullifyingItem extends BasicItem {
 
     @Override
     public void fillItemCategory(CreativeModeTab category, @NotNull NonNullList<ItemStack> items) {
-        if (category.equals(iskallia.vault.init.ModItems.VAULT_MOD_GROUP)) {
+        if (category.equals(ModCreativeTabs.WOLDS_VAULTS)) {
             for(String modifierType : CHISELING_MODIFIER_TYPES) {
                 items.add(create(modifierType));
             }

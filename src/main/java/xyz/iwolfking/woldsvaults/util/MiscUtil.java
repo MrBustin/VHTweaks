@@ -24,7 +24,7 @@ import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.configs.overworld.VaultConfigRegistry;
 import xyz.iwolfking.woldsvaults.core.vault.PlayerAdditionalVaultStats;
 import xyz.iwolfking.woldsvaults.data.PlayerAdditionalVaultStatData;
-import xyz.iwolfking.woldsvaults.init.overworld.OverworldVaultSounds;
+import xyz.iwolfking.woldsvaults.init.ModSounds;
 import xyz.iwolfking.woldsvaults.network.overworld.ClientboundOverworldVaultCompassPacket;
 import xyz.iwolfking.woldsvaults.network.overworld.OverworldVaultNetwork;
 import xyz.iwolfking.woldsvaults.world.overworld.PortalData;
@@ -109,7 +109,7 @@ public class MiscUtil {
     public static void notifyPlayers(MinecraftServer server, PortalData data, String messageTemplate, BlockPos compassTarget) {
         server.getPlayerList().getPlayers().forEach(player -> {
             if (VaultConfigRegistry.OVERWORLD_VAULTS_GENERAL_CONFIG.PLAY_SOUND_ON_OPEN) {
-                player.getLevel().playSound(null, player.blockPosition(), OverworldVaultSounds.PORTAL_SPAWN.get(), SoundSource.MASTER, 0.4f, 1.25f);
+                player.getLevel().playSound(null, player.blockPosition(), ModSounds.PORTAL_SPAWN.get(), SoundSource.MASTER, 0.4f, 1.25f);
             }
         });
 

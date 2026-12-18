@@ -14,7 +14,7 @@ public class PacketHandler {
     private static final String PROTOCOL_VERSION = "1";
 
     public static SimpleChannel channel = NetworkRegistry.ChannelBuilder
-            .named(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MODID, "woldsvaults"))
+            .named(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "woldsvaults"))
             .clientAcceptedVersions(PROTOCOL_VERSION::equals)
             .serverAcceptedVersions(PROTOCOL_VERSION::equals)
             .networkProtocolVersion(() -> PROTOCOL_VERSION)

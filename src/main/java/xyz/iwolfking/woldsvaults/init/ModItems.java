@@ -14,6 +14,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackItem;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.items.*;
 
+import xyz.iwolfking.woldsvaults.items.BasicItem;
 import xyz.iwolfking.woldsvaults.items.alchemy.AlchemyIngredientItem;
 import xyz.iwolfking.woldsvaults.items.alchemy.CatalystItem;
 import xyz.iwolfking.woldsvaults.items.alchemy.DecoPotionItem;
@@ -24,7 +25,6 @@ import xyz.iwolfking.woldsvaults.items.rings.*;
 import java.util.Random;
 
 import static iskallia.vault.init.ModItems.GEAR_GROUP;
-import static iskallia.vault.init.ModItems.VAULT_MOD_GROUP;
 import xyz.iwolfking.woldsvaults.items.ColoredVelvetBedItem;
 import xyz.iwolfking.woldsvaults.items.LootStatueBlockItem;
 import xyz.iwolfking.woldsvaults.items.PowerCrystal;
@@ -48,7 +48,6 @@ public class ModItems {
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_DOOMSAYER;
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_ZEALOT;
     public static VaultBattleStaffItem BATTLESTAFF;
-    //public static VaultBowItem BOW;
 
     public static VaultTridentItem TRIDENT;
     public static VaultPlushieItem PLUSHIE;
@@ -56,8 +55,6 @@ public class ModItems {
 
     //vaultarang
     public static VaultRangItem RANG;
-
-    //public static VaultAmuletItem VAULT_AMULET;
 
     public static LootableItem GEM_BOX;
     public static LootableItem SUPPLY_BOX;
@@ -112,7 +109,7 @@ public class ModItems {
     public static BasicItem UBER_CHAOS_CATALYST;
     public static ToolModifierNullifyingItem CHISELING_FOCUS;
     public static AirMobilityItem ZEPHYR_CHARM;
-    public static VaultBasicFoodItem VAULT_ROCK_CANDY;
+    public static BasicFoodItem VAULT_ROCK_CANDY;
 
     public static AlchemyIngredientItem ROTTEN_HEART;
     public static AlchemyIngredientItem ROTTEN_APPLE;
@@ -149,9 +146,6 @@ public class ModItems {
     public static BasicItem GEM_REAGENT_XENIUM;
     public static BasicItem GEM_REAGENT_SPARKLETINE;
     public static BasicItem GEM_REAGENT_TUBIUM;
-
-    public static GreedTreeResetItem GREED_TREE_RESET_ITEM;
-
 
     //Zealot items
     public static BasicItem TOME_OF_TENOS;
@@ -199,14 +193,14 @@ public class ModItems {
         PLUSHIE = new VaultPlushieItem(VaultMod.id("plushie"), (new Item.Properties()).tab(GEAR_GROUP).stacksTo(1));
         LOOT_SACK = new VaultLootSackItem(VaultMod.id("loot_sack"), (new Item.Properties()).tab(GEAR_GROUP).stacksTo(1));
         RANG = new VaultRangItem(VaultMod.id("rang"), (new Item.Properties()).tab(GEAR_GROUP).stacksTo(1));
-        GEM_BOX = new LootableItem(WoldsVaults.id("gem_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.GEM_BOX.POOL.getRandom(rand).generateItemStack()));
-        SUPPLY_BOX = new LootableItem(WoldsVaults.id("supply_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.SUPPLY_BOX.POOL.getRandom(rand).generateItemStack()));
-        AUGMENT_BOX = new LootableItem(WoldsVaults.id("augment_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.AUGMENT_BOX.POOL.getRandom(rand).generateItemStack()));
-        INSCRIPTION_BOX = new LootableItem(WoldsVaults.id("inscription_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.INSCRIPTION_BOX.POOL.getRandom(rand).generateItemStack()));
-        OMEGA_BOX = new LootableItem(WoldsVaults.id("omega_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.OMEGA_BOX.POOL.getRandom(rand).generateItemStack()));
-        CATALYST_BOX = new LootableItem(WoldsVaults.id("catalyst_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.CATALYST_BOX.POOL.getRandom(rand).generateItemStack()));
-        ENIGMA_EGG = new LootableItem(WoldsVaults.id("enigma_egg"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.ENIGMA_EGG.POOL.getRandom(rand).generateItemStack()));
-        VAULTAR_BOX = new LootableItem(WoldsVaults.id("vaultar_box"), (new Item.Properties()).tab(VAULT_MOD_GROUP), () -> (ModConfigs.VAULTAR_BOX.POOL.getRandom(rand).generateItemStack()));
+        GEM_BOX = new LootableItem(WoldsVaults.id("gem_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.GEM_BOX.POOL.getRandom(rand).generateItemStack()));
+        SUPPLY_BOX = new LootableItem(WoldsVaults.id("supply_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.SUPPLY_BOX.POOL.getRandom(rand).generateItemStack()));
+        AUGMENT_BOX = new LootableItem(WoldsVaults.id("augment_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.AUGMENT_BOX.POOL.getRandom(rand).generateItemStack()));
+        INSCRIPTION_BOX = new LootableItem(WoldsVaults.id("inscription_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.INSCRIPTION_BOX.POOL.getRandom(rand).generateItemStack()));
+        OMEGA_BOX = new LootableItem(WoldsVaults.id("omega_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.OMEGA_BOX.POOL.getRandom(rand).generateItemStack()));
+        CATALYST_BOX = new LootableItem(WoldsVaults.id("catalyst_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.CATALYST_BOX.POOL.getRandom(rand).generateItemStack()));
+        ENIGMA_EGG = new LootableItem(WoldsVaults.id("enigma_egg"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.ENIGMA_EGG.POOL.getRandom(rand).generateItemStack()));
+        VAULTAR_BOX = new LootableItem(WoldsVaults.id("vaultar_box"), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS), () -> (ModConfigs.VAULTAR_BOX.POOL.getRandom(rand).generateItemStack()));
         BENITOITE_GEMSTONE = new BasicScavengerItem("benitoite_gemstone");
         WUTODIC_GEMSTONE = new BasicScavengerItem("wutodic_gemstone");
         ECHOING_GEMSTONE = new BasicScavengerItem("echoing_gemstone");
@@ -219,36 +213,36 @@ public class ModItems {
         ONE_UP_MUSHROOM = new OneUpMushroomItem(WoldsVaults.id("one_up_mushroom"));
         SUPER_MUSHROOM = new SuperMushroomItem(WoldsVaults.id("super_mushroom"));
 
-        WOLD_EGG = new BasicMobEggItem(WoldsVaults.id("wold_spawn_egg"), () -> ModEntities.WOLD, 1447446, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        VAULT_NECROMANCER_EGG = new BasicMobEggItem(WoldsVaults.id("vault_necromancer_spawn_egg"), () -> ModEntities.VAULT_NECROMANCER, 9804699, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        BOOGIEMAN_EGG = new BasicMobEggItem(WoldsVaults.id("boogieman_spawn_egg"), () -> iskallia.vault.init.ModEntities.BOOGIEMAN, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        MONSTER_EYE_EGG = new BasicMobEggItem(WoldsVaults.id("monster_eye_spawn_egg"), () -> iskallia.vault.init.ModEntities.MONSTER_EYE, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        ROBOT_EGG = new BasicMobEggItem(WoldsVaults.id("robot_spawn_egg"), () -> iskallia.vault.init.ModEntities.ROBOT, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        BLUE_BLAZE_EGG = new BasicMobEggItem(WoldsVaults.id("blue_blaze_spawn_egg"), () -> iskallia.vault.init.ModEntities.BLUE_BLAZE, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(VAULT_MOD_GROUP));
+        WOLD_EGG = new BasicMobEggItem(WoldsVaults.id("wold_spawn_egg"), () -> ModEntities.WOLD, 1447446, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
+        VAULT_NECROMANCER_EGG = new BasicMobEggItem(WoldsVaults.id("vault_necromancer_spawn_egg"), () -> ModEntities.VAULT_NECROMANCER, 9804699, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
+        BOOGIEMAN_EGG = new BasicMobEggItem(WoldsVaults.id("boogieman_spawn_egg"), () -> iskallia.vault.init.ModEntities.BOOGIEMAN, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
+        MONSTER_EYE_EGG = new BasicMobEggItem(WoldsVaults.id("monster_eye_spawn_egg"), () -> iskallia.vault.init.ModEntities.MONSTER_EYE, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
+        ROBOT_EGG = new BasicMobEggItem(WoldsVaults.id("robot_spawn_egg"), () -> iskallia.vault.init.ModEntities.ROBOT, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
+        BLUE_BLAZE_EGG = new BasicMobEggItem(WoldsVaults.id("blue_blaze_spawn_egg"), () -> iskallia.vault.init.ModEntities.BLUE_BLAZE, 333333, DyeColor.GRAY.getId(), (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS));
 
-        ALTAR_DECATALYZER = new AltarResetItem(WoldsVaults.id("altar_recatalyzer"), (new Item.Properties().tab(VAULT_MOD_GROUP).rarity(Rarity.RARE)));
+        ALTAR_DECATALYZER = new AltarResetItem(WoldsVaults.id("altar_recatalyzer"), (new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).rarity(Rarity.RARE)));
         CHROMATIC_IRON_ANGEL_RING = new ChromaticIronAngelRing();
         CHROMATIC_GOLD_ANGEL_RING= new ChromaticGoldAngelRing();
         CHROMATIC_STEEL_ANGEL_RING = new ChromaticSteelAngelRing();
         BLACK_CHROMATIC_STEEL_ANGEL_RING = new BlackChromaticSteelAngelRing();
         PRISMATIC_ANGEL_RING = new PrismaticAngelRing();
         EXPERTISE_ORB_ITEM = new ExpertiseOrbItem(WoldsVaults.id("expertise_orb"));
-        FRENZY_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_frenzy"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        PROSPEROUS_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_prosperous"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        ALL_SEEING_EYE_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_all_seeing_eye"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        ENCHANTED_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_enchanted"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        VENDOOR_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_vendoors"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        MYTHIC_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_mythic"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        REPAIR_AUGMENTER = new BasicItem(WoldsVaults.id("repair_augmenter"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        CRYSTAL_REINFORCEMENT = new BasicItem(WoldsVaults.id("crystal_reinforcement"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        RESONATING_REINFORCEMENT = new BasicItem(WoldsVaults.id("resonating_reinforcement"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        STYLISH_FOCUS = new BasicItem(WoldsVaults.id("stylish_focus"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
-        UBER_CHAOS_CATALYST = new BasicItem(WoldsVaults.id("uber_chaos_catalyst"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
+        FRENZY_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_frenzy"));
+        PROSPEROUS_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_prosperous"));
+        ALL_SEEING_EYE_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_all_seeing_eye"));
+        ENCHANTED_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_enchanted"));
+        VENDOOR_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_vendoors"));
+        MYTHIC_CAPSTONE = new BasicItem(WoldsVaults.id("capstone_mythic"));
+        REPAIR_AUGMENTER = new BasicItem(WoldsVaults.id("repair_augmenter"));
+        CRYSTAL_REINFORCEMENT = new BasicItem(WoldsVaults.id("crystal_reinforcement"));
+        RESONATING_REINFORCEMENT = new BasicItem(WoldsVaults.id("resonating_reinforcement"));
+        STYLISH_FOCUS = new BasicItem(WoldsVaults.id("stylish_focus"));
+        UBER_CHAOS_CATALYST = new BasicItem(WoldsVaults.id("uber_chaos_catalyst"));
         HASTY_POMEGRANATE = new HastyPomegranteItem(WoldsVaults.id("hasty_pomegranate"), 1200);
         WISDOM_FRUIT = new WisdomFruitItem(WoldsVaults.id("wisdom_fruit"));
-        CHISELING_FOCUS = new ToolModifierNullifyingItem(WoldsVaults.id("chiseling_focus"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
+        CHISELING_FOCUS = new ToolModifierNullifyingItem(WoldsVaults.id("chiseling_focus"));
         ZEPHYR_CHARM = new AirMobilityItem(WoldsVaults.id("zephyr_charm"));
-        VAULT_ROCK_CANDY = new VaultBasicFoodItem(WoldsVaults.id("vault_rock_candy"), (new FoodProperties.Builder()).alwaysEat().fast().nutrition(8).saturationMod(1.4F).build());
+        VAULT_ROCK_CANDY = new BasicFoodItem(WoldsVaults.id("vault_rock_candy"), (new FoodProperties.Builder()).alwaysEat().fast().nutrition(8).saturationMod(1.4F).build());
         ROTTEN_HEART = new AlchemyIngredientItem(WoldsVaults.id("rotten_heart"), AlchemyIngredientItem.AlchemyIngredientType.DEADLY);
         ROTTEN_APPLE = new AlchemyIngredientItem(WoldsVaults.id("rotten_apple"), AlchemyIngredientItem.AlchemyIngredientType.RUTHLESS);
         VERDANT_GLOBULE = new AlchemyIngredientItem(WoldsVaults.id("verdant_globule"), AlchemyIngredientItem.AlchemyIngredientType.NEUTRAL);
@@ -289,18 +283,17 @@ public class ModItems {
         VELARA_APPLE = new BasicItem(WoldsVaults.id("velara_apple"));
         WENDARR_GEM = new BasicItem(WoldsVaults.id("wendarr_gem"));
         POLTERGEIST_PLUM = new PoltergeistPlum(WoldsVaults.id("poltergeist_plum"));
-        ETCHED_VAULT_LAYOUT = new LayoutModificationItem(VAULT_MOD_GROUP, WoldsVaults.id("etched_vault_layout"));
-        RESEARCH_TOKEN = new ResearchTokenItem(WoldsVaults.id("research_token"), (new Item.Properties()).tab(VAULT_MOD_GROUP));
+        ETCHED_VAULT_LAYOUT = new LayoutModificationItem(ModCreativeTabs.WOLDS_VAULTS, WoldsVaults.id("etched_vault_layout"));
+        RESEARCH_TOKEN = new ResearchTokenItem(WoldsVaults.id("research_token"));
         SCAVENGER_POUCH_ITEM = new ItemScavengerPouch(WoldsVaults.id("scavenger_pouch"));
         XL_BACKPACK = new BackpackItem(() -> 216, () -> 8, () -> ModBlocks.XL_BACKPACK, Item.Properties::fireResistant);
-        XL_BACKPACK.setRegistryName(WoldsVaults.MODID, "xl_backpack");
+        XL_BACKPACK.setRegistryName(WoldsVaults.MOD_ID, "xl_backpack");
         BLAZING_FOCUS = new BasicItem(WoldsVaults.id("blazing_focus"));
         ECCENTRIC_FOCUS = new BasicItem(WoldsVaults.id("eccentric_focus"));
         EMPOWERED_FUNDAMENTAL_FOCUS = new BasicItem(WoldsVaults.id("empowered_fundamental_focus"));
         ORB_FRAME = new BasicItem(WoldsVaults.id("orb_frame"));
         SKILL_ESSENCE = new BasicItem(WoldsVaults.id("skill_essence"));
         SKILL_SHARD = new BasicItem(WoldsVaults.id("skill_shard"));
-        GREED_TREE_RESET_ITEM = new GreedTreeResetItem(WoldsVaults.id("greed_neuralizer"));
 
 
         IForgeRegistry<Item> registry = event.getRegistry();
@@ -412,7 +405,6 @@ public class ModItems {
         registry.register(BLAZING_FOCUS);
         registry.register(ECCENTRIC_FOCUS);
         registry.register(EMPOWERED_FUNDAMENTAL_FOCUS);
-        registry.register(GREED_TREE_RESET_ITEM);
         registry.register(ORB_FRAME);
         registry.register(SKILL_ESSENCE);
         registry.register(SKILL_SHARD);
@@ -423,40 +415,40 @@ public class ModItems {
 public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
 
     public static final RegistryObject<Item> POWER_CRYSTAL = ITEMS.register("power_crystal",
-            () -> new PowerCrystal(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            () -> new PowerCrystal(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> POWER_ORB = ITEMS.register("power_orb",
-            () -> new PowerOrb(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            () -> new PowerOrb(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> DAMAGE_CORE = ITEMS.register("damage_core",
-            () -> new Item(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> FRACTURE_CORE = ITEMS.register("fracture_core",
-            () -> new Item(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
-    public static final RegistryObject<Item> LOOT_STATUE_VAULT = ModItems.ITEMS.register("loot_statue_vault",
+    public static final RegistryObject<Item> LOOT_STATUE_VAULT = ITEMS.register("loot_statue_vault",
             () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_VAULT.get()));
 
-    public static final RegistryObject<Item> LOOT_STATUE_GIFT = ModItems.ITEMS.register("loot_statue_gift",
+    public static final RegistryObject<Item> LOOT_STATUE_GIFT = ITEMS.register("loot_statue_gift",
             () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_GIFT.get()));
 
-    public static final RegistryObject<Item> LOOT_STATUE_GIFT_MEGA = ModItems.ITEMS.register("loot_statue_gift_mega",
+    public static final RegistryObject<Item> LOOT_STATUE_GIFT_MEGA = ITEMS.register("loot_statue_gift_mega",
             () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_GIFT_MEGA.get()));
 
-    public static final RegistryObject<Item> LOOT_STATUE_ARENA = ModItems.ITEMS.register("loot_statue_arena",
+    public static final RegistryObject<Item> LOOT_STATUE_ARENA = ITEMS.register("loot_statue_arena",
             () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_ARENA.get()));
 
     public static final RegistryObject<Item> SHIELD = ModItems.ITEMS.register("shield",
-            () -> new Item(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> RAID_PLAQUE_BLOCK_ITEM = ITEMS.register("raid_plaque",
             () -> new RaidPlaqueBlockItem(ModBlocks.RAID_PLAQUE.get()));
 
     public static final RegistryObject<Item> POWER_DUST = ITEMS.register("power_dust",
-            ()->  new Item(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            ()->  new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> POWER_SHARD = ITEMS.register("power_shard",
-            ()->  new Item(new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB)));
+            ()->  new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
 
     public static final RegistryObject<Item> VELVET_BED_ITEM_WHITE = registerBedItem("colored_velvet_bed_white", ModBlocks.VELVET_BED_WHITE);
     public static final RegistryObject<Item> VELVET_BED_ITEM_ORANGE = registerBedItem("colored_velvet_bed_orange", ModBlocks.VELVET_BED_ORANGE);
@@ -477,6 +469,6 @@ public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Forge
 
     private static RegistryObject<Item> registerBedItem(String name, RegistryObject<Block> block) {
         return ITEMS.register(name,
-                () -> new ColoredVelvetBedItem(block.get(), new Item.Properties().tab(WoldsVaults.VAULT_ADDITIONS_TAB).stacksTo(1)));
+                () -> new ColoredVelvetBedItem(block.get(), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1)));
     }
 }

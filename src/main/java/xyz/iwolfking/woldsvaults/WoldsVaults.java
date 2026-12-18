@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -56,13 +55,11 @@ import xyz.iwolfking.woldsvaults.events.overworld.StructureTrackingEventHandler;
 import xyz.iwolfking.woldsvaults.events.overworld.VaultLifecycleEventHandler;
 import xyz.iwolfking.woldsvaults.init.*;
 import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
-import xyz.iwolfking.woldsvaults.init.additions.ModCreativeTab;
 import xyz.iwolfking.woldsvaults.init.additions.ModKeybinds;
 import xyz.iwolfking.woldsvaults.init.client.ModModels;
 import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
 import xyz.iwolfking.woldsvaults.init.client.ModScreens;
 import xyz.iwolfking.woldsvaults.gear.gecko.armor.VaultGeckoArmorRenderer;
-import xyz.iwolfking.woldsvaults.init.overworld.OverworldVaultSounds;
 import xyz.iwolfking.woldsvaults.models.AdditionalModels;
 import xyz.iwolfking.woldsvaults.network.PacketHandler;
 import xyz.iwolfking.woldsvaults.network.overworld.OverworldVaultNetwork;
@@ -72,14 +69,12 @@ import xyz.iwolfking.woldsvaults.objectives.data.EnchantedEventsRegistry;
 import xyz.iwolfking.woldsvaults.world.overworld.structure.OverworldVaultStructures;
 
 // The value here should match an entry in the META-INF/mods.toml file
-@Mod("woldsvaults")
+@Mod(WoldsVaults.MOD_ID)
 public class WoldsVaults {
 
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final String MODID = "woldsvaults";
-    public static final String MOD_ID = MODID;
-    public static final CreativeModeTab VAULT_ADDITIONS_TAB = new ModCreativeTab(MODID);
+    public static final String MOD_ID = "woldsvaults";
 
     public WoldsVaults() {
         ProtectVillagerChallengeManager.registerAdapter();
@@ -88,7 +83,6 @@ public class WoldsVaults {
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ServerConfigs.SPEC, "woldsvaults-server.toml");
         // Register the setup method for modloading
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
-
 
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modEventBus);
@@ -116,7 +110,6 @@ public class WoldsVaults {
         MinecraftForge.EVENT_BUS.addListener(DimensionChangeEvent::onDimensionChange);
         MinecraftForge.EVENT_BUS.addListener(OnPlayerLogin::onPlayerLoginEvent);
         ModCrystalObjectives.init();
-        OverworldVaultSounds.register(modEventBus);
         OverworldVaultStructures.register(modEventBus);
         ModVaultToolMaterials.init();
         new AdditionalModels();
@@ -189,11 +182,11 @@ public class WoldsVaults {
 
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     public static String sId(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path).toString();
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path).toString();
     }
 
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, modid = "woldsvaults")
@@ -202,8 +195,8 @@ public class WoldsVaults {
         @SubscribeEvent
         public static void textureStitch(TextureStitchEvent.Pre event) {
             if (event.getAtlas().location().equals(TextureAtlas.LOCATION_BLOCKS)) {
-                event.addSprite(ResourceLocation.fromNamespaceAndPath(MODID, "gui/bingo/shopping"));
-                event.addSprite(ResourceLocation.fromNamespaceAndPath(MODID, "gui/bingo/vindicator"));
+                event.addSprite(ResourceLocation.fromNamespaceAndPath(MOD_ID, "gui/bingo/shopping"));
+                event.addSprite(ResourceLocation.fromNamespaceAndPath(MOD_ID, "gui/bingo/vindicator"));
             }
         }
     }

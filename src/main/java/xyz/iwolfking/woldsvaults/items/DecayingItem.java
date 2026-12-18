@@ -4,16 +4,13 @@ import iskallia.vault.core.vault.ClientVaults;
 import iskallia.vault.core.vault.Vault;
 import iskallia.vault.core.vault.objective.Objectives;
 import iskallia.vault.init.ModBlocks;
-import iskallia.vault.init.ModItems;
 import iskallia.vault.init.ModSounds;
-import iskallia.vault.item.BasicItem;
 import iskallia.vault.world.data.ServerVaults;
 import net.minecraft.network.chat.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -27,10 +24,9 @@ import java.util.Optional;
 
 public class DecayingItem extends BasicItem {
     private final int secondsUntilExpired;
-    private int tickCount;
 
     public DecayingItem(ResourceLocation id, int secondsUntilExpired) {
-        super(id, new Item.Properties().tab(ModItems.VAULT_MOD_GROUP));
+        super(id);
         this.secondsUntilExpired = secondsUntilExpired;
     }
 
