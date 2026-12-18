@@ -31,8 +31,6 @@ import xyz.iwolfking.woldsvaults.items.PowerCrystal;
 import xyz.iwolfking.woldsvaults.items.PowerOrb;
 import xyz.iwolfking.woldsvaults.items.RaidPlaqueBlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = "woldsvaults", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModItems {
@@ -505,9 +503,6 @@ public class ModItems {
         registry.register(VELVET_BED_ITEM_BLACK);
 
     }
-
-    // Merged from the former init.additions class.
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
 
     private static ColoredVelvetBedItem registerBedItem(String name, Block block) {
                 return new ColoredVelvetBedItem(name, block, new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
