@@ -183,6 +183,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         vbb.setModels(vbb.partialState().with(DecoIdonaAltarBlock.FACING, Direction.EAST),
                 vbb.partialState().modelForState().modelFile(existingModel).rotationY(270).build());
 
-        itemModels().withExistingParent("deco_god_altar_" + god.getName().toLowerCase(), VaultMod.id("block/god_altar/" + god.getName().toLowerCase()));
+        itemModels().withExistingParent(god.getName().toLowerCase() + "_altar", VaultMod.id("block/god_altar/" + god.getName().toLowerCase()));
     }
 }
