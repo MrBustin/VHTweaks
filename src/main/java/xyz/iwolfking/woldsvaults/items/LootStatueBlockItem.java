@@ -23,6 +23,7 @@ import java.util.List;
 public class LootStatueBlockItem extends BlockItem {
     public LootStatueBlockItem(ResourceLocation id, Block block) {
         super(block, (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
+        setRegistryName(id);
     }
 
     @OnlyIn(Dist.CLIENT)
