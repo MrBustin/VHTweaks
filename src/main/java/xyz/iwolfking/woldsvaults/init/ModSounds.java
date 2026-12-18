@@ -23,6 +23,8 @@ public class ModSounds {
     public static SoundEvent LOGINAR_HURT;
     public static SoundEvent LOGINAR_ATTACK;
     public static SoundEvent WITCHSKALL_IDLE;
+    public static SoundEvent DARK;
+    public static SoundEvent OMINOUS_AMBIENCE;
 
 
     public static void registerSounds(RegistryEvent.Register<SoundEvent> event) {
@@ -39,6 +41,8 @@ public class ModSounds {
         LOGINAR_HURT = registerSound(event, "loginar_hurt");
         LOGINAR_ATTACK = registerSound(event, "loginar_attack");
         WITCHSKALL_IDLE = registerSound(event, "witchskall_idle");
+        DARK = registerSound(event, "dark");
+        OMINOUS_AMBIENCE = registerSound(event, "ominous_ambience");
 
     }
 
@@ -54,39 +58,39 @@ public class ModSounds {
 public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, WoldsVaults.MOD_ID);
 
     public static final RegistryObject<SoundEvent> BLADE_FRENZY = SOUNDS.register("blade_frenzy",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "blade_frenzy")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "blade_frenzy")));
 
     /* Player Specific sounds */
     public static final RegistryObject<SoundEvent> HOY_ACTIVATE_ARCHON = SOUNDS.register("hoy_activate_archon",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_activate_archon")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_activate_archon")));
 
     public static final RegistryObject<SoundEvent> HOY_ARCHON_BOLT = SOUNDS.register("hoy_archon_bolt",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_archon_bolt")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_archon_bolt")));
 
     public static final RegistryObject<SoundEvent> HOY_DASH = SOUNDS.register("hoy_dash",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_dash")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_dash")));
 
     public static final RegistryObject<SoundEvent> HOY_ACTIVATE_MANASHIELD = SOUNDS.register("hoy_activate_manashield",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_activate_manashield")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_activate_manashield")));
 
     public static final RegistryObject<SoundEvent> HOY_MANASHIELD_HIT = SOUNDS.register("hoy_manashield_hit",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_manashield_hit")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_manashield_hit")));
 
     public static final RegistryObject<SoundEvent> TIGER_ACTIVATE_ARCHON = SOUNDS.register("tiger_activate_archon",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "tiger_activate_archon")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "tiger_activate_archon")));
 
     public static final RegistryObject<SoundEvent> TIGER_ARCHON_BOLT = SOUNDS.register("tiger_archon_bolt",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "tiger_archon_bolt")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "tiger_archon_bolt")));
 
     public static final RegistryObject<SoundEvent> TIGER_DASH = SOUNDS.register("tiger_dash",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "tiger_dash")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "tiger_dash")));
 
     public static final RegistryObject<SoundEvent> TIGER_ACTIVATE_MANASHIELD = SOUNDS.register("tiger_activate_manashield",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "tiger_activate_manashield")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "tiger_activate_manashield")));
 
     public static final RegistryObject<SoundEvent> HOY_ELYTRA_GLIDE = SOUNDS.register("hoy_elytra_glide",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "hoy_elytra_glide")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "hoy_elytra_glide")));
 
     public static final RegistryObject<SoundEvent> FART = SOUNDS.register("fart",
-            () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, "fart")));
+            () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "fart")));
 }

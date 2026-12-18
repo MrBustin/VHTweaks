@@ -3,7 +3,6 @@ package xyz.iwolfking.woldsvaults.events.overworld;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.AdvancementEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,15 +30,15 @@ public class OverworldVaultEventHandler {
 
     @SubscribeEvent
     public static void onAdvancement(AdvancementEvent event) {
-        if (!event.getAdvancement().getId().equals(new ResourceLocation("woldsvaults:exploration/root"))) return;
+        if (!event.getAdvancement().getId().equals(ResourceLocation.parse("woldsvaults:exploration/root"))) return;
 
         ServerLevel serverWorld = (ServerLevel) event.getPlayer().level;
         BlockPos pos = event.getPlayer().blockPosition();
 
         List<Block> blocksToSearch = new ArrayList<>();
-        blocksToSearch.add(Registry.BLOCK.get(new ResourceLocation("the_vault:chiseled_vault_stone")));
-        blocksToSearch.add(Registry.BLOCK.get(new ResourceLocation("the_vault:chromatic_iron_block")));
-        blocksToSearch.add(Registry.BLOCK.get(new ResourceLocation("the_vault:bumbo_polished_vault_stone")));
+        blocksToSearch.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:chiseled_vault_stone")));
+        blocksToSearch.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:chromatic_iron_block")));
+        blocksToSearch.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:bumbo_polished_vault_stone")));
 
         BlockPos hunterSpawnPos = isBlockNearby(serverWorld, pos, blocksToSearch, 20);
         EntityType<?> entityType = EntityType.byString(vaultFighterEntity).orElse(null);
@@ -116,7 +116,7 @@ public class OverworldVaultEventHandler {
 
     @SubscribeEvent
     public static void onEntityDeath(LivingDeathEvent event) {
-        if (event.getEntity().getPassengers().size() > 0) {
+        if (!event.getEntity().getPassengers().isEmpty()) {
             Entity entity = event.getEntity();
             Entity passenger = entity.getPassengers().get(0);
             if (passenger instanceof ArmorStand) {

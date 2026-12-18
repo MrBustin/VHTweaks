@@ -26,10 +26,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = VaultPortalBlock.class)
+@Mixin(value = VaultPortalBlock.class, remap = false)
 public class VaultPortalBlockMixin {
-    @Unique private static final ResourceLocation BEGINNERS_INSURANCE_ID = new ResourceLocation("the_vault", "beginners_insurance");
-    @Unique private static final ResourceLocation BEGINNERS_GRACE_ID = new ResourceLocation("the_vault", "beginners_grace");
+    @Unique private static final ResourceLocation BEGINNERS_INSURANCE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_insurance");
+    @Unique private static final ResourceLocation BEGINNERS_GRACE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_grace");
 
     @Inject(method = "entityInside", at = @At(value = "INVOKE", target = "Liskallia/vault/block/entity/VaultPortalTileEntity;getData()Ljava/util/Optional;"))
     public void setPortalToPlayerLevel(BlockState state, Level level, BlockPos pos, Entity entity, CallbackInfo ci) {
@@ -38,7 +38,7 @@ public class VaultPortalBlockMixin {
             if (savedData.hasActiveOverworldVault()) {
                 PortalData data = savedData.getFirstActivePortalData();
                 BlockPos portalFrameCenter = data.getPortalFrameCenterPos();
-                if (isPortalBlock(pos, portalFrameCenter, data)) {
+                if (vHTweaks$isPortalBlock(pos, portalFrameCenter, data)) {
                     BlockEntity te = level.getBlockEntity(pos);
                     VaultPortalTileEntity portal = te instanceof VaultPortalTileEntity ? (VaultPortalTileEntity)te : null;
                     if(portal != null && portal.getData().isPresent()) {
@@ -47,14 +47,14 @@ public class VaultPortalBlockMixin {
                         if (entity instanceof ServerPlayer player) {
                             playerVaultLevel = OverworldVaultCrystalUtil.capOverworldVaultLevel(PlayerVaultStatsData.get((ServerLevel)player.level).getVaultStats(player).getVaultLevel());
                             if (playerVaultLevel <= 20) {
-                                addBeginnerModifierIfMissing(crystalData, BEGINNERS_INSURANCE_ID);
-                                addBeginnerModifierIfMissing(crystalData, BEGINNERS_GRACE_ID);
+                                vHTweaks$addBeginnerModifierIfMissing(crystalData, BEGINNERS_INSURANCE_ID);
+                                vHTweaks$addBeginnerModifierIfMissing(crystalData, BEGINNERS_GRACE_ID);
                             }
                         }
 
                         if(crystalData.getProperties().getLevel().isEmpty()) {
                             int vaultLevel;
-                            if (entity instanceof Player player && VaultConfigRegistry.OVERWORLD_VAULTS_GENERAL_CONFIG.SET_LEVEL_OF_ENTERING_PLAYER_OVERWORLD_VAULT) {
+                            if (entity instanceof Player && VaultConfigRegistry.OVERWORLD_VAULTS_GENERAL_CONFIG.SET_LEVEL_OF_ENTERING_PLAYER_OVERWORLD_VAULT) {
                                 vaultLevel = playerVaultLevel;
                             } else {
                                 vaultLevel = 0;
@@ -69,7 +69,7 @@ public class VaultPortalBlockMixin {
     }
 
     @Unique
-    private void addBeginnerModifierIfMissing(CrystalData crystalData, ResourceLocation modifierId) {
+    private void vHTweaks$addBeginnerModifierIfMissing(CrystalData crystalData, ResourceLocation modifierId) {
         if (crystalData.getModifiers().getList().stream().anyMatch(modifier -> modifierId.equals(modifier.getModifierId()))) {
             return;
         }
@@ -85,7 +85,7 @@ public class VaultPortalBlockMixin {
 
     @Unique
     // Utility method to check if the BlockPos is part of a valid Portal object
-    private boolean isPortalBlock(BlockPos pos, BlockPos portalCenter, PortalData data) {
+    private boolean vHTweaks$isPortalBlock(BlockPos pos, BlockPos portalCenter, PortalData data) {
         Iterable<BlockPos> portalBlocks = data.getSize().getBlockPositions(portalCenter, data.getRotation());
         for (BlockPos blockPos : portalBlocks) {
             if (pos.equals(blockPos)) {

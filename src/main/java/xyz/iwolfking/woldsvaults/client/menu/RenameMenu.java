@@ -19,7 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 
 public class RenameMenu extends AbstractContainerScreen<RenameContainer> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(VaultMod.MOD_ID, "textures/gui/rename_screen.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(VaultMod.MOD_ID, "textures/gui/rename_screen.png");
     private String name;
     private CompoundTag data;
     private Button renameButton;

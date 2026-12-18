@@ -35,7 +35,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.stream.StreamSupport;
 
 public class OverworldVaultCrystalUtil {
     public static final String OverworldVault_CRYSTAL_TAG = "OverworldVaultCrystal";
@@ -43,9 +42,9 @@ public class OverworldVaultCrystalUtil {
 
     private static final int CRYSTAL_PEDESTAL_LOOKUP_Y_SEARCH_RANGE = 8;
     private static final int CRYSTAL_PEDESTAL_MAX_GROUND_DROP = 3;
-    private static final ResourceLocation PEDESTAL_ID = new ResourceLocation("supplementaries", "pedestal");
-    private static final ResourceLocation BEGINNERS_INSURANCE_ID = new ResourceLocation("the_vault", "beginners_insurance");
-    private static final ResourceLocation BEGINNERS_GRACE_ID = new ResourceLocation("the_vault", "beginners_grace");
+    private static final ResourceLocation PEDESTAL_ID = ResourceLocation.fromNamespaceAndPath("supplementaries", "pedestal");
+    private static final ResourceLocation BEGINNERS_INSURANCE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_insurance");
+    private static final ResourceLocation BEGINNERS_GRACE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_grace");
 
     public static ItemStack createCrystalStack(CrystalData crystalData) {
         ItemStack stack = new ItemStack(ModItems.VAULT_CRYSTAL);
@@ -349,7 +348,7 @@ public class OverworldVaultCrystalUtil {
     private static BlockPos findPedestalPos(ServerLevel level, PortalData data) {
         Direction front = getFrontDirection(data.getRotation());
         int distance = data.getSize() == StructureSize.SMALL ? 4 : 5;
-        int baseY = StreamSupport.stream(data.getSize().getFrameBlockPositions(data.getPortalFrameCenterPos(), data.getRotation()).spliterator(), false)
+        int baseY = data.getSize().getFrameBlockPositions(data.getPortalFrameCenterPos(), data.getRotation()).stream()
                 .min(Comparator.comparingInt(BlockPos::getY))
                 .map(BlockPos::getY)
                 .orElse(data.getPortalFrameCenterPos().getY());

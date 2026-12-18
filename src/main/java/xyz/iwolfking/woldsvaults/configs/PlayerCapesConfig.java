@@ -61,7 +61,7 @@ public class PlayerCapesConfig extends Config {
         public ResourceLocation getTextureLocation() {
             if (this.texture == null || this.texture.isEmpty()) return null;
             try {
-                return new ResourceLocation(this.texture);
+                return ResourceLocation.parse(this.texture);
             } catch (net.minecraft.ResourceLocationException e) {
                 return null;
             }

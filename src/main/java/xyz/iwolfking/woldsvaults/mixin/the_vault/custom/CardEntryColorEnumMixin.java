@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 import java.util.Arrays;
 
-@Mixin(CardEntry.Color.class)
+@Mixin(value = CardEntry.Color.class, remap = false)
 public abstract class CardEntryColorEnumMixin {
 
     @Shadow

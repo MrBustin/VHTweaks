@@ -137,10 +137,10 @@ public class PortalUtil {
 
         List<BlockPos> framePosList = data.getSize().getFrameBlockPositions(data.getPortalFrameCenterPos(), data.getRotation());
         List<Block> frameBlocks = new ArrayList<>();
-        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:vault_stone_bricks")));
-        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:vault_stone_bricks_cracked")));
-        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:vault_stone")));
-        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:vault_cobblestone")));
+        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_stone_bricks")));
+        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_stone_bricks_cracked")));
+        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_stone")));
+        frameBlocks.add(ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_cobblestone")));
 
         for(BlockPos framePos : framePosList) {
             Block toPlace = frameBlocks.get(rand.nextInt(frameBlocks.size()));

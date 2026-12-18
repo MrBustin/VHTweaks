@@ -13,7 +13,7 @@ import java.util.List;
 
 @Mixin(IskallianLeavesTileEntity.class)
 public class IskallianLeavesTileEntityMixin {
-    @Shadow @Final private List<String> templateTags;
+    @Shadow(remap = false) @Final private List<String> templateTags;
 
     @Inject(method = "load", at = @At(value = "INVOKE", target = "Ljava/util/List;addAll(Ljava/util/Collection;)Z"))
     public void clearTemplateTags(CompoundTag nbt, CallbackInfo ci) {

@@ -32,74 +32,74 @@ public class StructureTrackingEventHandler {
 
     private static final List<ResourceLocation> validStructures = new ArrayList<>(
             Arrays.asList(
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal1_leafy_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal1_desert_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal1_mesa_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal1_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_desert_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_leafy_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_mesa_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_end_ruin0"),
-                    new ResourceLocation(WoldsVaults.MOD_ID, "portal2_nether_ruin0")
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal1_leafy_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal1_desert_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal1_mesa_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal1_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_desert_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_leafy_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_mesa_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_end_ruin0"),
+                    ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "portal2_nether_ruin0")
             ));
 
     private static final Map<ResourceLocation, Pair<StructureSize, Map<Rotation, BlockPos>>> structureRotationOffsets = Map.of(
-            new ResourceLocation("woldsvaults:portal2_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal2_leafy_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_leafy_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal1_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
+            ResourceLocation.parse("woldsvaults:portal1_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
                     Rotation.NONE, new BlockPos(-1, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal2_desert_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_desert_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal1_desert_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
+            ResourceLocation.parse("woldsvaults:portal1_desert_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal2_mesa_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_mesa_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal1_mesa_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
+            ResourceLocation.parse("woldsvaults:portal1_mesa_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_180, new BlockPos(-1, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal2_end_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_end_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal2_nether_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
+            ResourceLocation.parse("woldsvaults:portal2_nether_ruin0"), new Pair<>(StructureSize.SMALL, Map.of(
                     Rotation.NONE, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, 0),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),
                     Rotation.COUNTERCLOCKWISE_90, new BlockPos(-1, -1, 0)
             )),
-            new ResourceLocation("woldsvaults:portal1_leafy_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
+            ResourceLocation.parse("woldsvaults:portal1_leafy_ruin0"), new Pair<>(StructureSize.LARGE, Map.of(
                     Rotation.NONE, new BlockPos(-1, -1, -1),
                     Rotation.CLOCKWISE_90, new BlockPos(0, -1, -1),
                     Rotation.CLOCKWISE_180, new BlockPos(0, -1, 0),

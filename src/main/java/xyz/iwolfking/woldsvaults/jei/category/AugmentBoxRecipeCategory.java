@@ -57,7 +57,7 @@ public class AugmentBoxRecipeCategory implements IRecipeCategory<AugmentBoxConfi
 
     @Nonnull
     public RecipeType<AugmentBoxConfig> getRecipeType() {
-        return this.RECIPE_TYPE;
+        return RECIPE_TYPE;
     }
 
     @Nonnull

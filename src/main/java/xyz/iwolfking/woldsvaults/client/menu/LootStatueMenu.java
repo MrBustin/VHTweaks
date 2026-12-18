@@ -1,6 +1,5 @@
 package xyz.iwolfking.woldsvaults.client.menu;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import xyz.iwolfking.woldsvaults.blocks.containers.LootStatueContainer;
@@ -27,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LootStatueMenu extends AbstractContainerScreen<LootStatueContainer> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(VaultMod.MOD_ID, "textures/gui/omega_statue_options.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(VaultMod.MOD_ID, "textures/gui/omega_statue_options.png");
     private final List<StatueOptionSlot> slots = new ArrayList<>();
     List<ItemStack> items = new ArrayList<>();
     BlockPos statuePos;
@@ -82,7 +81,7 @@ public class LootStatueMenu extends AbstractContainerScreen<LootStatueContainer>
 
         for (StatueOptionSlot slot : this.slots) {
             this.renderItem(slot.getStack(), startX + slot.getPosX(), startY + slot.getPosY());
-            if (this.isHovering(slot.getPosX(), slot.getPosY(), 16, 16, (double) mouseX, (double) mouseY)) {
+            if (this.isHovering(slot.getPosX(), slot.getPosY(), 16, 16, mouseX, mouseY)) {
                 int l = slot.getPosX();
                 int i1 = slot.getPosY();
                 this.selected = this.slots.indexOf(slot);

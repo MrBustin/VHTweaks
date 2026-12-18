@@ -10,7 +10,7 @@ public class MixinTreasureContainer {
 
     // Match the development and production names of this Minecraft override.
     @ModifyConstant(
-            method = {"broadcastChanges()V", "m_38946_()V"},
+            method = {"broadcastChanges()V"},
             constant = @Constant(intValue = 18),
             remap = false
     )

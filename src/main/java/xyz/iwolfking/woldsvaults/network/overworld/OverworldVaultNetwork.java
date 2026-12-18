@@ -2,7 +2,6 @@ package xyz.iwolfking.woldsvaults.network.overworld;
 
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
@@ -10,7 +9,7 @@ public class OverworldVaultNetwork {
     private static final String PROTOCOL_VERSION = "1";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(WoldsVaults.MOD_ID, "main"),
+            ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "main"),
             () -> PROTOCOL_VERSION,
             PROTOCOL_VERSION::equals,
             PROTOCOL_VERSION::equals

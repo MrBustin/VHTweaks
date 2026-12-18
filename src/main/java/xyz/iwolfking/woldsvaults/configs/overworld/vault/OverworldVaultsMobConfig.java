@@ -1,13 +1,13 @@
 package xyz.iwolfking.woldsvaults.configs.overworld.vault;
 
 import com.google.gson.annotations.Expose;
+import net.minecraftforge.registries.ForgeRegistries;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.configs.overworld.vault.entry.EntityDataEntry;
 import xyz.iwolfking.woldsvaults.world.overworld.PortalData;
 import iskallia.vault.config.Config;
 import iskallia.vault.util.data.WeightedList;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -41,14 +41,14 @@ public class OverworldVaultsMobConfig extends Config {
     @Override
     protected void reset() {
         MODIFIERS_TO_REMOVE_UNTIL_TIER_UP = 5;
-        TIER_0_ENTITY = new EntityDataEntry(new ResourceLocation("the_vault:vault_fighter"), 20.0F, 2.0F);
-        TIER_1_ENTITY = new EntityDataEntry(new ResourceLocation("the_vault:vault_fighter_1"), 25.0F, 4.0F);
-        TIER_2_ENTITY = new EntityDataEntry(new ResourceLocation("the_vault:vault_fighter_2"), 30.0F, 6.0F);
-        TIER_3_ENTITY = new EntityDataEntry(new ResourceLocation("the_vault:vault_fighter_3"), 35.0F, 8.0F);
-        TIER_4_ENTITY = new EntityDataEntry(new ResourceLocation("the_vault:vault_fighter_4"), 40.0F, 10.0F);
+        TIER_0_ENTITY = new EntityDataEntry(ResourceLocation.parse("the_vault:vault_fighter"), 20.0F, 2.0F);
+        TIER_1_ENTITY = new EntityDataEntry(ResourceLocation.parse("the_vault:vault_fighter_1"), 25.0F, 4.0F);
+        TIER_2_ENTITY = new EntityDataEntry(ResourceLocation.parse("the_vault:vault_fighter_2"), 30.0F, 6.0F);
+        TIER_3_ENTITY = new EntityDataEntry(ResourceLocation.parse("the_vault:vault_fighter_3"), 35.0F, 8.0F);
+        TIER_4_ENTITY = new EntityDataEntry(ResourceLocation.parse("the_vault:vault_fighter_4"), 40.0F, 10.0F);
 
-        BOSS_ENTRIES.add(new EntityDataEntry(new ResourceLocation("the_vault:boogieman"), 50.0F, 5.0F), 10);
-        BOSS_ENTRIES.add(new EntityDataEntry(new ResourceLocation("the_vault:robot"), 75.0F, 5.0F), 5);
+        BOSS_ENTRIES.add(new EntityDataEntry(ResourceLocation.parse("the_vault:boogieman"), 50.0F, 5.0F), 10);
+        BOSS_ENTRIES.add(new EntityDataEntry(ResourceLocation.parse("the_vault:robot"), 75.0F, 5.0F), 5);
     }
 
     public void addPortalEntityToWorld(ServerLevel level, int step, PortalData portalData) {
@@ -100,11 +100,11 @@ public class OverworldVaultsMobConfig extends Config {
 
     private BlockPos findSpawnPosition(ServerLevel level, PortalData portalData) {
         List<Block> blocksToSearch = List.of(
-                Registry.BLOCK.get(new ResourceLocation("the_vault:chiseled_vault_stone")),
-                Registry.BLOCK.get(new ResourceLocation("the_vault:chromatic_iron_block")),
-                Registry.BLOCK.get(new ResourceLocation("the_vault:bumbo_polished_vault_stone")),
-                Registry.BLOCK.get(new ResourceLocation("the_vault:vault_stone")),
-                Registry.BLOCK.get(new ResourceLocation("the_vault:vault_cobblestone"))
+                ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:chiseled_vault_stone")),
+                ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:chromatic_iron_block")),
+                ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:bumbo_polished_vault_stone")),
+                ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_stone")),
+                ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:vault_cobblestone"))
         );
 
         BlockPos center = portalData.getPortalFrameCenterPos().below(2);

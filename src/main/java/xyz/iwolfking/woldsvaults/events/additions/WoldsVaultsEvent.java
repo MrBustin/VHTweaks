@@ -10,9 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Map;
 
 public class WoldsVaultsEvent {
-    public static final ResourceLocation BORDER_EXPANSION_ENABLED = new ResourceLocation(WoldsVaults.MOD_ID, "event_re_enable_border_expansion");
-    public static final ResourceLocation ADD_PORTAL_MODIFIERS = new ResourceLocation(WoldsVaults.MOD_ID, "event_add_portal_modifiers");
-    public static final ResourceLocation ADD_VAULT_COMPLETION_ITEM = new ResourceLocation(WoldsVaults.MOD_ID, "event_vault_completion_item");
+    public static final ResourceLocation BORDER_EXPANSION_ENABLED = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "event_re_enable_border_expansion");
+    public static final ResourceLocation ADD_PORTAL_MODIFIERS = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "event_add_portal_modifiers");
+    public static final ResourceLocation ADD_VAULT_COMPLETION_ITEM = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "event_vault_completion_item");
 
     private final int configIndex;
     private int requiredCrystals;

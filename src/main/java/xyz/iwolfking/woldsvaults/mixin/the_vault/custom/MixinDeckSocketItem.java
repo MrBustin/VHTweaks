@@ -53,7 +53,7 @@ public abstract class MixinDeckSocketItem implements RecyclableItem {
 
         if (tier.equals("lesser") || tier.equals("greater")) {
             Optional<VaultRecyclerConfig.RecyclerOutput> output = ModConfigs.VAULT_RECYCLER
-                    .getRecyclingOutput(new ResourceLocation("the_vault", "deck_socket_" + tier));
+                    .getRecyclingOutput(ResourceLocation.fromNamespaceAndPath("the_vault", "deck_socket_" + tier));
             if (output.isPresent()) {
                 return output.get();
             }

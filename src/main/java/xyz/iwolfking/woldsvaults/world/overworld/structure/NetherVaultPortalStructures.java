@@ -125,9 +125,9 @@ public class NetherVaultPortalStructures extends StructureFeature<JigsawConfigur
         return structurePiecesGenerator;
     }
 
-    private static Block CHROMATIC_IRON_ORE = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:chromatic_iron_ore"));
-    private static Block RAW_CHROMATIC_IRON_BLOCK = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:raw_chromatic_iron_block"));
-    private static Block GILDED_SCONCE = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("the_vault:gilded_sconce"));
+    private static final Block CHROMATIC_IRON_ORE = ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:chromatic_iron_ore"));
+    private static final Block RAW_CHROMATIC_IRON_BLOCK = ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:raw_chromatic_iron_block"));
+    private static final Block GILDED_SCONCE = ForgeRegistries.BLOCKS.getValue(ResourceLocation.parse("the_vault:gilded_sconce"));
 
     private static void afterPlace(WorldGenLevel level, StructureFeatureManager structureFeatureManager, ChunkGenerator chunkGenerator, Random random, BoundingBox boundingBox, ChunkPos chunkPos, PiecesContainer piecesContainer) {
 

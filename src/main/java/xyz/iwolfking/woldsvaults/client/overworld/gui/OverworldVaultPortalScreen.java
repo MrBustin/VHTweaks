@@ -25,10 +25,10 @@ public class OverworldVaultPortalScreen extends Screen {
     private static final int VALUE_COLOR = 0xEAF4FF;
     private static final int SECONDARY_COLOR = 0x7F8C96;
     private static final int PLAYER_LEVEL_COLOR = 0xE6D28A;
-    private static final ResourceLocation OVERWORLD_STRUCTURE = new ResourceLocation(WoldsVaults.MOD_ID, "gui_portal_overworld");
-    private static final ResourceLocation NETHER_STRUCTURE = new ResourceLocation(WoldsVaults.MOD_ID, "gui_portal_nether");
-    private static final ResourceLocation END_STRUCTURE = new ResourceLocation(WoldsVaults.MOD_ID, "gui_portal_end");
-    private static final ResourceLocation INACTIVE_STRUCTURE = new ResourceLocation(WoldsVaults.MOD_ID, "gui_portal_inactive");
+    private static final ResourceLocation OVERWORLD_STRUCTURE = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "gui_portal_overworld");
+    private static final ResourceLocation NETHER_STRUCTURE = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "gui_portal_nether");
+    private static final ResourceLocation END_STRUCTURE = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "gui_portal_end");
+    private static final ResourceLocation INACTIVE_STRUCTURE = ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "gui_portal_inactive");
 
     private ClientboundOverworldVaultGuiDataPacket data = new ClientboundOverworldVaultGuiDataPacket(true, false, "inactive", "Unknown", 0x00AAAA, 30000, -1, List.of(), 0, "");
     private float previewYaw = 35.0F;

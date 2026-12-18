@@ -63,7 +63,7 @@ public class PortalSavedData extends SavedData {
             Rotation rotation = Rotation.valueOf(portalTag.getString("Rotation"));
             BlockPos portalFrameCenterPos = BlockPos.of(portalTag.getLong("PortalFrameCenterPos"));
             StructureSize size = StructureSize.valueOf(portalTag.getString("Size"));
-            ResourceKey<Level> dimension = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(portalTag.getString("Dimension")));
+            ResourceKey<Level> dimension = ResourceKey.create(Registry.DIMENSION_REGISTRY, ResourceLocation.parse(portalTag.getString("Dimension")));
             boolean activeState = portalTag.getBoolean("ActiveState");
 
             int modifiersRemoved = activeState ? portalTag.getInt("ModifiersRemoved") : -1;

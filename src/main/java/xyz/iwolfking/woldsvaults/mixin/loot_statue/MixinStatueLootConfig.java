@@ -22,7 +22,7 @@ public class MixinStatueLootConfig {
     private ItemStack getItem(SingleItemEntry entry) {
         ItemStack stack = ItemStack.EMPTY;
         try {
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(entry.ITEM));
+            Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(entry.ITEM));
             stack = new ItemStack(item);
             if (entry.NBT != null && !entry.NBT.equals("{}")) {
                 stack.setTag(TagParser.parseTag(entry.NBT));

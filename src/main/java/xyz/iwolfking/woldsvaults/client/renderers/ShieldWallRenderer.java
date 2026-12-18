@@ -76,7 +76,7 @@ public class ShieldWallRenderer {
 
 
     private static void renderShields(PoseStack stack, MultiBufferSource buffer, LivingEntity entity, float partialTicks, int count, float scale) {
-        ModelResourceLocation modelResourceLocation = new ModelResourceLocation(new ResourceLocation(WoldsVaults.MOD_ID, "shield"), "inventory");
+        ModelResourceLocation modelResourceLocation = new ModelResourceLocation(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "shield"), "inventory");
         Direction[] directions = ArrayUtils.add(Direction.values(), null);
 
         float age = entity.tickCount + partialTicks;

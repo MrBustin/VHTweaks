@@ -48,7 +48,7 @@ public class EventConfig extends Config {
                         createComplexEventEnabledMessage(),
                         2000L,
                         true,
-                        Map.of(new ResourceLocation("the_vault:energizing"), 3, new ResourceLocation("the_vault:item_rarity"), 3)),
+                        Map.of(ResourceLocation.parse("the_vault:energizing"), 3, ResourceLocation.parse("the_vault:item_rarity"), 3)),
                 3);
 
         eventList.add(new EventEntry(

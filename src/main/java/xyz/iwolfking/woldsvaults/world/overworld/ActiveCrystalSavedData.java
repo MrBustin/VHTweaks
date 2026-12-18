@@ -93,7 +93,7 @@ public class ActiveCrystalSavedData extends SavedData {
         data.active = nbt.getBoolean("Active");
         data.pedestalPos = nbt.contains("PedestalPos") ? BlockPos.of(nbt.getLong("PedestalPos")) : BlockPos.ZERO;
         data.dimension = nbt.contains("Dimension")
-                ? ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(nbt.getString("Dimension")))
+                ? ResourceKey.create(Registry.DIMENSION_REGISTRY, ResourceLocation.parse(nbt.getString("Dimension")))
                 : Level.OVERWORLD;
         data.portalIndex = nbt.getInt("PortalIndex");
         data.secondsUntilDecay = nbt.contains("SecondsUntilDecay") ? nbt.getInt("SecondsUntilDecay") : -1;

@@ -17,7 +17,7 @@ public class ModNetwork {
     private static final String VERSION = "1.0.0";
     private static int ID = 0;
 
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(WoldsVaults.MOD_ID, "network"), () -> VERSION, VERSION::equals, VERSION::equals);
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, "network"), () -> VERSION, VERSION::equals, VERSION::equals);
 
 
     public static void initialize() {

@@ -1,7 +1,5 @@
 package xyz.iwolfking.woldsvaults.configs.overworld.vault;
 
-
-
 import com.google.gson.annotations.Expose;
 import com.mojang.datafixers.util.Pair;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
@@ -27,7 +25,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.server.ServerLifecycleHooks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -97,14 +94,14 @@ public class OverworldVaultsPortalConfig extends Config {
                 true
         ), 2);
 
-        NETHER_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_nether_crimson"));
-        NETHER_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_nether_warped"));
-        NETHER_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_nether_blackstone"));
-        NETHER_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_nether_soul"));
+        NETHER_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_nether_crimson"));
+        NETHER_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_nether_warped"));
+        NETHER_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_nether_blackstone"));
+        NETHER_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_nether_soul"));
 
-        VOID_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_void"));
-        VOID_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_end_void"));
-        VOID_VAULT_THEMES.add(new ResourceLocation("the_vault:classic_vault_factory_void"));
+        VOID_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_void"));
+        VOID_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_end_void"));
+        VOID_VAULT_THEMES.add(ResourceLocation.parse("the_vault:classic_vault_factory_void"));
     }
 
 

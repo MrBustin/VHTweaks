@@ -1,7 +1,5 @@
 package xyz.iwolfking.woldsvaults.api.data;
 
-import com.google.common.base.Suppliers;
-import iskallia.vault.gear.attribute.VaultGearAttribute;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -9,11 +7,9 @@ import xyz.iwolfking.vhapi.api.registry.VaultGearRegistry;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.api.util.VaultGearUtils;
 import xyz.iwolfking.woldsvaults.init.ModItems;
-import xyz.iwolfking.woldsvaults.util.VaultGearAttributeHelper;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class WoldConstants {

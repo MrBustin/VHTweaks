@@ -13,7 +13,7 @@ import java.util.List;
 
 @Mixin(VaultChestTileEntity.class)
 public class VaultChestTileEntityMixin {
-    @Shadow @Final private List<String> templateTags;
+    @Shadow(remap = false) @Final private List<String> templateTags;
 
     @Inject(method = "load", at = @At(value = "INVOKE", target = "Ljava/util/List;addAll(Ljava/util/Collection;)Z"))
     public void clearTemplateTags(CompoundTag nbt, CallbackInfo ci) {

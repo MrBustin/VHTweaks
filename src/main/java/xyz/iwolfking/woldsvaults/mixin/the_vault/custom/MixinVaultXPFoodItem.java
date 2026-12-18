@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 /**
  * Forces VaultXPFoodItem to clamp its levelLimit at construction.
  */
-@Mixin(VaultXPFoodItem.class)
+@Mixin(value = VaultXPFoodItem.class, remap = false)
 public class MixinVaultXPFoodItem {
 
     @Unique

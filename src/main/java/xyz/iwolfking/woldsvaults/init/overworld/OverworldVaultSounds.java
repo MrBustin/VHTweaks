@@ -13,11 +13,8 @@ public class OverworldVaultSounds {
 
     public static final RegistryObject<SoundEvent> PORTAL_SPAWN = registerSoundEvent("portal_spawn");
 
-
-
-
     private static RegistryObject<SoundEvent> registerSoundEvent(String name){
-        return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(WoldsVaults.MOD_ID, name)));
+        return SOUNDS.register(name, () -> new SoundEvent(ResourceLocation.fromNamespaceAndPath(WoldsVaults.MOD_ID, name)));
     }
 
     public static void register(IEventBus eventBus){
