@@ -176,6 +176,8 @@ public class ModItems {
 
     public static DecayingItem RUINED_ESSENCE;
     public static LocatorItem OBELISK_RESONATOR;
+    public static BasicItem NULLITE_FRAGMENT;
+    public static BasicItem NULLITE_CRYSTAL;
 
     public static PowerCrystal POWER_CRYSTAL;
     public static PowerOrb POWER_ORB;
@@ -322,6 +324,10 @@ public class ModItems {
         ORB_FRAME = new BasicItem(WoldsVaults.id("orb_frame"));
         SKILL_ESSENCE = new BasicItem(WoldsVaults.id("skill_essence"));
         SKILL_SHARD = new BasicItem(WoldsVaults.id("skill_shard"));
+        RUINED_ESSENCE = new DecayingItem(WoldsVaults.id("ruined_essence"), 300);
+        OBELISK_RESONATOR = new LocatorItem(WoldsVaults.id("obelisk_resonator"), ModBlocks.FRACTURED_OBELISK, 64);
+        NULLITE_FRAGMENT = new BasicItem(WoldsVaults.id("nullite_fragment"));
+        NULLITE_CRYSTAL = new BasicItem(WoldsVaults.id("nullite_crystal"));
 
         // Vault Additions Items
         POWER_CRYSTAL = new PowerCrystal(WoldsVaults.id("power_crystal"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
@@ -404,6 +410,10 @@ public class ModItems {
         registry.register(CRYSTAL_REINFORCEMENT);
         registry.register(RESONATING_REINFORCEMENT);
         registry.register(CHISELING_FOCUS);
+        registry.register(RUINED_ESSENCE);
+        registry.register(OBELISK_RESONATOR);
+        registry.register(NULLITE_FRAGMENT);
+        registry.register(NULLITE_CRYSTAL);
         registry.register(ZEPHYR_CHARM);
         registry.register(STYLISH_FOCUS);
         registry.register(VAULT_ROCK_CANDY);
