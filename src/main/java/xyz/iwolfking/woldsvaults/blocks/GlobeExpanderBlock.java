@@ -107,7 +107,7 @@ public class GlobeExpanderBlock extends BaseEntityBlock {
                 consumedCrystals = useAllFoundCrystals(player, isActiveBorderEvent, data, validDimensions, expanderEntity);
             }
 
-            if(pPlayer.getMainHandItem().getItem() == ModItems.POWER_CRYSTAL.get() && !pPlayer.isSecondaryUseActive()) {
+            if(pPlayer.getMainHandItem().getItem() == ModItems.POWER_CRYSTAL && !pPlayer.isSecondaryUseActive()) {
                 int powerCrystalIncrease = ServerConfigs.POWER_CRYSTAL_INCREASE.get();
                 int handCount = pPlayer.getMainHandItem().getCount();
                 consumedCrystals = true;
@@ -208,7 +208,7 @@ public class GlobeExpanderBlock extends BaseEntityBlock {
         // Discover all power crystals in deep inventories and add them to a list for future removal.
         List<InventoryUtil.ItemAccess> powerCrystalItems = new ArrayList<>();
         for (InventoryUtil.ItemAccess item : InventoryUtil.findAllItems(pPlayer)) {
-            if(item.getStack().getItem() == ModItems.POWER_CRYSTAL.get()) {
+            if(item.getStack().getItem() == ModItems.POWER_CRYSTAL) {
                 powerCrystalCount += item.getStack().getCount();
                 powerCrystalItems.add(item);
             }

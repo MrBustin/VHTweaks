@@ -178,6 +178,35 @@ public class ModItems {
     public static DecayingItem RUINED_ESSENCE;
     public static LocatorItem OBELISK_RESONATOR;
 
+    public static PowerCrystal POWER_CRYSTAL;
+    public static PowerOrb POWER_ORB;
+    public static BasicItem DAMAGE_CORE;
+    public static BasicItem FRACTURE_CORE;
+    public static LootStatueBlockItem LOOT_STATUE_VAULT;
+    public static LootStatueBlockItem LOOT_STATUE_GIFT;
+    public static LootStatueBlockItem LOOT_STATUE_GIFT_MEGA;
+    public static LootStatueBlockItem LOOT_STATUE_ARENA;
+    public static BasicItem SHIELD;
+    public static RaidPlaqueBlockItem RAID_PLAQUE_BLOCK_ITEM;
+    public static BasicItem POWER_DUST;
+    public static BasicItem POWER_SHARD;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_WHITE;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_ORANGE;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_MAGENTA;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_LIGHT_BLUE;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_YELLOW;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_LIME;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_PINK;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_GRAY;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_LIGHT_GRAY;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_CYAN;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_PURPLE;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_BLUE;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_BROWN;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_GREEN;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_RED;
+    public static ColoredVelvetBedItem VELVET_BED_ITEM_BLACK;
+
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
@@ -295,6 +324,35 @@ public class ModItems {
         SKILL_ESSENCE = new BasicItem(WoldsVaults.id("skill_essence"));
         SKILL_SHARD = new BasicItem(WoldsVaults.id("skill_shard"));
 
+        // Vault Additions Items
+        POWER_CRYSTAL = new PowerCrystal(WoldsVaults.id("power_crystal"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
+        POWER_ORB = new PowerOrb(WoldsVaults.id("power_orb"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
+        DAMAGE_CORE = new BasicItem(WoldsVaults.id("damage_core"));
+        FRACTURE_CORE = new BasicItem(WoldsVaults.id("fracture_core"));
+        LOOT_STATUE_VAULT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_vault"), ModBlocks.LOOT_STATUE_VAULT.get());
+        LOOT_STATUE_GIFT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift"), ModBlocks.LOOT_STATUE_GIFT.get());
+        LOOT_STATUE_GIFT_MEGA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift_mega"), ModBlocks.LOOT_STATUE_GIFT_MEGA.get());
+        LOOT_STATUE_ARENA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_arena"), ModBlocks.LOOT_STATUE_ARENA.get());
+        SHIELD = new BasicItem(WoldsVaults.id("shield"));
+        RAID_PLAQUE_BLOCK_ITEM = new RaidPlaqueBlockItem(WoldsVaults.id("raid_plaque"), ModBlocks.RAID_PLAQUE.get());
+        POWER_DUST = new BasicItem(WoldsVaults.id("power_dust"));
+        POWER_SHARD = new BasicItem(WoldsVaults.id("power_shard"));
+        VELVET_BED_ITEM_WHITE = registerBedItem("colored_velvet_bed_white", ModBlocks.VELVET_BED_WHITE);
+        VELVET_BED_ITEM_ORANGE = registerBedItem("colored_velvet_bed_orange", ModBlocks.VELVET_BED_ORANGE);
+        VELVET_BED_ITEM_MAGENTA = registerBedItem("colored_velvet_bed_magenta", ModBlocks.VELVET_BED_MAGENTA);
+        VELVET_BED_ITEM_LIGHT_BLUE = registerBedItem("colored_velvet_bed_light_blue", ModBlocks.VELVET_BED_LIGHT_BLUE);
+        VELVET_BED_ITEM_YELLOW = registerBedItem("colored_velvet_bed_yellow", ModBlocks.VELVET_BED_YELLOW);
+        VELVET_BED_ITEM_LIME = registerBedItem("colored_velvet_bed_lime", ModBlocks.VELVET_BED_LIME);
+        VELVET_BED_ITEM_PINK = registerBedItem("colored_velvet_bed_pink", ModBlocks.VELVET_BED_PINK);
+        VELVET_BED_ITEM_GRAY = registerBedItem("colored_velvet_bed_gray", ModBlocks.VELVET_BED_GRAY);
+        VELVET_BED_ITEM_LIGHT_GRAY = registerBedItem("colored_velvet_bed_light_gray", ModBlocks.VELVET_BED_LIGHT_GRAY);
+        VELVET_BED_ITEM_CYAN = registerBedItem("colored_velvet_bed_cyan", ModBlocks.VELVET_BED_CYAN);
+        VELVET_BED_ITEM_PURPLE = registerBedItem("colored_velvet_bed_purple", ModBlocks.VELVET_BED_PURPLE);
+        VELVET_BED_ITEM_BLUE = registerBedItem("colored_velvet_bed_blue", ModBlocks.VELVET_BED_BLUE);
+        VELVET_BED_ITEM_BROWN = registerBedItem("colored_velvet_bed_brown", ModBlocks.VELVET_BED_BROWN);
+        VELVET_BED_ITEM_GREEN = registerBedItem("colored_velvet_bed_green", ModBlocks.VELVET_BED_GREEN);
+        VELVET_BED_ITEM_RED = registerBedItem("colored_velvet_bed_red", ModBlocks.VELVET_BED_RED);
+        VELVET_BED_ITEM_BLACK = registerBedItem("colored_velvet_bed_black", ModBlocks.VELVET_BED_BLACK);
 
         IForgeRegistry<Item> registry = event.getRegistry();
         registry.register(CRYSTAL_SEAL_UNHINGED);
@@ -408,67 +466,41 @@ public class ModItems {
         registry.register(ORB_FRAME);
         registry.register(SKILL_ESSENCE);
         registry.register(SKILL_SHARD);
+        registry.register(POWER_CRYSTAL);
+        registry.register(POWER_ORB);
+        registry.register(DAMAGE_CORE);
+        registry.register(FRACTURE_CORE);
+        registry.register(LOOT_STATUE_VAULT);
+        registry.register(LOOT_STATUE_GIFT);
+        registry.register(LOOT_STATUE_GIFT_MEGA);
+        registry.register(LOOT_STATUE_ARENA);
+        registry.register(SHIELD);
+        registry.register(RAID_PLAQUE_BLOCK_ITEM);
+        registry.register(POWER_DUST);
+        registry.register(POWER_SHARD);
+        registry.register(VELVET_BED_ITEM_WHITE);
+        registry.register(VELVET_BED_ITEM_ORANGE);
+        registry.register(VELVET_BED_ITEM_MAGENTA);
+        registry.register(VELVET_BED_ITEM_LIGHT_BLUE);
+        registry.register(VELVET_BED_ITEM_YELLOW);
+        registry.register(VELVET_BED_ITEM_LIME);
+        registry.register(VELVET_BED_ITEM_PINK);
+        registry.register(VELVET_BED_ITEM_GRAY);
+        registry.register(VELVET_BED_ITEM_LIGHT_GRAY);
+        registry.register(VELVET_BED_ITEM_CYAN);
+        registry.register(VELVET_BED_ITEM_PURPLE);
+        registry.register(VELVET_BED_ITEM_BLUE);
+        registry.register(VELVET_BED_ITEM_BROWN);
+        registry.register(VELVET_BED_ITEM_GREEN);
+        registry.register(VELVET_BED_ITEM_RED);
+        registry.register(VELVET_BED_ITEM_BLACK);
 
     }
 
     // Merged from the former init.additions class.
-public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
 
-    public static final RegistryObject<Item> POWER_CRYSTAL = ITEMS.register("power_crystal",
-            () -> new PowerCrystal(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> POWER_ORB = ITEMS.register("power_orb",
-            () -> new PowerOrb(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> DAMAGE_CORE = ITEMS.register("damage_core",
-            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> FRACTURE_CORE = ITEMS.register("fracture_core",
-            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> LOOT_STATUE_VAULT = ITEMS.register("loot_statue_vault",
-            () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_VAULT.get()));
-
-    public static final RegistryObject<Item> LOOT_STATUE_GIFT = ITEMS.register("loot_statue_gift",
-            () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_GIFT.get()));
-
-    public static final RegistryObject<Item> LOOT_STATUE_GIFT_MEGA = ITEMS.register("loot_statue_gift_mega",
-            () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_GIFT_MEGA.get()));
-
-    public static final RegistryObject<Item> LOOT_STATUE_ARENA = ITEMS.register("loot_statue_arena",
-            () -> new LootStatueBlockItem(ModBlocks.LOOT_STATUE_ARENA.get()));
-
-    public static final RegistryObject<Item> SHIELD = ModItems.ITEMS.register("shield",
-            () -> new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> RAID_PLAQUE_BLOCK_ITEM = ITEMS.register("raid_plaque",
-            () -> new RaidPlaqueBlockItem(ModBlocks.RAID_PLAQUE.get()));
-
-    public static final RegistryObject<Item> POWER_DUST = ITEMS.register("power_dust",
-            ()->  new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> POWER_SHARD = ITEMS.register("power_shard",
-            ()->  new Item(new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS)));
-
-    public static final RegistryObject<Item> VELVET_BED_ITEM_WHITE = registerBedItem("colored_velvet_bed_white", ModBlocks.VELVET_BED_WHITE);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_ORANGE = registerBedItem("colored_velvet_bed_orange", ModBlocks.VELVET_BED_ORANGE);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_MAGENTA = registerBedItem("colored_velvet_bed_magenta", ModBlocks.VELVET_BED_MAGENTA);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_LIGHT_BLUE = registerBedItem("colored_velvet_bed_light_blue", ModBlocks.VELVET_BED_LIGHT_BLUE);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_YELLOW = registerBedItem("colored_velvet_bed_yellow", ModBlocks.VELVET_BED_YELLOW);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_LIME = registerBedItem("colored_velvet_bed_lime", ModBlocks.VELVET_BED_LIME);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_PINK = registerBedItem("colored_velvet_bed_pink", ModBlocks.VELVET_BED_PINK);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_GRAY = registerBedItem("colored_velvet_bed_gray", ModBlocks.VELVET_BED_GRAY);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_LIGHT_GRAY = registerBedItem("colored_velvet_bed_light_gray", ModBlocks.VELVET_BED_LIGHT_GRAY);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_CYAN = registerBedItem("colored_velvet_bed_cyan", ModBlocks.VELVET_BED_CYAN);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_PURPLE = registerBedItem("colored_velvet_bed_purple", ModBlocks.VELVET_BED_PURPLE);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_BLUE = registerBedItem("colored_velvet_bed_blue", ModBlocks.VELVET_BED_BLUE);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_BROWN = registerBedItem("colored_velvet_bed_brown", ModBlocks.VELVET_BED_BROWN);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_GREEN = registerBedItem("colored_velvet_bed_green", ModBlocks.VELVET_BED_GREEN);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_RED = registerBedItem("colored_velvet_bed_red", ModBlocks.VELVET_BED_RED);
-    public static final RegistryObject<Item> VELVET_BED_ITEM_BLACK = registerBedItem("colored_velvet_bed_black", ModBlocks.VELVET_BED_BLACK);
-
-    private static RegistryObject<Item> registerBedItem(String name, RegistryObject<Block> block) {
-        return ITEMS.register(name,
-                () -> new ColoredVelvetBedItem(block.get(), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1)));
+    private static ColoredVelvetBedItem registerBedItem(String name, RegistryObject<Block> block) {
+                return new ColoredVelvetBedItem(name, block.get(), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
     }
 }

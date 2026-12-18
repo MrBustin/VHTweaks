@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.items;
 
+import net.minecraft.resources.ResourceLocation;
 import xyz.iwolfking.woldsvaults.configs.Configs;
 import xyz.iwolfking.woldsvaults.init.ModCreativeTabs;
 import xyz.iwolfking.woldsvaults.util.StatueLootSanitizer;
@@ -20,7 +21,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 public class LootStatueBlockItem extends BlockItem {
-    public LootStatueBlockItem(Block block) {
+    public LootStatueBlockItem(ResourceLocation id, Block block) {
         super(block, (new Item.Properties()).tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
     }
 

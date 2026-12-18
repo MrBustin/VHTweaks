@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.items;
 
+import net.minecraft.resources.ResourceLocation;
 import xyz.iwolfking.woldsvaults.configs.Configs;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 import iskallia.vault.block.item.SoulPlaqueBlockItem;
@@ -14,8 +15,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 public class RaidPlaqueBlockItem extends SoulPlaqueBlockItem {
-    public RaidPlaqueBlockItem(Block block) {
+    public RaidPlaqueBlockItem(ResourceLocation id, Block block) {
         super(block);
+        setRegistryName(id);
     }
 
     @Override

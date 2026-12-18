@@ -21,6 +21,6 @@ public class FractureGearAnvilRecipe extends DamageGearAnvilRecipe {
 
     @Override
     protected Item getCoreItem() {
-        return ModItems.FRACTURE_CORE.get();
+        return ModItems.FRACTURE_CORE;
     }
 }

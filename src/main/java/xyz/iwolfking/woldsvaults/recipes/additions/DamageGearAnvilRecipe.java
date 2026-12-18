@@ -38,6 +38,6 @@ public class DamageGearAnvilRecipe extends VanillaAnvilRecipe {
     public void onRegisterJEI(IRecipeRegistration registration) {}
 
     protected Item getCoreItem() {
-        return ModItems.DAMAGE_CORE.get();
+        return ModItems.DAMAGE_CORE;
     }
 }

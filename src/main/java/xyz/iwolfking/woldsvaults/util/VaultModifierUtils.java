@@ -26,7 +26,6 @@ import xyz.iwolfking.woldsvaults.modifiers.vault.lib.SettableValueVaultModifier;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class VaultModifierUtils {
     public static void sendModifierAddedMessage(ServerPlayer player, VaultModifier<?> modifier, Integer stackSize) {
@@ -50,15 +49,15 @@ public class VaultModifierUtils {
 
     public static void addTimedModifier(Vault vault, ResourceLocation modifierId, int count, int duration, Player player) {
         VaultModifierRegistry.getOpt(modifierId).ifPresent((modifier) -> {
-            ((Modifiers) vault.get(Vault.MODIFIERS)).addModifier(modifier, count, true, ChunkRandom.ofNanoTime(), (context) -> {
+            vault.get(Vault.MODIFIERS).addModifier(modifier, count, true, ChunkRandom.ofNanoTime(), (context) -> {
                 if (duration > 0) {
                     context.set(ModifierContext.TICKS_LEFT, duration);
                 }
             });
             Component text = new TranslatableComponent("util.woldsvaults.timed_modifier_added", player.getDisplayName(), modifier.getChatDisplayNameComponent(count), duration / 20);
-            for (Listener listener : ((Listeners) vault.get(Vault.LISTENERS)).getAll()) {
+            for (Listener listener : vault.get(Vault.LISTENERS).getAll()) {
                 listener.getPlayer().ifPresent((other) -> {
-                    player.getLevel().playSound((Player) null, other.getX(), other.getY(), other.getZ(), SoundEvents.NOTE_BLOCK_BELL, SoundSource.PLAYERS, 0.9F, 1.2F);
+                    player.getLevel().playSound(null, other.getX(), other.getY(), other.getZ(), SoundEvents.NOTE_BLOCK_BELL, SoundSource.PLAYERS, 0.9F, 1.2F);
                     other.displayClientMessage(text, false);
                 });
             }

@@ -1,12 +1,12 @@
 package xyz.iwolfking.woldsvaults.items;
 
-import xyz.iwolfking.woldsvaults.data.PlayerAdditionalVaultStatData;
 import iskallia.vault.world.data.PlayerVaultStatsData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.network.chat.TextComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -26,8 +26,9 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
 public class PowerOrb extends Item {
-    public PowerOrb(Properties pProperties) {
+    public PowerOrb(ResourceLocation id, Properties pProperties) {
         super(pProperties);
+        setRegistryName(id);
     }
 
     @Override

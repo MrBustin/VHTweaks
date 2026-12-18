@@ -27,7 +27,7 @@ public class GlobeExpanderEntityRenderer implements BlockEntityRenderer<GlobeExp
 
         Level world = blockEntity.getLevel();
         if (world != null) {
-            ItemStack itemStack = new ItemStack(ModItems.POWER_CRYSTAL.get());
+            ItemStack itemStack = new ItemStack(ModItems.POWER_CRYSTAL);
 
             matrixStack.pushPose();
             this.renderItem(matrixStack, bufferSource, combinedLight, combinedOverlay, 1.5F, 0.65F, itemStack, blockEntity, partialTicks);

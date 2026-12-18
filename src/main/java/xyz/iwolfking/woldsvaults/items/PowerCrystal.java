@@ -1,5 +1,6 @@
 package xyz.iwolfking.woldsvaults.items;
 
+import net.minecraft.resources.ResourceLocation;
 import xyz.iwolfking.woldsvaults.blocks.GlobeExpanderBlock;
 import xyz.iwolfking.woldsvaults.data.PlayerAdditionalVaultStatData;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
@@ -31,8 +32,9 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
 public class PowerCrystal extends Item {
-    public PowerCrystal(Properties pProperties) {
+    public PowerCrystal(ResourceLocation id, Properties pProperties) {
         super(pProperties);
+        setRegistryName(id);
     }
 
     @Override

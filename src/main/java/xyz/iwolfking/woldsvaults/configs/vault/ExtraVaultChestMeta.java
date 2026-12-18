@@ -27,10 +27,10 @@ public class ExtraVaultChestMeta extends Config {
     protected void onLoad(@Nullable Config oldConfigInstance) {
         if (itemsToConsider.isEmpty()) {
             WoldsVaults.LOGGER.error("[ExtraVaultChestMeta] Items to consider should have more than 0 entries, defaulting to power crystal");
-            this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL.get(), 3), 5));
+            this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL, 3), 5));
         } else if (itemsToConsider.getTotalWeight() <= 0) {
             WoldsVaults.LOGGER.error("[ExtraVaultChestMeta] Items to consider's total weight must be greater than 0, defaulting to power crystal");
-            this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL.get(), 3), 5));
+            this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL, 3), 5));
         }
     }
 
@@ -56,7 +56,7 @@ public class ExtraVaultChestMeta extends Config {
         this.set(ModBlocks.GILDED_BARREL, 0.2F);
         this.set(ModBlocks.LIVING_BARREL, 0.0F);
         this.set(ModBlocks.WOODEN_BARREL, 0.0F);
-        this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL.get() ,3), 5));
+        this.itemsToConsider.add(new WeightedList.Entry<>(new ItemEntry(ModItems.POWER_CRYSTAL ,3), 5));
     }
 
     public double getPowerCrystalChance(Block block, VaultRarity rarity) {
