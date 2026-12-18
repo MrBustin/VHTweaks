@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.client.menu;
 
 import xyz.iwolfking.woldsvaults.configs.Configs;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.PowerLevelMessage;
 import xyz.iwolfking.woldsvaults.util.MiscUtil;
 import iskallia.vault.client.gui.overlay.VaultBarOverlay;

@@ -3,7 +3,7 @@ package xyz.iwolfking.woldsvaults.client.menu;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import xyz.iwolfking.woldsvaults.blocks.containers.LootStatueContainer;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.StatueSelectItemMessage;
 import iskallia.vault.VaultMod;
 import iskallia.vault.client.gui.component.StatueOptionSlot;

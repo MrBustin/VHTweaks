@@ -1,8 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
-import xyz.iwolfking.woldsvaults.configs.ServerConfigs;
 import xyz.iwolfking.woldsvaults.data.EventData;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;

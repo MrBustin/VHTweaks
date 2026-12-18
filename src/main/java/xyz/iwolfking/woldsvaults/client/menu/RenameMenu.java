@@ -3,7 +3,7 @@ package xyz.iwolfking.woldsvaults.client.menu;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import xyz.iwolfking.woldsvaults.blocks.containers.RenameContainer;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.RenameStatueMessage;
 import iskallia.vault.VaultMod;
 import net.minecraft.client.Minecraft;

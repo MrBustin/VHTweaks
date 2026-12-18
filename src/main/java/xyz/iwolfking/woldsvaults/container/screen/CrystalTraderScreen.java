@@ -2,8 +2,6 @@ package xyz.iwolfking.woldsvaults.container.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
-import iskallia.vault.VaultMod;
-import iskallia.vault.client.atlas.TextureAtlasRegion;
 import iskallia.vault.client.gui.framework.ScreenRenderers;
 import iskallia.vault.client.gui.framework.ScreenTextures;
 import iskallia.vault.client.gui.framework.element.*;
@@ -17,7 +15,6 @@ import iskallia.vault.client.gui.framework.spatial.Spatials;
 import iskallia.vault.client.gui.framework.spatial.spi.ISpatial;
 import iskallia.vault.client.gui.framework.text.LabelTextStyle;
 import iskallia.vault.client.gui.helper.UIHelper;
-import iskallia.vault.client.gui.screen.bounty.element.HeaderElement;
 import iskallia.vault.client.util.ClientScheduler;
 import iskallia.vault.config.gear.VaultEtchingConfig;
 import iskallia.vault.core.vault.modifier.VaultModifierStack;
@@ -36,10 +33,6 @@ import iskallia.vault.item.crystal.modifiers.CrystalModifiers;
 import iskallia.vault.item.crystal.properties.CrystalProperties;
 import iskallia.vault.item.data.InscriptionData;
 import iskallia.vault.item.gear.EtchingItem;
-import iskallia.vault.network.message.*;
-import iskallia.vault.task.Task;
-import iskallia.vault.task.util.IProgressTask;
-import iskallia.vault.task.util.TaskProgress;
 import iskallia.vault.util.TextUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -54,12 +47,9 @@ import net.minecraft.world.item.TooltipFlag;
 import xyz.iwolfking.woldsvaults.container.CrystalTraderContainer;
 import xyz.iwolfking.woldsvaults.data.PlayerCrystalTraderData;
 import xyz.iwolfking.woldsvaults.network.ServerboundCrystalTraderBuyMessage;
-import xyz.iwolfking.woldsvaults.network.ServerboundCrystalTraderResetMessage;
 import xyz.iwolfking.woldsvaults.util.CrystalTraderCurrencyHelper;
 
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Iterator;
 import java.util.List;
 
 public abstract class CrystalTraderScreen extends AbstractElementContainerScreen<CrystalTraderContainer> {
@@ -131,7 +121,7 @@ public abstract class CrystalTraderScreen extends AbstractElementContainerScreen
 //        int iconW = ScreenTextures.CYCLE.width();
 //        int btnX = 147 - iconW - 7;
 //        this.addContentEl((ButtonElement)((ButtonElement)(new ButtonElement(Spatials.positionXY(btnX, 5), ScreenTextures.CYCLE_BUTTONS, () -> {
-//            xyz.iwolfking.woldsvaults.init.additions.ModNetwork.sendToServer(new ServerboundCrystalTraderResetMessage());
+//            xyz.iwolfking.woldsvaults.init.ModNetwork.sendToServer(new ServerboundCrystalTraderResetMessage());
 //            this.playClick();
 //        })).tooltip(Tooltips.single(() -> (new TextComponent("Restock (" + ((CrystalTraderContainer)this.menu).getResetCost() + " Reputation)")).withStyle(((CrystalTraderContainer)this.menu).getReputationBalance() >= ((CrystalTraderContainer)this.menu).getResetCost() ? Style.EMPTY.withColor(-1) : Style.EMPTY.withColor(-43691))))).setDisabled(() -> ((CrystalTraderContainer)this.menu).getReputationBalance() < ((CrystalTraderContainer)this.menu).getResetCost()).layout(this.translateWorldSpatial()));
     }
@@ -373,7 +363,7 @@ public abstract class CrystalTraderScreen extends AbstractElementContainerScreen
             if (tradeIndex >= 0 && tradeIndex < offers.size()) {
                 if (!((CrystalTraderContainer)this.menu).isSoldOut(tradeIndex)) {
                     if (((CrystalTraderContainer)this.menu).getPlayerCoinCount() >= offers.get(tradeIndex).coinCost()) {
-                        xyz.iwolfking.woldsvaults.init.additions.ModNetwork.sendToServer(new ServerboundCrystalTraderBuyMessage(tradeIndex));
+                        xyz.iwolfking.woldsvaults.init.ModNetwork.sendToServer(new ServerboundCrystalTraderBuyMessage(tradeIndex));
                         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2F));
                         ((CrystalTraderContainer)this.menu).getSoldOutIndices().add(tradeIndex);
                         this.selectedOffer = -1;

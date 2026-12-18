@@ -54,10 +54,10 @@ import xyz.iwolfking.woldsvaults.events.SetupEvents;
 import xyz.iwolfking.woldsvaults.events.overworld.StructureTrackingEventHandler;
 import xyz.iwolfking.woldsvaults.events.overworld.VaultLifecycleEventHandler;
 import xyz.iwolfking.woldsvaults.init.*;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
-import xyz.iwolfking.woldsvaults.init.additions.ModKeybinds;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModKeybinds;
 import xyz.iwolfking.woldsvaults.init.client.ModModels;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.init.client.ModScreens;
 import xyz.iwolfking.woldsvaults.gear.gecko.armor.VaultGeckoArmorRenderer;
 import xyz.iwolfking.woldsvaults.models.AdditionalModels;
@@ -85,8 +85,6 @@ public class WoldsVaults {
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
 
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-        ModItems.ITEMS.register(modEventBus);
-        ModBlocks.BLOCKS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModParticles.PARTICLE_TYPES.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
@@ -145,7 +143,7 @@ public class WoldsVaults {
         BlockEntityRenderers.register(ModBlockEntities.PLAYER_TRADER_BLOCK_ENTITY.get(), PlayerTraderBlockRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.COLORED_VELVET_BED_BLOCK_ENTITY.get(), ColoredVelvetBedRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.RAID_PLAQUE_BLOCK_ENTITY.get(), RaidPlaqueRenderer::new);
-        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ENCHANTED_FIRE.get(), RenderType.cutout());
+        ItemBlockRenderTypes.setRenderLayer(ModBlocks.ENCHANTED_FIRE, RenderType.cutout());
         LOGGER.info("Registered Wold's Vaults block entity renderers");
     }
 

@@ -2,7 +2,7 @@ package xyz.iwolfking.woldsvaults.blocks.tiles;
 
 import xyz.iwolfking.woldsvaults.blocks.EventActiveBlock;
 import xyz.iwolfking.woldsvaults.data.EventData;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;

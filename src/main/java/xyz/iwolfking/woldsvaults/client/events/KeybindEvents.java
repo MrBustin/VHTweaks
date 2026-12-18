@@ -1,8 +1,8 @@
 package xyz.iwolfking.woldsvaults.client.events;
 
 import xyz.iwolfking.woldsvaults.WoldsVaults;
-import xyz.iwolfking.woldsvaults.init.additions.ModKeybinds;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModKeybinds;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.LeaderboardRequestMessage;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

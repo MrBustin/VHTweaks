@@ -33,7 +33,6 @@ import xyz.iwolfking.woldsvaults.items.RaidPlaqueBlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(modid = "woldsvaults", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModItems {
@@ -329,12 +328,12 @@ public class ModItems {
         POWER_ORB = new PowerOrb(WoldsVaults.id("power_orb"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
         DAMAGE_CORE = new BasicItem(WoldsVaults.id("damage_core"));
         FRACTURE_CORE = new BasicItem(WoldsVaults.id("fracture_core"));
-        LOOT_STATUE_VAULT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_vault"), ModBlocks.LOOT_STATUE_VAULT.get());
-        LOOT_STATUE_GIFT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift"), ModBlocks.LOOT_STATUE_GIFT.get());
-        LOOT_STATUE_GIFT_MEGA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift_mega"), ModBlocks.LOOT_STATUE_GIFT_MEGA.get());
-        LOOT_STATUE_ARENA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_arena"), ModBlocks.LOOT_STATUE_ARENA.get());
+        LOOT_STATUE_VAULT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_vault"), ModBlocks.LOOT_STATUE_VAULT);
+        LOOT_STATUE_GIFT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift"), ModBlocks.LOOT_STATUE_GIFT);
+        LOOT_STATUE_GIFT_MEGA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift_mega"), ModBlocks.LOOT_STATUE_GIFT_MEGA);
+        LOOT_STATUE_ARENA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_arena"), ModBlocks.LOOT_STATUE_ARENA);
         SHIELD = new BasicItem(WoldsVaults.id("shield"));
-        RAID_PLAQUE_BLOCK_ITEM = new RaidPlaqueBlockItem(WoldsVaults.id("raid_plaque"), ModBlocks.RAID_PLAQUE.get());
+        RAID_PLAQUE_BLOCK_ITEM = new RaidPlaqueBlockItem(WoldsVaults.id("raid_plaque"), ModBlocks.RAID_PLAQUE);
         POWER_DUST = new BasicItem(WoldsVaults.id("power_dust"));
         POWER_SHARD = new BasicItem(WoldsVaults.id("power_shard"));
         VELVET_BED_ITEM_WHITE = registerBedItem("colored_velvet_bed_white", ModBlocks.VELVET_BED_WHITE);
@@ -500,7 +499,7 @@ public class ModItems {
     // Merged from the former init.additions class.
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
 
-    private static ColoredVelvetBedItem registerBedItem(String name, RegistryObject<Block> block) {
-                return new ColoredVelvetBedItem(name, block.get(), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
+    private static ColoredVelvetBedItem registerBedItem(String name, Block block) {
+                return new ColoredVelvetBedItem(name, block, new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
     }
 }

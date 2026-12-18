@@ -38,7 +38,7 @@ public class RaidPlaqueBlockItem extends SoulPlaqueBlockItem {
     }
 
     public static ItemStack create(UUID ownerUUID, String ownerNickname, int score) {
-        ItemStack itemStack = new ItemStack(ModBlocks.RAID_PLAQUE.get());
+        ItemStack itemStack = new ItemStack(ModBlocks.RAID_PLAQUE);
         if (ownerUUID != null) {
             setOwnerUUID(itemStack, ownerUUID);
         }

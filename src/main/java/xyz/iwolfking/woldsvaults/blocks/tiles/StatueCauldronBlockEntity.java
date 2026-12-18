@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
 import xyz.iwolfking.woldsvaults.blocks.StatueCauldronBlock;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.items.LootStatueBlockItem;
 import xyz.iwolfking.woldsvaults.util.UsernameProvider;
 import iskallia.vault.init.ModBlocks;
@@ -134,7 +134,7 @@ public class StatueCauldronBlockEntity extends BlockEntity {
 
                         level.addFreshEntity(itemEntity);
 
-                        level.setBlock(blockPos, xyz.iwolfking.woldsvaults.init.ModBlocks.STATUE_CAULDRON.get().defaultBlockState().setValue(StatueCauldronBlock.LEVEL, 1) ,3);
+                        level.setBlock(blockPos, xyz.iwolfking.woldsvaults.init.ModBlocks.STATUE_CAULDRON.defaultBlockState().setValue(StatueCauldronBlock.LEVEL, 1) ,3);
                         be.setStatueCount(0);
                         be.getNames().clear();
                         be.sendUpdates();

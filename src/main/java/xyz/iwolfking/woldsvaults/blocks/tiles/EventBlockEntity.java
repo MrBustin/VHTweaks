@@ -3,7 +3,7 @@ package xyz.iwolfking.woldsvaults.blocks.tiles;
 
 import xyz.iwolfking.woldsvaults.data.EventData;
 import xyz.iwolfking.woldsvaults.events.additions.WoldsVaultsEvent;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.util.TimeUtil;
 import iskallia.vault.util.nbt.NBTHelper;
 import net.minecraft.core.BlockPos;

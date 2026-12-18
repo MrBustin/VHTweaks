@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.client.menu;
 
 
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.KnownPowerMessage;
 import iskallia.vault.skill.base.SkillContext;
 import iskallia.vault.skill.tree.SkillTree;

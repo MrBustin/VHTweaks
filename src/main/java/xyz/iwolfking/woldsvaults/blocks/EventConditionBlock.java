@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks;
 
 import xyz.iwolfking.woldsvaults.blocks.tiles.EventConditionBlockEntity;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

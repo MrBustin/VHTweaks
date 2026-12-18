@@ -6,7 +6,7 @@ import com.mojang.math.Vector3f;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.blocks.ColoredVelvetBed;
 import xyz.iwolfking.woldsvaults.blocks.tiles.ColoredVelvetBedBlockEntity;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

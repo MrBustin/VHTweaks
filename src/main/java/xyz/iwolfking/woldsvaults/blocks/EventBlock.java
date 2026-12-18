@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks;
 
 import xyz.iwolfking.woldsvaults.blocks.tiles.EventBlockEntity;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.init.ModBlocks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -58,7 +58,7 @@ public class EventBlock extends BaseEntityBlock {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         ClientLevel world = minecraft.level;
-        if (player != null && world != null && player.getMainHandItem().getItem() == ModBlocks.EVENT_BLOCK.get().asItem()) {
+        if (player != null && world != null && player.getMainHandItem().getItem() == ModBlocks.EVENT_BLOCK.asItem()) {
             int xPos = pos.getX();
             int yPos = pos.getY();
             int zPos = pos.getZ();

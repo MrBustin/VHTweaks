@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
 import xyz.iwolfking.woldsvaults.blocks.containers.PlayerTraderContainer;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import iskallia.vault.container.oversized.OverSizedItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

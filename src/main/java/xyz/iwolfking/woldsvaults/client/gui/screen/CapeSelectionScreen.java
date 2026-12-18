@@ -16,7 +16,7 @@ import xyz.iwolfking.woldsvaults.client.gui.framework.element.CapeSelectorElemen
 import xyz.iwolfking.woldsvaults.client.gui.framework.element.PlayerPreviewElement;
 import xyz.iwolfking.woldsvaults.configs.PlayerCapesConfig;
 import xyz.iwolfking.woldsvaults.init.ModConfigs;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.message.SelectCapeMessage;
 import xyz.iwolfking.woldsvaults.api.extension.CapeDiscoveryConfigExtension;
 import java.util.*;

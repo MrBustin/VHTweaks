@@ -2,7 +2,7 @@ package xyz.iwolfking.woldsvaults.blocks;
 
 import xyz.iwolfking.woldsvaults.blocks.tiles.RaidPlaqueTileEntity;
 import xyz.iwolfking.woldsvaults.configs.Configs;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.items.RaidPlaqueBlockItem;
 import iskallia.vault.block.SoulPlaqueBlock;
 import iskallia.vault.init.ModConfigs;

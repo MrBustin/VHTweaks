@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
 import xyz.iwolfking.woldsvaults.configs.Configs;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.util.StatueLootSanitizer;
 import iskallia.vault.block.entity.SkinnableTileEntity;
 import net.minecraft.core.BlockPos;

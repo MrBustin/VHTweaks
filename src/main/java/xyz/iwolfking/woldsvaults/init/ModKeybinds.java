@@ -1,4 +1,4 @@
-package xyz.iwolfking.woldsvaults.init.additions;
+package xyz.iwolfking.woldsvaults.init;
 
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import net.minecraft.client.KeyMapping;

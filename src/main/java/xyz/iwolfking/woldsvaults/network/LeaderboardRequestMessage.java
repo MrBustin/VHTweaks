@@ -2,7 +2,7 @@ package xyz.iwolfking.woldsvaults.network;
 
 import xyz.iwolfking.woldsvaults.data.EventData;
 import xyz.iwolfking.woldsvaults.data.PowerCrystalData;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;

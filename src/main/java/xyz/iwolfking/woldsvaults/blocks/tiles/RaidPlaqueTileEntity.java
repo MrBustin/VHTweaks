@@ -1,6 +1,6 @@
 package xyz.iwolfking.woldsvaults.blocks.tiles;
 
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import iskallia.vault.block.entity.SoulPlaqueTileEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;

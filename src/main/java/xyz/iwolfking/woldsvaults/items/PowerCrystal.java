@@ -80,6 +80,6 @@ public class PowerCrystal extends Item {
         }
 
         BlockState blockState = world.getBlockState(blockHitResult.getBlockPos());
-        return blockState.is(ModBlocks.GLOBE_EXPANDER.get());
+        return blockState.is(ModBlocks.GLOBE_EXPANDER);
     }
 }

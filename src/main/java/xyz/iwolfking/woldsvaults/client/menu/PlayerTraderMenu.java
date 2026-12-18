@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import xyz.iwolfking.woldsvaults.client.element.TextInputElementMul;
 import xyz.iwolfking.woldsvaults.blocks.containers.PlayerTraderContainer;
 import xyz.iwolfking.woldsvaults.blocks.containers.slot.GhostSlot;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.UpdatePlayerTraderDataMessage;
 import iskallia.vault.client.gui.framework.ScreenRenderers;
 import iskallia.vault.client.gui.framework.ScreenTextures;

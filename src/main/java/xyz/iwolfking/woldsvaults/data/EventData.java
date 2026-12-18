@@ -4,7 +4,7 @@ import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.configs.Configs;
 import xyz.iwolfking.woldsvaults.configs.vault.entry.EventEntry;
 import xyz.iwolfking.woldsvaults.events.additions.WoldsVaultsEvent;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.EventSyncMessage;
 import xyz.iwolfking.woldsvaults.util.EntryHelper;
 import xyz.iwolfking.woldsvaults.util.TimeUtil;

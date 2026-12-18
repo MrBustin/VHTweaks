@@ -1,6 +1,6 @@
 package xyz.iwolfking.woldsvaults.core.vault;
 
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.PowerPointMessage;
 import iskallia.vault.util.NetcodeUtils;
 import net.minecraft.nbt.CompoundTag;

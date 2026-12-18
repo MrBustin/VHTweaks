@@ -37,10 +37,10 @@ public class SpecialCommands {
     private static final DateTimeFormatter STATUE_LOG_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final String SHARED_LOG_FILE_NAME = "all.log";
     private static final List<ItemStack> STATUES = List.of(
-            new ItemStack(ModBlocks.LOOT_STATUE_VAULT.get()),
-            new ItemStack(ModBlocks.LOOT_STATUE_GIFT.get()),
-            new ItemStack(ModBlocks.LOOT_STATUE_GIFT_MEGA.get()),
-            new ItemStack(ModBlocks.LOOT_STATUE_ARENA.get())
+            new ItemStack(ModBlocks.LOOT_STATUE_VAULT),
+            new ItemStack(ModBlocks.LOOT_STATUE_GIFT),
+            new ItemStack(ModBlocks.LOOT_STATUE_GIFT_MEGA),
+            new ItemStack(ModBlocks.LOOT_STATUE_ARENA)
     );
 
     private static final SuggestionProvider<CommandSourceStack> SUGGEST_STATUES = (context, builder) -> {

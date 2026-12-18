@@ -5,7 +5,7 @@ import xyz.iwolfking.woldsvaults.blocks.tiles.LootStatueBlockEntity;
 import xyz.iwolfking.woldsvaults.configs.Configs;
 import xyz.iwolfking.woldsvaults.blocks.containers.LootStatueContainer;
 import xyz.iwolfking.woldsvaults.blocks.containers.RenameContainer;
-import xyz.iwolfking.woldsvaults.init.additions.ModBlockEntities;
+import xyz.iwolfking.woldsvaults.init.ModBlockEntities;
 import xyz.iwolfking.woldsvaults.util.StatueLootSanitizer;
 import xyz.iwolfking.woldsvaults.util.UsernameProvider;
 import xyz.iwolfking.woldsvaults.util.VoxelUtil;

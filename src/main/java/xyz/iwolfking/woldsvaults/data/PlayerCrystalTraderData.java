@@ -1,18 +1,10 @@
 package xyz.iwolfking.woldsvaults.data;
 
-import iskallia.vault.config.gear.VaultEtchingConfig;
-import iskallia.vault.core.random.JavaRandom;
-import iskallia.vault.core.random.RandomSource;
 import iskallia.vault.core.vault.modifier.VaultModifierStack;
 import iskallia.vault.core.vault.modifier.registry.VaultModifierRegistry;
-import iskallia.vault.core.world.generator.layout.ArchitectRoomEntry;
-import iskallia.vault.init.ModConfigs;
 import iskallia.vault.init.ModItems;
-import iskallia.vault.item.InfusedCatalystItem;
 import iskallia.vault.item.crystal.CrystalData;
 import iskallia.vault.item.crystal.modifiers.DefaultCrystalModifiers;
-import iskallia.vault.item.data.InscriptionData;
-import iskallia.vault.item.gear.EtchingItem;
 import iskallia.vault.util.LootInitialization;
 import iskallia.vault.world.data.PlayerGreedTreeData;
 import iskallia.vault.world.data.PlayerVaultStatsData;
@@ -27,12 +19,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import xyz.iwolfking.woldsvaults.configs.CrystalTraderConfig;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
+import xyz.iwolfking.woldsvaults.init.ModNetwork;
 import xyz.iwolfking.woldsvaults.network.ClientboundCrystalTraderSyncMessage;
 import xyz.iwolfking.woldsvaults.util.CrystalTraderCurrencyHelper;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class PlayerCrystalTraderData extends SavedData {
     protected static final String DATA_NAME = "woldsvaults_PlayerCrystalTrader";

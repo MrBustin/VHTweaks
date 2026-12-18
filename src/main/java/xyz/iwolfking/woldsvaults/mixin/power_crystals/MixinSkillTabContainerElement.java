@@ -1,18 +1,7 @@
 package xyz.iwolfking.woldsvaults.mixin.power_crystals;
 
-import xyz.iwolfking.woldsvaults.configs.ServerConfigs;
-import xyz.iwolfking.woldsvaults.init.additions.ModNetwork;
-import xyz.iwolfking.woldsvaults.network.ServerboundOpenPowersMessage;
-import iskallia.vault.client.atlas.TextureAtlasRegion;
-import iskallia.vault.client.gui.framework.ScreenTextures;
-import iskallia.vault.client.gui.overlay.VaultBarOverlay;
 import iskallia.vault.client.gui.screen.player.element.SkillTabContainerElement;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import static xyz.iwolfking.woldsvaults.client.menu.PowerElementContainerScreen.TAB_INDEX;
 
 @Mixin(value = SkillTabContainerElement.class, remap = false)
 public class MixinSkillTabContainerElement {
