@@ -111,7 +111,6 @@ public class ModBlocks {
     public static final LootStatueBlock LOOT_STATUE_GIFT_MEGA;
     public static final LootStatueBlock LOOT_STATUE_ARENA;
     public static final StatueCauldronBlock STATUE_CAULDRON;
-    public static final PlayerTraderBlock PLAYER_TRADER;
     public static final CrystalTraderControllerBlock CRYSTAL_TRADER_CONTROLLER;
     public static final EventConditionBlock EVENT_CONDITION_BLOCK;
     public static final EventActiveBlock EVENT_ACTIVE_BLOCK;
@@ -149,7 +148,6 @@ public class ModBlocks {
     public static final Block WENDARR_DARK_SMOOTH_BRICKS;
     public static final Block WENDARR_GEMMED_BLOCK;
     public static final Block WENDARR_JEWELED_BLOCK;
-    public static final FacingCarpetBlock VECTOR_BLOCK;
     public static final RotateableFoolsGold FOOLS_GOLD;
     public static final EnchantedFireBlock ENCHANTED_FIRE;
     public static final Block RAID_PLAQUE;
@@ -253,7 +251,6 @@ public class ModBlocks {
         LOOT_STATUE_GIFT_MEGA = new LootStatueBlock(BlockBehaviour.Properties.of(Material.STONE).strength(3.0F, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
         LOOT_STATUE_ARENA = new LootStatueBlock(BlockBehaviour.Properties.of(Material.STONE).strength(3.0F, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
         STATUE_CAULDRON = new StatueCauldronBlock(BlockBehaviour.Properties.of(Material.STONE).strength(3.0F, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
-        PLAYER_TRADER = new PlayerTraderBlock(BlockBehaviour.Properties.of(Material.STONE).strength(3.0F, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
         CRYSTAL_TRADER_CONTROLLER = new CrystalTraderControllerBlock(BlockBehaviour.Properties.of(Material.STONE).strength(-1, 3.6E8F).noOcclusion().noDrops());
         EVENT_CONDITION_BLOCK = new EventConditionBlock(BlockBehaviour.Properties.of(Material.STONE).strength(-1, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
         EVENT_ACTIVE_BLOCK = new EventActiveBlock(BlockBehaviour.Properties.of(Material.STONE).strength(-1, 3.6E8F).noOcclusion().requiresCorrectToolForDrops());
@@ -291,7 +288,6 @@ public class ModBlocks {
         WENDARR_DARK_SMOOTH_BRICKS = new Block(BlockBehaviour.Properties.of(Material.STONE).strength(2000000, 3.6E8F).noOcclusion());
         WENDARR_GEMMED_BLOCK = new Block(BlockBehaviour.Properties.of(Material.STONE).strength(2000000, 3.6E8F).noOcclusion());
         WENDARR_JEWELED_BLOCK = new Block(BlockBehaviour.Properties.of(Material.STONE).strength(2000000, 3.6E8F).noOcclusion());
-        VECTOR_BLOCK = new FacingCarpetBlock(BlockBehaviour.Properties.of(Material.STONE).strength(2000000, 3.6E8F).noOcclusion());
         FOOLS_GOLD = new RotateableFoolsGold(BlockBehaviour.Properties.of(Material.STONE).sound(SoundType.STONE).strength(2.0F, 3600000.0F).noOcclusion());
         ENCHANTED_FIRE = new EnchantedFireBlock(BlockBehaviour.Properties.of(Material.FIRE, MaterialColor.COLOR_PURPLE).noCollission().instabreak().lightLevel(state -> 7).sound(SoundType.WOOL).noDrops());
         RAID_PLAQUE = new RaidPlaqueBlock();
@@ -405,7 +401,6 @@ public class ModBlocks {
         registerBlock(event, LOOT_STATUE_GIFT_MEGA, WoldsVaults.id("loot_statue_gift_mega"));
         registerBlock(event, LOOT_STATUE_ARENA, WoldsVaults.id("loot_statue_arena"));
         registerBlock(event, STATUE_CAULDRON, WoldsVaults.id("statue_cauldron"));
-        registerBlock(event, PLAYER_TRADER, WoldsVaults.id("player_trader"));
         registerBlock(event, CRYSTAL_TRADER_CONTROLLER, WoldsVaults.id("crystal_trader_controller"));
         registerBlock(event, EVENT_CONDITION_BLOCK, WoldsVaults.id("event_condition_block"));
         registerBlock(event, EVENT_ACTIVE_BLOCK, WoldsVaults.id("event_active_block"));
@@ -443,7 +438,6 @@ public class ModBlocks {
         registerBlock(event, WENDARR_DARK_SMOOTH_BRICKS, WoldsVaults.id("wendarr_dark_smooth_bricks_mimic"));
         registerBlock(event, WENDARR_GEMMED_BLOCK, WoldsVaults.id("wendarr_gemmed_block_mimic"));
         registerBlock(event, WENDARR_JEWELED_BLOCK, WoldsVaults.id("wendarr_jeweled_block_mimic"));
-        registerBlock(event, VECTOR_BLOCK, WoldsVaults.id("vector_plate_mimic"));
         registerBlock(event, FOOLS_GOLD, WoldsVaults.id("fools_gold"));
         registerBlock(event, ENCHANTED_FIRE, WoldsVaults.id("enchanted_fire"));
         registerBlock(event, RAID_PLAQUE, WoldsVaults.id("raid_plaque"));
@@ -545,7 +539,6 @@ public class ModBlocks {
         registerBlockItem(event, GLOBE_EXPANDER);
         registerBlockItem(event, EVENT_BLOCK);
         registerBlockItem(event, STATUE_CAULDRON);
-        registerBlockItem(event, PLAYER_TRADER);
         registerBlockItem(event, CRYSTAL_TRADER_CONTROLLER);
         registerBlockItem(event, EVENT_CONDITION_BLOCK);
         registerBlockItem(event, EVENT_ACTIVE_BLOCK);
@@ -583,7 +576,6 @@ public class ModBlocks {
         registerBlockItem(event, WENDARR_DARK_SMOOTH_BRICKS);
         registerBlockItem(event, WENDARR_GEMMED_BLOCK);
         registerBlockItem(event, WENDARR_JEWELED_BLOCK);
-        registerBlockItem(event, VECTOR_BLOCK);
         registerBlockItem(event, FOOLS_GOLD);
         registerBlockItem(event, ENCHANTED_FIRE);
     }
