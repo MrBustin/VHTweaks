@@ -20,5 +20,11 @@ public class DataGenerators {
             //gen.addProvider(new ModVaultGearTiersProvider(gen));
         }
 
+        if (event.includeClient()) {
+            gen.addProvider(new ModLanguageProvider(gen));
+            gen.addProvider(new ModBlockStateProvider(gen, efh));
+            gen.addProvider(new ModItemModelProvider(gen, efh));
+        }
+
     }
 }

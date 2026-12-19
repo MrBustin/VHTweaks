@@ -36,7 +36,6 @@ import xyz.iwolfking.woldsvaults.blocks.renderers.ColoredVelvetBedRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.EventBlockRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.GlobeExpanderEntityRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.LootStatueBlockRenderer;
-import xyz.iwolfking.woldsvaults.blocks.renderers.PlayerTraderBlockRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.RaidPlaqueRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.StatueCauldronRenderer;
 import xyz.iwolfking.woldsvaults.configs.ServerConfigs;
@@ -151,7 +150,6 @@ public class WoldsVaults {
         BlockEntityRenderers.register(ModBlockEntities.GLOBE_EXPANDER_ENTITY.get(), GlobeExpanderEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.LOOT_STATUE_BLOCK_ENTITY.get(), LootStatueBlockRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.STATUE_CAULDRON_BLOCK_ENTITY.get(), StatueCauldronRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.PLAYER_TRADER_BLOCK_ENTITY.get(), PlayerTraderBlockRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.COLORED_VELVET_BED_BLOCK_ENTITY.get(), ColoredVelvetBedRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.RAID_PLAQUE_BLOCK_ENTITY.get(), RaidPlaqueRenderer::new);
         ItemBlockRenderTypes.setRenderLayer(ModBlocks.ENCHANTED_FIRE, RenderType.cutout());

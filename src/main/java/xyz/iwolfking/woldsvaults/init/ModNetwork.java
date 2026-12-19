@@ -68,11 +68,6 @@ public class ModNetwork {
                 EventSyncMessage::decode,
                 EventSyncMessage::handle);
 
-        CHANNEL.registerMessage(nextId(), UpdatePlayerTraderDataMessage.class,
-                UpdatePlayerTraderDataMessage::encode,
-                UpdatePlayerTraderDataMessage::decode,
-                UpdatePlayerTraderDataMessage::handle);
-
         CHANNEL.registerMessage(nextId(), LuckyHitCooldownParticleMessage.class,
                 LuckyHitCooldownParticleMessage::encode,
                 LuckyHitCooldownParticleMessage::decode,

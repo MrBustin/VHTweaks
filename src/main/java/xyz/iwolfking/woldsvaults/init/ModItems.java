@@ -31,8 +31,6 @@ import xyz.iwolfking.woldsvaults.items.PowerCrystal;
 import xyz.iwolfking.woldsvaults.items.PowerOrb;
 import xyz.iwolfking.woldsvaults.items.RaidPlaqueBlockItem;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber(modid = "woldsvaults", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModItems {
@@ -176,6 +174,8 @@ public class ModItems {
 
     public static DecayingItem RUINED_ESSENCE;
     public static LocatorItem OBELISK_RESONATOR;
+    public static BasicItem NULLITE_FRAGMENT;
+    public static BasicItem NULLITE_CRYSTAL;
 
     public static PowerCrystal POWER_CRYSTAL;
     public static PowerOrb POWER_ORB;
@@ -185,7 +185,6 @@ public class ModItems {
     public static LootStatueBlockItem LOOT_STATUE_GIFT;
     public static LootStatueBlockItem LOOT_STATUE_GIFT_MEGA;
     public static LootStatueBlockItem LOOT_STATUE_ARENA;
-    public static BasicItem SHIELD;
     public static RaidPlaqueBlockItem RAID_PLAQUE_BLOCK_ITEM;
     public static BasicItem POWER_DUST;
     public static BasicItem POWER_SHARD;
@@ -322,6 +321,10 @@ public class ModItems {
         ORB_FRAME = new BasicItem(WoldsVaults.id("orb_frame"));
         SKILL_ESSENCE = new BasicItem(WoldsVaults.id("skill_essence"));
         SKILL_SHARD = new BasicItem(WoldsVaults.id("skill_shard"));
+        RUINED_ESSENCE = new DecayingItem(WoldsVaults.id("ruined_essence"), 300);
+        OBELISK_RESONATOR = new LocatorItem(WoldsVaults.id("obelisk_resonator"), ModBlocks.FRACTURED_OBELISK, 64);
+        NULLITE_FRAGMENT = new BasicItem(WoldsVaults.id("nullite_fragment"));
+        NULLITE_CRYSTAL = new BasicItem(WoldsVaults.id("nullite_crystal"));
 
         // Vault Additions Items
         POWER_CRYSTAL = new PowerCrystal(WoldsVaults.id("power_crystal"), new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS));
@@ -332,7 +335,6 @@ public class ModItems {
         LOOT_STATUE_GIFT = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift"), ModBlocks.LOOT_STATUE_GIFT);
         LOOT_STATUE_GIFT_MEGA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_gift_mega"), ModBlocks.LOOT_STATUE_GIFT_MEGA);
         LOOT_STATUE_ARENA = new LootStatueBlockItem(WoldsVaults.id("loot_statue_arena"), ModBlocks.LOOT_STATUE_ARENA);
-        SHIELD = new BasicItem(WoldsVaults.id("shield"));
         RAID_PLAQUE_BLOCK_ITEM = new RaidPlaqueBlockItem(WoldsVaults.id("raid_plaque"), ModBlocks.RAID_PLAQUE);
         POWER_DUST = new BasicItem(WoldsVaults.id("power_dust"));
         POWER_SHARD = new BasicItem(WoldsVaults.id("power_shard"));
@@ -404,6 +406,10 @@ public class ModItems {
         registry.register(CRYSTAL_REINFORCEMENT);
         registry.register(RESONATING_REINFORCEMENT);
         registry.register(CHISELING_FOCUS);
+        registry.register(RUINED_ESSENCE);
+        registry.register(OBELISK_RESONATOR);
+        registry.register(NULLITE_FRAGMENT);
+        registry.register(NULLITE_CRYSTAL);
         registry.register(ZEPHYR_CHARM);
         registry.register(STYLISH_FOCUS);
         registry.register(VAULT_ROCK_CANDY);
@@ -473,7 +479,6 @@ public class ModItems {
         registry.register(LOOT_STATUE_GIFT);
         registry.register(LOOT_STATUE_GIFT_MEGA);
         registry.register(LOOT_STATUE_ARENA);
-        registry.register(SHIELD);
         registry.register(RAID_PLAQUE_BLOCK_ITEM);
         registry.register(POWER_DUST);
         registry.register(POWER_SHARD);
@@ -495,9 +500,6 @@ public class ModItems {
         registry.register(VELVET_BED_ITEM_BLACK);
 
     }
-
-    // Merged from the former init.additions class.
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, WoldsVaults.MOD_ID);
 
     private static ColoredVelvetBedItem registerBedItem(String name, Block block) {
                 return new ColoredVelvetBedItem(name, block, new Item.Properties().tab(ModCreativeTabs.WOLDS_VAULTS).stacksTo(1));
