@@ -412,6 +412,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("woldsvaults.portal.tier.splusplus.login", "§oAn overwhelming Woldsvault presence is still open in %s.");
 
         add("screen.woldsvaults.Woldsvault_gui", "Woldsvault GUI");
+        add("screen.woldsvaults.OverworldVault_gui", "Overvaults GUI");
         add("screen.woldsvaults.leaderboard", "Â§lÂ§nLeaderboard");
         add("text.leaderboard.bonus_vault_time_player", "Your current Bonus Vault Time: ");
         add("text.leaderboard.entry", "#%d | %s | Contributions: %s");
@@ -425,10 +426,15 @@ public class ModLanguageProvider extends LanguageProvider {
         add("text.leaderboard.scheduled_event", "Â§eEvent scheduled in:Â§r %s");
         add("text.leaderboard.total_contributions", "Total Server Contributed Crystals: ");
 
+        add("vault_objective.woldsvaults.corrupted", "Corrupted ");
         add("vault_objective.woldsvaults.corrupted_exit", "Find an escape.");
         add("vault_objective.woldsvaults.corrupted_shatter", "You sense a portal shattering");
         add("vault_objective.woldsvaults.corrupted_complete", "Vault Completed!");
         add("vault_objective.woldsvaults.corrupted_fruit_disable", "Seems pointless...");
+
+        add("util.woldsvaults.objective_text", "Objective: ");
+        add("util.woldsvaults.vault_modifier_added", "%1$s was added to the Vault!");
+        add("util.woldsvaults.timed_modifier_added", "%1$s added %2$s to the Vault for %3$s seconds!");
 
         REGISTERED_LANGUAGE_KEYS.forEach(this::add);
 
