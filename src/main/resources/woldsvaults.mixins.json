@@ -177,6 +177,7 @@
     "the_vault.skills.modifications.MixinIceBoltChunkAbility",
     "the_vault.wildwest.MixinWildWestChallengeManager",
     "vhapi.MixinVaultAltarIngredientsConfig",
+    "vhapi.MixinCustomVaultGearLoader",
     "vhapi.MixinVaultRecyclerTileEntity",
     "wither_sound.MixinServerLevel"
   ],

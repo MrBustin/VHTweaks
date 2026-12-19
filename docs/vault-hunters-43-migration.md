@@ -57,7 +57,7 @@ Reviewed the supplied [official addon integration docs](https://iskallia.github.
 
 Isolated launches exposed incompatible Transmog and Recycler hooks in VHAPI 6.1.1. Static inspection also found the obsolete altar-entry redirect and a removed Void Crucible config target. The pinned [6.1.1 release](https://www.curseforge.com/minecraft/mc-mods/vault-hunters-api/files/10224959) and its [published Transmog hook](https://github.com/iwolfking/VHAPI/blob/master/src/main/java/xyz/iwolfking/vhapi/mixin/custom/MixinTransmogTableBlock.java) still use the older APIs.
 
-`gradle/vhapi-43-compat.gradle`, applied from `build.gradle`, changes **only `vhapi.mixins.json`** in a separate companion jar. It disables five registrations while retaining every original class and resource:
+`gradle/vhapi-43-compat.gradle`, applied from `build.gradle`, creates a separate companion jar. It disables five mixin registrations while retaining every original class and resource, and disables three obsolete config processors as described under the world-loading follow-up below:
 
 - `custom.MixinTransmogTableBlock`: replaced by the updated VHTweaks Transmog access hook, including the API config option.
 - `custom.MixinVaultRecyclerTileEntity`: replaced by the VHTweaks recycler bridge above.
@@ -65,7 +65,7 @@ Isolated launches exposed incompatible Transmog and Recycler hooks in VHAPI 6.1.
 - `patches.MixinVoidCrucibleCustomItemConfigPatches`: retired because the target class no longer exists in 4.3. This old per-item Void Crucible config patch hook is inactive; audit any external `void_crucible/*.json` patches before migration.
 - `accessors.CardDeckConfigEntryAccessor`: retired because deck appearance entries no longer have `essence` or `socketCount` fields. Native 4.3 card/deck configuration remains active. VHAPI's old `AbstractDeckProvider.addEntry` datagen helper also uses a removed constructor and is unsupported; this repo does not use it. External datagen must write the new deck appearance format. [ ] Open/use a deck and inspect card/deck appearance, slots and unlock level using the 4.3 configs.
 
-The script refuses unexpected registrations. `assemble` builds the production companion; Gradle development runs use a separate mapped companion. Dependency caches are not edited. The companion must be used **with this VHTweaks build**, which supplies the replacement hooks. Remove the script, its `apply` line and the corresponding bridges together when a compatible upstream API release is adopted and verified. VHAPI's non-remastered texture-atlas hook remains managed by its existing conditional mixin plugin.
+The script refuses unexpected registrations or processor bytecode. `assemble` builds the production companion; Gradle development runs use a separate mapped companion. Dependency caches are not edited. The companion must be used **with this VHTweaks build**, which supplies the replacement hooks. Remove the script, its `apply` line and the corresponding bridges together when a compatible upstream API release is adopted and verified. VHAPI's non-remastered texture-atlas hook remains managed by its existing conditional mixin plugin.
 
 - [ ] Start client and dedicated server using the companion API jar instead of stock 6.1.1. Open/use Transmog Table and test the API's `allowPatreonUnlocks` setting both ways, plus VHTweaks' configured UUID access. Test custom recycler recipes and altar research gates as above.
 
@@ -75,14 +75,35 @@ The supplied `C:\Users\Justin\curseforge\minecraft\Instances\Vault Hunters Third
 
 The supplied `the_vault/vault_modifiers.json` also contains four types unregistered by the pinned VH jar: `legendary_modifier_duration`, `spell_fail_chance`, `companion_experience_death` and `gemstones_on_kill`. Native VH logs these while loading. The last two also appear in `vault_modifier_pools.json`. These external files were not edited; review/remove those obsolete definitions and pool references in the pack config as a separate pack-maintenance step. Resource warnings from the development dependency set (including Every Compat/Supplementaries and unused textures) also remain; they are not mixin failures.
 
-## Validation
+## Initial migration validation
 
 - `gradlew.bat assemble patchMappedVhApiFor43 --console=plain`: passed; produces both production jars and the separate development API companion.
 - Final `gradlew.bat cleanCompileJava assemble --console=plain`: passed. Both VHTweaks archives contain all 209 registered mixins and the refmap, with no commented-out classes or diagnostic classes. The `-all` archive is the installable artifact with bundled helper dependencies. Log: `build/vh43-migration/release-final.log`.
 - Source/registration audit: all **209** VHTweaks mixin registrations have source files, with no duplicates. No active custom Protect the Villager or Endergized Java references remain.
 - Static target audit against the installed 4.3 bytecode: VHTweaks method/shadow/invocation selectors passed. The API's non-remastered texture-atlas selector is intentionally excluded by its existing conditional plugin.
 - Isolated client runtime audit with copied pack configs: **348 target classes loaded, 0 failed** across VHTweaks and the patched API. The client reached the title screen and shut down normally; both replacement config-load handlers ran successfully. No mixin application/injection failures appeared. This verifies startup/transformation, not gameplay outcomes. Log: `build/vh43-migration/startup-final.log`.
-- API archive comparison: identical entry names and contents except `vhapi.mixins.json`; exactly the five documented registrations are removed. The original class files remain in the companion jar.
+- Initial API archive comparison changed only `vhapi.mixins.json`. The subsequent world-loading fix also changes the three processor-registration classes listed below; all other entries remain byte-for-byte identical.
 - `git diff --check`: passed.
 
 Local diagnostic files/logs are under ignored `build/vh43-migration/`; no diagnostic classes are distributed. Compile-time deprecation/annotation warnings remain. Manual gameplay, dedicated-server startup and existing-world upgrade checks remain outstanding; use the checklists above.
+
+## World-loading follow-up: datapack error
+
+The development log reported `Failed to load datapacks` with a `VerifyError` in `DeckRecipesLoader.<init>`. VH 4.3's `DeckCraftingRecipesConfig` is now an inert compatibility class, not a `Config`, so VHAPI 6.1.1 cannot construct its old processor. The initial title-screen/mixin checks did not exercise datapack processor initialization. Inspection found two more removed native config classes in the same initialization path.
+
+| Disabled VHAPI processor | Reason / migration action |
+| --- | --- |
+| `DECK_RECIPES_LOADER` | Old `vault_recipes/deck` configs target a retired crafting system. Native 4.3 deck behavior remains enabled; old custom deck-crafting overrides are no longer loaded. |
+| `VOID_CRUCIBLE_CONFIG_LOADER` | `VoidCrucibleConfig` was removed. Old `void_crucible` datapack configs are no longer loaded. |
+| `BESTIARY_CONFIG_LOADER` | `BestiaryConfig` was removed. Old `bestiary` datapack configs are no longer loaded. |
+
+The companion build uses ASM to disable only these three initializers and their `LoaderRegistry.initProcessors` registrations. Their original loader classes remain intact and their legacy static fields remain present with null values; addons must not call these retired processors directly. The transformed classes are `LoaderRegistry`, `Processors$RecipesConfigProcessors` and `Processors$GeneralVaultConfigProcessors`. Every expected constructor/registration sequence is checked before patching. Other processor failures are not suppressed. ASM is a build-script dependency, not an additional game mod.
+
+The first world test then exposed a second blocker: `CustomVaultGearLoader.afterConfigsLoad` called the removed no-argument `VaultGearTierConfig.registerConfigs()`. The new VHTweaks `vhapi.MixinCustomVaultGearLoader` redirects that call to the 4.3 overload using `ModConfigs.GEAR_CATALOGUE` and `ModConfigs.GEAR_SLOT_TABLE`, preserving the loader's custom gear merges. This adds one mixin registration (210 total). A static linkage audit of VHAPI's config loaders found no other missing native methods/fields outside this redirected call and the three retired loaders above.
+
+- [ ] Restart the game with **both** rebuilt jars (`VHTweaks-0.23.2-all.jar` and `vhapi-6.1.1-vh43-compat.jar`) replacing their earlier versions, then create a disposable world and join it without Safe Mode. Development runs use the rebuilt mapped companion automatically.
+- [ ] Run `/reload`, leave, and rejoin. Confirm custom recipes/configs remain active and no `VerifyError`, missing-config-class error or datapack failure appears.
+- [ ] With the server's custom gear datapacks enabled, roll/inspect an affected gear item before and after `/reload`. Check its configured tiers, affixes and crafting/rolling behavior; native gear should still roll normally.
+- [ ] Repeat on a backup of an existing world. Previously documented missing Protect the Villager registrations and unrelated old pack recipes still need their separate migration checks.
+
+World-load validation results will be recorded after the isolated integration check completes. The user's Vhat Can I Roll dependency update is preserved; the official CustomVHAPI checkout and existing saves are unchanged.

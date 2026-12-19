@@ -1,6 +1,16 @@
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.ClassWriter
+import org.objectweb.asm.Opcodes
+import org.objectweb.asm.tree.ClassNode
+import org.objectweb.asm.tree.InsnNode
+
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath 'org.ow2.asm:asm-tree:9.9.1' }
+}
 
 // These 6.1.1 mixins target pre-4.3 APIs. Preserve their class files but disable
 // their registrations; maintained replacements live in VHTweaks' vhapi mixins.
@@ -13,9 +23,73 @@ def retiredMixins = [
         'patches.MixinVoidCrucibleCustomItemConfigPatches',
         'accessors.CardDeckConfigEntryAccessor'
 ]
+// Removed config systems must not be constructed when a world's datapacks load.
+// Keep their old classes/fields, but null their initializers and skip registration.
+def retiredProcessors = [
+        DECK_RECIPES_LOADER: ['RecipesConfigProcessors', 'recipes/DeckRecipesLoader'],
+        VOID_CRUCIBLE_CONFIG_LOADER: ['GeneralVaultConfigProcessors', 'misc/VoidCrucibleConfigLoader'],
+        BESTIARY_CONFIG_LOADER: ['GeneralVaultConfigProcessors', 'misc/BestiaryConfigLoader']
+]
+def processorRoot = 'xyz/iwolfking/vhapi/api/loaders/'
+def registryClass = 'xyz/iwolfking/vhapi/api/LoaderRegistry'
+def processorClasses = retiredProcessors.values().collect { processorRoot + 'Processors$' + it[0] }.toSet()
+def previousInstruction = { instruction ->
+    def previous = instruction.previous
+    while (previous != null && previous.opcode < 0) previous = previous.previous
+    previous
+}
+def nextInstruction = { instruction ->
+    def next = instruction.next
+    while (next != null && next.opcode < 0) next = next.next
+    next
+}
+def patchProcessors = { byte[] bytes ->
+    def node = new ClassNode()
+    new ClassReader(bytes).accept(node, 0)
+    retiredProcessors.findAll { field, spec ->
+        node.name == registryClass || node.name == processorRoot + 'Processors$' + spec[0]
+    }.each { field, spec ->
+        String owner = processorRoot + 'Processors$' + spec[0]
+        String loader = processorRoot + spec[1]
+        String methodName = node.name == registryClass ? 'initProcessors' : '<clinit>'
+        def method = node.methods.find { it.name == methodName && it.desc == '()V' }
+        if (method == null) throw new GradleException("Missing VHAPI ${node.name}.${methodName}")
+        int opcode = node.name == registryClass ? Opcodes.GETSTATIC : Opcodes.PUTSTATIC
+        def matches = method.instructions.toArray().findAll {
+            it.opcode == opcode && it.owner == owner && it.name == field && it.desc == 'L' + loader + ';'
+        }
+        if (matches.size() != 1) throw new GradleException("Expected one VHAPI ${methodName} reference to ${field}")
+        def reference = matches[0]
+        if (node.name == registryClass) {
+            def call = nextInstruction(reference)
+            if (call?.opcode != Opcodes.INVOKESTATIC || call.owner != registryClass || call.name != 'addConfigProcessor'
+                    || call.desc != '(Lxyz/iwolfking/vhapi/api/lib/core/processors/IConfigProcessor;)V') {
+                throw new GradleException("Unexpected VHAPI registration for ${field}")
+            }
+            method.instructions.remove(reference)
+            method.instructions.remove(call)
+        } else {
+            def constructor = previousInstruction(reference)
+            def duplicate = previousInstruction(constructor)
+            def allocation = previousInstruction(duplicate)
+            if (constructor?.opcode != Opcodes.INVOKESPECIAL || constructor.owner != loader
+                    || constructor.name != '<init>' || constructor.desc != '()V'
+                    || duplicate?.opcode != Opcodes.DUP || allocation?.opcode != Opcodes.NEW || allocation.desc != loader) {
+                throw new GradleException("Unexpected VHAPI initializer for ${field}")
+            }
+            method.instructions.insertBefore(allocation, new InsnNode(Opcodes.ACONST_NULL))
+            [allocation, duplicate, constructor].each { method.instructions.remove(it) }
+        }
+    }
+    def writer = new ClassWriter(0)
+    node.accept(writer)
+    writer.toByteArray()
+}
+
 def patchJar = { File source, File destination ->
     destination.parentFile.mkdirs()
     int patched = 0
+    def patchedClasses = [] as Set
     new ZipInputStream(new BufferedInputStream(new FileInputStream(source))).withCloseable { input ->
         new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(destination))).withCloseable { output ->
             ZipEntry entry
@@ -31,6 +105,9 @@ def patchJar = { File source, File destination ->
                     }
                     bytes = (groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(config)) + '\n').getBytes(java.nio.charset.StandardCharsets.UTF_8)
                     patched++
+                } else if (entry.name == registryClass + '.class' || processorClasses.any { entry.name == it + '.class' }) {
+                    bytes = patchProcessors(bytes)
+                    patchedClasses.add(entry.name)
                 }
                 def copied = new ZipEntry(entry.name)
                 copied.time = entry.time
@@ -41,6 +118,9 @@ def patchJar = { File source, File destination ->
         }
     }
     if (patched != 1) throw new GradleException("Expected one VHAPI mixin configuration, found ${patched}")
+    if (patchedClasses != (processorClasses + registryClass).collect { it + '.class' }.toSet()) {
+        throw new GradleException("Missing VHAPI processor classes: found ${patchedClasses}")
+    }
 }
 
 configurations.create('vhapi43Original') { transitive = false }
