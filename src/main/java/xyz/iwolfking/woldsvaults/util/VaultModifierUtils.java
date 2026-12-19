@@ -36,11 +36,8 @@ public class VaultModifierUtils {
         VaultModifier<?> vaultModifier = VaultModifierRegistry.get(modifier);
         if(vaultModifier != null) {
             vault.get(Vault.MODIFIERS).addModifier(vaultModifier, count, true, ChunkRandom.ofNanoTime());
-            if(vaultModifier instanceof DecoratorCascadeModifier decoratorCascadeModifier) {
-                ServerVaults.getWorld(vault).ifPresent(virtualWorld -> {
-                    decoratorCascadeModifier.cascadeUnopenedChestsAround(vault, virtualWorld, count);
-                });
-            }
+            ServerVaults.getWorld(vault).ifPresent(virtualWorld ->
+                    DecoratorCascadeModifier.cascadeUnopenedChestsForGrant(vaultModifier, count, vault, virtualWorld));
         }
         else {
             WoldsVaults.LOGGER.error("Vault modifier {} is not registered — addModifier({}) did nothing! Check the modifier defs.", modifier, count);

@@ -149,7 +149,7 @@ public abstract class MixinCakeObjective extends Objective {
     }
 
     @Inject(method = "doEatingEffects", at = @At("TAIL"))
-    private void injectItemRemoving(VirtualWorld world, BlockPos pos, CallbackInfo ci) {
+    private static void injectItemRemoving(ServerLevel world, BlockPos pos, CallbackInfo ci) {
         List<ItemEntity> itemStacks = world.getEntitiesOfClass(ItemEntity.class,
                 AABB.ofSize(new Vec3(pos.getX(), pos.getY(), pos.getZ()), 1, 2, 1),
                 item -> item.getTags().contains("PreventMagnetMovement") && item.isNoGravity() && item.isInvulnerable());

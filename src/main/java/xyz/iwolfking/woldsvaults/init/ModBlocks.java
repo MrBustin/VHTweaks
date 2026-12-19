@@ -21,15 +21,15 @@ import net.p3pp3rf1y.sophisticatedbackpacks.backpack.BackpackBlockEntity;
 import xyz.iwolfking.woldsvaults.WoldsVaults;
 import xyz.iwolfking.woldsvaults.blocks.*;
 import xyz.iwolfking.woldsvaults.blocks.LootStatueBlock;
-import xyz.iwolfking.woldsvaults.blocks.challenge.ProtectVillagerControllerProxyBlock;
+// VH 4.3 disabled: import xyz.iwolfking.woldsvaults.blocks.challenge.ProtectVillagerControllerProxyBlock;
 import xyz.iwolfking.woldsvaults.blocks.challenge.TempleControllerProxyBlock;
 import xyz.iwolfking.woldsvaults.blocks.challenge.TempleControllerBlock;
 import xyz.iwolfking.woldsvaults.blocks.renderers.challenge.TempleControllerRenderer;
-import xyz.iwolfking.woldsvaults.blocks.renderers.challenge.ProtectVillagerControllerProxyRenderer;
+// VH 4.3 disabled: import xyz.iwolfking.woldsvaults.blocks.renderers.challenge.ProtectVillagerControllerProxyRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.challenge.TempleControllerProxyRenderer;
-import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.ProtectVillagerControllerProxyBlockEntity;
+// VH 4.3 disabled: import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.ProtectVillagerControllerProxyBlockEntity;
 import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.TempleControllerProxyBlockEntity;
-import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.ProtectVillagerControllerTileEntity;
+// VH 4.3 disabled: import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.ProtectVillagerControllerTileEntity;
 import xyz.iwolfking.woldsvaults.blocks.tiles.challenge.TempleControllerTileEntity;
 import xyz.iwolfking.woldsvaults.client.renderers.BrewingAltarRenderer;
 import xyz.iwolfking.woldsvaults.blocks.renderers.DecoGridGatewayRenderer;
@@ -99,9 +99,9 @@ public class ModBlocks {
     public static final DecoWendarrAltarBlock DECO_WENDARR_ALTAR_BLOCK;
     public static final DecoVelaraAltarBlock DECO_VELARA_ALTAR_BLOCK;
 
-    public static final ProtectVillagerControllerProxyBlock PROTECT_VILLAGER_CONTROLLER_PROXY;
+// VH 4.3 disabled:     public static final ProtectVillagerControllerProxyBlock PROTECT_VILLAGER_CONTROLLER_PROXY;
     public static final TempleControllerProxyBlock TEMPLE_CONTROLLER_PROXY;
-    public static final ChallengeControllerBlock PROTECT_VILLAGER_CONTROLLER;
+// VH 4.3 disabled:     public static final ChallengeControllerBlock PROTECT_VILLAGER_CONTROLLER;
     public static final TempleControllerBlock TEMPLE_CONTROLLER;
 
     public static final GlobeExpanderBlock GLOBE_EXPANDER;
@@ -335,9 +335,9 @@ public class ModBlocks {
         MONOLITH_CONTROLLER_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.of(MonolithControllerTileEntity::new, new Block[]{MONOLITH_CONTROLLER}).build(null);
         SOPHISTICATED_BACKPACK = BlockEntityType.Builder.of(BackpackBlockEntity::new, new Block[]{XL_BACKPACK}).build(null);
 
-        PROTECT_VILLAGER_CONTROLLER_PROXY = new ProtectVillagerControllerProxyBlock();
+// VH 4.3 disabled:         PROTECT_VILLAGER_CONTROLLER_PROXY = new ProtectVillagerControllerProxyBlock();
         TEMPLE_CONTROLLER_PROXY = new TempleControllerProxyBlock();
-        PROTECT_VILLAGER_CONTROLLER = new ChallengeControllerBlock(() -> ModBlocks.PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY);
+// VH 4.3 disabled:         PROTECT_VILLAGER_CONTROLLER = new ChallengeControllerBlock(() -> ModBlocks.PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY);
         TEMPLE_CONTROLLER = new TempleControllerBlock(() -> ModBlocks.TEMPLE_CONTROLLER_TILE_ENTITY);
 
         RED_CARDBOARD_BOX = new ColoredCardboardBoxBlock(() -> ModBlocks.RED_CARDBOARD_BOX_TILE_ENTITY);
@@ -393,9 +393,9 @@ public class ModBlocks {
         registerBlock(event, YELLOW_CARDBOARD_BOX, WoldsVaults.id("yellow_cardboard_box"));
         registerBlock(event, GREEN_CARDBOARD_BOX, WoldsVaults.id("green_cardboard_box"));
         registerBlock(event, BLUE_CARDBOARD_BOX, WoldsVaults.id("blue_cardboard_box"));
-        registerBlock(event, PROTECT_VILLAGER_CONTROLLER_PROXY, WoldsVaults.id("protect_villager_controller_proxy_block"));
+// VH 4.3 disabled:         registerBlock(event, PROTECT_VILLAGER_CONTROLLER_PROXY, WoldsVaults.id("protect_villager_controller_proxy_block"));
         registerBlock(event, TEMPLE_CONTROLLER_PROXY, WoldsVaults.id("temple_controller_proxy"));
-        registerBlock(event, PROTECT_VILLAGER_CONTROLLER, WoldsVaults.id("protect_villager_controller"));
+// VH 4.3 disabled:         registerBlock(event, PROTECT_VILLAGER_CONTROLLER, WoldsVaults.id("protect_villager_controller"));
         registerBlock(event, TEMPLE_CONTROLLER, WoldsVaults.id("temple_controller"));
         registerBlock(event, NULLITE_ORE, WoldsVaults.id("nullite_ore"));
         registerBlock(event, GLOBE_EXPANDER, WoldsVaults.id("globe_expander"));
@@ -492,9 +492,9 @@ public class ModBlocks {
         registerTileEntity(event, YELLOW_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("yellow_cardboard_box_tile_entity"));
         registerTileEntity(event, GREEN_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("green_cardboard_box_tile_entity"));
         registerTileEntity(event, BLUE_CARDBOARD_BOX_TILE_ENTITY, WoldsVaults.id("blue_cardboard_box_tile_entity"));
-        registerTileEntity(event, PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY, WoldsVaults.id("protect_villager_controller_tile_entity"));
+// VH 4.3 disabled:         registerTileEntity(event, PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY, WoldsVaults.id("protect_villager_controller_tile_entity"));
         registerTileEntity(event, TEMPLE_CONTROLLER_TILE_ENTITY, WoldsVaults.id("temple_controller_tile_entity"));
-        registerTileEntity(event, PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY, WoldsVaults.id("protect_villager_controller_proxy_tile_entity"));
+// VH 4.3 disabled:         registerTileEntity(event, PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY, WoldsVaults.id("protect_villager_controller_proxy_tile_entity"));
         registerTileEntity(event, TEMPLE_CONTROLLER_PROXY_TILE_ENTITY, WoldsVaults.id("temple_controller_proxy_tile_entity"));
     }
 
@@ -514,9 +514,9 @@ public class ModBlocks {
         registerBlockItem(event, DECO_TENOS_ALTAR_BLOCK);
         registerBlockItem(event, DECO_WENDARR_ALTAR_BLOCK);
         registerBlockItem(event, DECO_VELARA_ALTAR_BLOCK);
-        registerBlockItem(event, PROTECT_VILLAGER_CONTROLLER_PROXY, 1);
+// VH 4.3 disabled:         registerBlockItem(event, PROTECT_VILLAGER_CONTROLLER_PROXY, 1);
         registerBlockItem(event, TEMPLE_CONTROLLER_PROXY, 1);
-        registerBlockItem(event, PROTECT_VILLAGER_CONTROLLER, 1);
+// VH 4.3 disabled:         registerBlockItem(event, PROTECT_VILLAGER_CONTROLLER, 1);
         registerBlockItem(event, TEMPLE_CONTROLLER, 1);
         registerBlockItem(event, CHROMATIC_GOLD_BLOCK);
         registerBlockItem(event, OMEGA_POG_BLOCK);
@@ -594,9 +594,9 @@ public class ModBlocks {
         event.registerBlockEntityRenderer(DUNGEON_PEDESTAL_TILE_ENTITY_BLOCK_ENTITY_TYPE, DungeonPedestalRenderer::new);
         event.registerBlockEntityRenderer(DECO_GRID_GATEWAY_TILE_ENTITY_BLOCK_ENTITY_TYPE, DecoGridGatewayRenderer::new);
         event.registerBlockEntityRenderer(BREWING_ALTAR_TILE_ENTITY_BLOCK_ENTITY_TYPE, BrewingAltarRenderer::new);
-        event.registerBlockEntityRenderer(PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY, ChallengeControllerRenderer::new);
+// VH 4.3 disabled:         event.registerBlockEntityRenderer(PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY, ChallengeControllerRenderer::new);
         event.registerBlockEntityRenderer(TEMPLE_CONTROLLER_TILE_ENTITY, TempleControllerRenderer::new);
-        event.registerBlockEntityRenderer(PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY, ProtectVillagerControllerProxyRenderer::new);
+// VH 4.3 disabled:         event.registerBlockEntityRenderer(PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY, ProtectVillagerControllerProxyRenderer::new);
         event.registerBlockEntityRenderer(TEMPLE_CONTROLLER_PROXY_TILE_ENTITY, TempleControllerProxyRenderer::new);
     }
 
@@ -621,11 +621,11 @@ public class ModBlocks {
         return IDONA_SAND_TILE_ENTITY_BLOCK_ENTITY_TYPE;
     }
 
-    public static final BlockEntityType<ProtectVillagerControllerTileEntity> PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY =
-            BlockEntityType.Builder.of(ProtectVillagerControllerTileEntity::new, PROTECT_VILLAGER_CONTROLLER).build(null);
+// VH 4.3 disabled:     public static final BlockEntityType<ProtectVillagerControllerTileEntity> PROTECT_VILLAGER_CONTROLLER_TILE_ENTITY =
+// VH 4.3 disabled:             BlockEntityType.Builder.of(ProtectVillagerControllerTileEntity::new, PROTECT_VILLAGER_CONTROLLER).build(null);
 
-    public static final BlockEntityType<ProtectVillagerControllerProxyBlockEntity> PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY =
-            BlockEntityType.Builder.of(ProtectVillagerControllerProxyBlockEntity::new, PROTECT_VILLAGER_CONTROLLER_PROXY).build(null);
+// VH 4.3 disabled:     public static final BlockEntityType<ProtectVillagerControllerProxyBlockEntity> PROTECT_VILLAGER_CONTROLLER_PROXY_TILE_ENTITY =
+// VH 4.3 disabled:             BlockEntityType.Builder.of(ProtectVillagerControllerProxyBlockEntity::new, PROTECT_VILLAGER_CONTROLLER_PROXY).build(null);
 
 
     public static final BlockEntityType<TempleControllerTileEntity> TEMPLE_CONTROLLER_TILE_ENTITY =

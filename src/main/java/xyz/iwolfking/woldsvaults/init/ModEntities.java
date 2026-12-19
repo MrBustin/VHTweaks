@@ -33,7 +33,7 @@ import java.util.function.Supplier;
 public class ModEntities {
     private static final Map<EntityType<? extends LivingEntity>, Supplier<AttributeSupplier.Builder>> ATTRIBUTE_BUILDERS = new HashMap<>();
     public static EntityType<WoldBoss> WOLD;
-    public static EntityType<ProtectVillagerEntity> PROTECT_VILLAGER;
+// VH 4.3 disabled:     public static EntityType<ProtectVillagerEntity> PROTECT_VILLAGER;
     public static EntityType<VaultNecromancer> VAULT_NECROMANCER;
     public static EntityType<GreenGhost> GREEN_GHOST;
     public static EntityType<BlueGhost> BLUE_GHOST;
@@ -73,10 +73,10 @@ public class ModEntities {
 
 
     public static void register(RegistryEvent.Register<EntityType<?>> event) {
-        PROTECT_VILLAGER = registerLivingWV("protect_villager", EntityType.Builder.of(ProtectVillagerEntity::new, MobCategory.MISC)
-                .sized(0.6F, 1.95F)
-                .clientTrackingRange(10)
-                .setCustomClientFactory((spawnEntity, level) -> new ProtectVillagerEntity(PROTECT_VILLAGER, level)), Villager::createAttributes, event);
+// VH 4.3 disabled:         PROTECT_VILLAGER = registerLivingWV("protect_villager", EntityType.Builder.of(ProtectVillagerEntity::new, MobCategory.MISC)
+// VH 4.3 disabled:                 .sized(0.6F, 1.95F)
+// VH 4.3 disabled:                 .clientTrackingRange(10)
+// VH 4.3 disabled:                 .setCustomClientFactory((spawnEntity, level) -> new ProtectVillagerEntity(PROTECT_VILLAGER, level)), Villager::createAttributes, event);
         WOLD = registerLivingWV("wold", EntityType.Builder.of(WoldBoss::new, MobCategory.MONSTER)
                 .sized(1.2F, 3.9F), Zombie::createAttributes, event);
         VAULT_NECROMANCER = registerLivingWV("vault_necromancer", EntityType.Builder.of(VaultNecromancer::new, MobCategory.MONSTER)

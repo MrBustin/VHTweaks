@@ -136,12 +136,6 @@ public class ModGearAttributes {
             ModGearAttributeReaders.booleanReader("Hemorrhaging", HemorrhagedEffect.COLOR),
             VaultGearAttributeComparator.booleanComparator());
 
-    public static final VaultGearAttribute<Boolean> MAGNET_ENDERGIZED = attr("endergized",
-            VaultGearAttributeType.booleanType(),
-            ModGearAttributeGenerators.booleanFlag(),
-            ModGearAttributeReaders.booleanReader("Endergized", 46276),
-            VaultGearAttributeComparator.booleanComparator());
-
     public static final VaultGearAttribute<Float> REAVING_DAMAGE = attr("reaving_damage",
             VaultGearAttributeType.floatType(),
             (ConfigurableAttributeGenerator<Float, ?>)ModGearAttributeGenerators.floatRange(),
@@ -313,7 +307,6 @@ public class ModGearAttributes {
                       registry.register(THORNS_ADAPTATION);
                       registry.register(AP_SCALING_DAMAGE);
                       registry.register(UNIQUE_EFFECT);
-                      registry.register(MAGNET_ENDERGIZED);
                       registry.register(DISCHARGE);
                       registry.register(COIN_DOUBLE_CHANCE);
                       registry.register(HEMORRHAGING);

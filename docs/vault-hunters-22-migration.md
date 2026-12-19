@@ -1,5 +1,7 @@
 # Vault Hunters 4 migration and in-game checklist
 
+For the current 4.3 port, disabled features and test steps, see the [VH 4.3 migration log](vault-hunters-43-migration.md). The results below describe the earlier migration.
+
 ## Target versions
 
 - Minecraft 1.18.2, Forge 40.3.11, Java 17.

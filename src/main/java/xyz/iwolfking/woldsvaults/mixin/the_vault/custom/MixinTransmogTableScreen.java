@@ -50,12 +50,19 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
 
 
 
+    @org.spongepowered.asm.mixin.Unique
+    private static java.lang.reflect.Field woldsvaults$filterField() throws NoSuchFieldException {
+        java.lang.reflect.Field field = TransmogTableScreen.class.getDeclaredField("filter");
+        field.setAccessible(true);
+        return field;
+    }
+
     // if current filter is null => show mythic
     @Inject(method = "refreshTabs", at = @At("TAIL"))
     private void addMythicTab(CallbackInfo ci){
         boolean mythicSelected = false;
         try {
-            mythicSelected = this.getClass().getDeclaredField("filter").get(null) == null; // is null
+            mythicSelected = woldsvaults$filterField().get(null) == null; // is null
         } catch (NoSuchFieldException | IllegalAccessException e) {
             e.printStackTrace();
         }
@@ -79,7 +86,7 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
                         new TextureAtlasElement<>(Spatials.positionXYZ(6, !mythicSelected ? 3 : 9 , 4), icon),
                         () -> {
                             try {
-                                this.getClass().getDeclaredField("filter").set(null, null); // set null
+                                woldsvaults$filterField().set(null, null); // set null
                             } catch (NoSuchFieldException | IllegalAccessException e) {
                                 e.printStackTrace();
                             }
@@ -91,7 +98,7 @@ public abstract class MixinTransmogTableScreen extends AbstractElementContainerS
 
 
 
-    @Inject(method = "lambda$new$6", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "lambda$new$5", at = @At("HEAD"), cancellable = true)
     private static void addMythicTabTooltip(@Coerce Object active, Item item, ResourceLocation rl, CallbackInfoReturnable<Boolean> cir) {
         boolean mythicSelected = active == null; // is null
         if (mythicSelected) {

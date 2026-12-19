@@ -7,7 +7,7 @@ import iskallia.vault.core.data.serializable.ISerializable;
 import iskallia.vault.core.vault.challenge.base.ChallengeSpawner;
 import iskallia.vault.core.world.data.entity.PartialEntity;
 import iskallia.vault.core.world.storage.BlockCuboid;
-import iskallia.vault.entity.boss.MobSpawningUtils;
+import iskallia.vault.core.vault.wave.SpawnPlacement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -96,7 +96,7 @@ public class TempleSpawner extends ChallengeSpawner {
 
                     if (spawnPos == null && this.manager != null && this.manager.getZone() != null) {
                         BlockCuboid zone = this.manager.getZone().offset(controllerPos);
-                        spawnPos = MobSpawningUtils.getRandomSpawnPos(world, type, zone, true);
+                        spawnPos = SpawnPlacement.cuboidSpot(world, type, zone, true);
                     }
 
                     if (spawnPos == null) {

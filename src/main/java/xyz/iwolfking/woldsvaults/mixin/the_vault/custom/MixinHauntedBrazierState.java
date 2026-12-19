@@ -6,10 +6,21 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import xyz.iwolfking.woldsvaults.api.util.HauntedBrazierState;
 
 @Mixin(value = MonolithTileEntity.class, remap = false)
 public abstract class MixinHauntedBrazierState {
+    // Keep the native focus/animation state active for legacy haunted modifier cards.
+    @Inject(method = "offersHoverCard", at = @At("RETURN"), cancellable = true)
+    private void offerLegacyHauntedCard(CallbackInfoReturnable<Boolean> cir) {
+        MonolithTileEntity tile = (MonolithTileEntity) (Object) this;
+        if (!cir.getReturnValue() && tile.getBlessing().isEmpty()
+                && tile.getTileData().contains(HauntedBrazierState.KEY)) {
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "load", at = @At("TAIL"), remap = true)
     private void readLegacyState(CompoundTag nbt, CallbackInfo ci) {
         CompoundTag data = ((MonolithTileEntity) (Object) this).getTileData();

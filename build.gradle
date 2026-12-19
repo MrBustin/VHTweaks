@@ -198,7 +198,7 @@ dependencies {
     compileOnly "net.luckperms:api:5.5"
 
     // Vault Hunters Core Mods
-    implementation fg.deobf("curse.maven:vault-hunters-official-mod-458203:9761351") //4.1
+    implementation fg.deobf("curse.maven:vault-hunters-official-mod-458203:10202754") //4.3
     implementation fg.deobf("curse.maven:vault-hunters-api-1118899:10224959") //6.1.1
     implementation fg.deobf("curse.maven:geckolib-388172:4181370")
     implementation fg.deobf("curse.maven:sophisticated-backpacks-422301:5654080")
@@ -273,3 +273,4 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 apply from: 'applesilicon.gradle'
+apply from: 'gradle/vhapi-43-compat.gradle'

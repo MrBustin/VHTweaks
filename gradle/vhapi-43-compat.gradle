@@ -1,0 +1,77 @@
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
+
+// These 6.1.1 mixins target pre-4.3 APIs. Preserve their class files but disable
+// their registrations; maintained replacements live in VHTweaks' vhapi mixins.
+// Removed Void Crucible and legacy card-deck fields are also retired. See the migration log.
+def apiCoordinate = 'curse.maven:vault-hunters-api-1118899:10224959'
+def retiredMixins = [
+        'custom.MixinTransmogTableBlock',
+        'custom.MixinVaultRecyclerTileEntity',
+        'custom.MixinVaultAltarIngredientsConfig',
+        'patches.MixinVoidCrucibleCustomItemConfigPatches',
+        'accessors.CardDeckConfigEntryAccessor'
+]
+def patchJar = { File source, File destination ->
+    destination.parentFile.mkdirs()
+    int patched = 0
+    new ZipInputStream(new BufferedInputStream(new FileInputStream(source))).withCloseable { input ->
+        new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(destination))).withCloseable { output ->
+            ZipEntry entry
+            while ((entry = input.nextEntry) != null) {
+                byte[] bytes = input.readAllBytes()
+                if (entry.name == 'vhapi.mixins.json') {
+                    def config = new groovy.json.JsonSlurper().parseText(new String(bytes, java.nio.charset.StandardCharsets.UTF_8))
+                    retiredMixins.each { name ->
+                        if (config.mixins.count(name) != 1) {
+                            throw new GradleException("Expected one VHAPI registration for ${name}; review the 4.3 bridge")
+                        }
+                        config.mixins.remove(name)
+                    }
+                    bytes = (groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(config)) + '\n').getBytes(java.nio.charset.StandardCharsets.UTF_8)
+                    patched++
+                }
+                def copied = new ZipEntry(entry.name)
+                copied.time = entry.time
+                output.putNextEntry(copied)
+                output.write(bytes)
+                output.closeEntry()
+            }
+        }
+    }
+    if (patched != 1) throw new GradleException("Expected one VHAPI mixin configuration, found ${patched}")
+}
+
+configurations.create('vhapi43Original') { transitive = false }
+dependencies.add('vhapi43Original', apiCoordinate)
+
+def patchedApi = layout.buildDirectory.file('libs/vhapi-6.1.1-vh43-compat.jar')
+def patchApi = tasks.register('patchVhApiFor43') {
+    group = 'build'
+    description = 'Builds the VHAPI 6.1.1 companion jar required by Vault Hunters 4.3.'
+    inputs.files(configurations.vhapi43Original)
+    inputs.file('gradle/vhapi-43-compat.gradle')
+    outputs.file(patchedApi)
+    doLast { patchJar(configurations.vhapi43Original.singleFile, patchedApi.get().asFile) }
+}
+tasks.named('assemble').configure { dependsOn(patchApi) }
+
+// Dev runs need the mapped variant of the same patch. Keep Gradle's dependency
+// caches untouched and use a separate output; compilation still uses the pinned API.
+def mappedApi = configurations.runtimeClasspath.filter {
+    it.name.startsWith('vault-hunters-api-1118899-10224959') && it.name.endsWith('.jar')
+}
+def mappedOutput = layout.buildDirectory.file('vhapi-43-compat/vhapi-6.1.1-vh43-mapped.jar')
+def patchMappedApi = tasks.register('patchMappedVhApiFor43') {
+    inputs.files(mappedApi)
+    inputs.file('gradle/vhapi-43-compat.gradle')
+    outputs.file(mappedOutput)
+    doLast { patchJar(mappedApi.singleFile, mappedOutput.get().asFile) }
+}
+sourceSets.main.runtimeClasspath = sourceSets.main.runtimeClasspath.filter {
+    !it.name.startsWith('vault-hunters-api-1118899-10224959')
+} + files(mappedOutput).builtBy(patchMappedApi)
+tasks.matching { it.name.startsWith('prepareRun') || it.name.startsWith('prepareRuns') }.configureEach {
+    dependsOn(patchMappedApi)
+}

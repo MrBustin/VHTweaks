@@ -3,6 +3,7 @@ package xyz.iwolfking.woldsvaults.modifiers.vault;
 import com.google.gson.annotations.Expose;
 import iskallia.vault.core.event.CommonEvents;
 import iskallia.vault.core.vault.Vault;
+import iskallia.vault.core.vault.Modifiers;
 import iskallia.vault.core.vault.modifier.spi.ModifierContext;
 import iskallia.vault.core.vault.modifier.spi.VaultModifier;
 import iskallia.vault.core.world.storage.VirtualWorld;
@@ -47,7 +48,9 @@ public class MythicalModifier extends VaultModifier<MythicalModifier.Properties>
             }
 
             List<ModifierContext> applicableContexts = vault.get(Vault.MODIFIERS)
-                    .getContexts(this)
+                    .getEntriesOf(this).stream()
+                    .filter(entry -> !entry.hasExpired())
+                    .map(Modifiers.Entry::getContext)
                     .filter(modifierContext -> !modifierContext.hasTarget()
                             || modifierContext.getTarget().equals(data.getPlayer().getUUID()))
                     .toList();

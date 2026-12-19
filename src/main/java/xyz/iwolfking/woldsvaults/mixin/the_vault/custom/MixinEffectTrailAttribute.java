@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -26,8 +27,12 @@ import java.util.Optional;
 @Mixin(value = EffectTrialAttribute.class, remap = false)
 public class MixinEffectTrailAttribute {
 
+    @Shadow
+    private static boolean claimTrailMark(ServerPlayer player, int durationTicks) { throw new AssertionError(); }
+
     @Inject(method = "playerTick", at = @At("HEAD"), cancellable = true)
     private static void poisonTrailOverride(TickEvent.PlayerTickEvent event, CallbackInfo ci) {
+        if (event.phase != TickEvent.Phase.END) return;
         Player player = event.player;
 
         if (player.level.isClientSide) return;
@@ -59,6 +64,10 @@ public class MixinEffectTrailAttribute {
 
         if (poisonDuration <= 0) return; // no poison trail -> let vanilla chilled run
 
+        // Share VH 4.3's trail spacing so standing still cannot create a cloud every tick.
+        ci.cancel();
+        if (!claimTrailMark(serverPlayer, poisonDuration)) return;
+
         BlockPos pos = serverPlayer.blockPosition();
         EffectCloudEntity entity = new EffectCloudEntity(
                 serverPlayer.level,
@@ -67,7 +76,7 @@ public class MixinEffectTrailAttribute {
                 pos.getZ() + 0.5D
         );
 
-        entity.addEffect(new MobEffectInstance(ModEffects.POISON_OVERRIDE, poisonDuration, 0, true, true, true));
+        entity.addEffect(new MobEffectInstance(ModEffects.POISON, poisonDuration, 0, true, true, true));
         entity.setRadius(0.75F);
         entity.setRadiusOnUse(-0.5F);
         entity.setDuration(poisonDuration);

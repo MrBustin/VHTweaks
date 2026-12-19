@@ -2,10 +2,10 @@ package xyz.iwolfking.woldsvaults.items;
 
 import com.github.alexthe666.alexsmobs.misc.AMSoundRegistry;
 import iskallia.vault.altar.AltarInfusionRecipe;
+import iskallia.vault.altar.AltarRecipeKind;
 import iskallia.vault.block.entity.VaultAltarTileEntity;
 import iskallia.vault.item.BasicItem;
 import iskallia.vault.world.data.PlayerVaultAltarData;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,9 +33,12 @@ public class AltarResetItem extends BasicItem {
             return InteractionResult.PASS;
         }
         BlockEntity clickedBLock = level.getBlockEntity(context.getClickedPos());
-        if(clickedBLock instanceof VaultAltarTileEntity altar && stackInHand.getItem() instanceof AltarResetItem item) {
+        if(clickedBLock instanceof VaultAltarTileEntity altar
+                && context.getPlayer() instanceof ServerPlayer player
+                && player.getUUID().equals(altar.getOwner())
+                && stackInHand.getItem() instanceof AltarResetItem) {
             if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.ACCEPTING)) {
-                if(AltarResetItem.resetAltar((ServerPlayer) context.getPlayer())) {
+                if(AltarResetItem.resetAltar(player)) {
                     stackInHand.shrink(1);
                     level.playSound(null, context.getClickedPos(), AMSoundRegistry.COSMAW_IDLE, SoundSource.PLAYERS, 1.0F, 1.0F);
                     return InteractionResult.CONSUME;
@@ -51,58 +54,48 @@ public class AltarResetItem extends BasicItem {
     public static boolean resetAltar(ServerPlayer player) {
         ServerLevel level = player.getLevel();
         PlayerVaultAltarData data = PlayerVaultAltarData.get(level);
-        List<BlockPos> altars = data.getAltars(player.getUUID());
-        altars.stream().filter((pos) -> {
-           return level.isLoaded(pos);
-        }).map((pos) -> {
-            return player.getLevel().getBlockEntity(pos);
-        }).filter((te) -> {
-            return te instanceof VaultAltarTileEntity;
-        }).map((te) -> {
-            return (VaultAltarTileEntity)te;
-        }).filter((altar) -> {
-            return altar.getAltarState() == VaultAltarTileEntity.AltarState.ACCEPTING;
-        }).forEach((altar) -> {
-            // ((VaultAltarTileEntityInterface)altar).invokeResetAltar(level);
-        });
-        data.removeRecipe(player.getUUID());
-        regenerateAltars(altars, player);
+        List<VaultAltarTileEntity> altars = data.getAltars(player.getUUID()).stream()
+                .filter(level::isLoaded)
+                .map(level::getBlockEntity)
+                .filter(VaultAltarTileEntity.class::isInstance)
+                .map(VaultAltarTileEntity.class::cast)
+                .filter(altar -> player.getUUID().equals(altar.getOwner()))
+                .toList();
+        if (altars.stream().anyMatch(altar -> altar.getAltarState() == VaultAltarTileEntity.AltarState.INFUSING)) {
+            return false;
+        }
+        List<VaultAltarTileEntity> accepting = altars.stream()
+                .filter(altar -> altar.getAltarState() == VaultAltarTileEntity.AltarState.ACCEPTING)
+                .toList();
+        if (accepting.isEmpty()) return false;
+
+        // Reset every participating recipe before generating any shared replacement.
+        accepting.forEach(altar -> ((VaultAltarTileEntityAccessor) altar).invokeResetAltar(level));
+        for (VaultAltarTileEntity altar : accepting) {
+            AltarInfusionRecipe recipe = AltarRecipeKind.of(altar.getInput())
+                    .getOrCreateRecipe(data, player, altar.getBlockPos(), altar.getInput());
+            altar.setRecipe(recipe);
+            // VH 4.3: sendUpdates now drives VaultAltarDisplayState.
+            // ((VaultAltarTileEntityAccessor) altar).invokeUpdateDisplayedIndex(recipe);
+            altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
+            altar.sendUpdates();
+        }
         return true;
     }
 
-    private static void regenerateAltar(VaultAltarTileEntity altar, ServerPlayer player, AltarInfusionRecipe recipe) {
-        PlayerVaultAltarData altarData = PlayerVaultAltarData.get(player.getLevel());
-        if(altar.getOwner().equals(player.getUUID())) {
-            if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.IDLE)) {
-                altar.setRecipe(recipe);
-                ((VaultAltarTileEntityAccessor)altar).invokeUpdateDisplayedIndex(recipe);
-                altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
-                altar.sendUpdates();
-            }
-        }
-    }
-
-
-    private static void regenerateAltars(List<BlockPos> altars, ServerPlayer player) {
-        PlayerVaultAltarData altarData = PlayerVaultAltarData.get(player.getLevel());
-        altars.forEach(blockPos -> {
-            if(player.getLevel().isLoaded(blockPos) && player.getLevel().getBlockEntity(blockPos) instanceof VaultAltarTileEntity altar) {
-                if(altar.getOwner().equals(player.getUUID())) {
-                    if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.ACCEPTING)) {
-                        ((VaultAltarTileEntityAccessor)altar).invokeResetAltar(player.getLevel());
-                        AltarInfusionRecipe recipe = altarData.getRecipe(player, blockPos);
-                        altar.setRecipe(recipe);
-                        ((VaultAltarTileEntityAccessor)altar).invokeUpdateDisplayedIndex(recipe);
-                        altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
-                        altar.sendUpdates();
-                    }
-                    else if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.IDLE)) {
-                        ((VaultAltarTileEntityAccessor)altar).invokeResetAltar(player.getLevel());
-                    }
-                }
-            }
-        });
-    }
-
-
+    // VH 4.3: unused single-altar helper retained; recipe kinds are handled above.
+//     private static void regenerateAltar(VaultAltarTileEntity altar, ServerPlayer player, AltarInfusionRecipe recipe) {
+//         PlayerVaultAltarData altarData = PlayerVaultAltarData.get(player.getLevel());
+//         if(altar.getOwner().equals(player.getUUID())) {
+//             if(altar.getAltarState().equals(VaultAltarTileEntity.AltarState.IDLE)) {
+//                 altar.setRecipe(recipe);
+//                 // VH 4.3: sendUpdates synchronizes the recipe to VaultAltarDisplayState.
+//                 // ((VaultAltarTileEntityAccessor)altar).invokeUpdateDisplayedIndex(recipe);
+//                 altar.setAltarState(VaultAltarTileEntity.AltarState.ACCEPTING);
+//                 altar.sendUpdates();
+//             }
+//         }
+//     }
+//
+//
 }

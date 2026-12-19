@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import iskallia.vault.block.entity.GreedMatrixTileEntity;
 import iskallia.vault.block.entity.MonolithTileEntity;
 import iskallia.vault.block.render.BlockHoverText;
+import iskallia.vault.block.render.HoverTextProfiles;
 import iskallia.vault.block.render.MonolithRenderer;
 import iskallia.vault.core.vault.modifier.registry.VaultModifierRegistry;
 import net.minecraft.ChatFormatting;
@@ -33,6 +34,7 @@ public abstract class MixinHauntedBrazierRenderer {
             lines.add(modifier.getChatDisplayNameComponent(count));
             lines.add(new TextComponent(modifier.getDisplayDescriptionFormatted(count)).withStyle(ChatFormatting.GRAY));
         }));
-        BlockHoverText.drawCard(pose, buffer, 1.6, 1.0F, lines, null, null);
+        BlockHoverText.drawCard(pose, buffer, tile.getHoverText(), HoverTextProfiles.BRAZIER,
+                tile.getBlockPos(), 1.6, partialTicks, lines.stream().map(BlockHoverText.Line::line).toList());
     }
 }

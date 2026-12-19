@@ -1,6 +1,8 @@
 package xyz.iwolfking.woldsvaults;
 
 import com.mojang.logging.LogUtils;
+import iskallia.vault.core.event.CommonEvents;
+import iskallia.vault.core.event.common.ConfigLoadEvent;
 import iskallia.vault.core.vault.VaultRegistry;
 import iskallia.vault.item.gear.VaultArmorItem;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -40,7 +42,7 @@ import xyz.iwolfking.woldsvaults.blocks.renderers.StatueCauldronRenderer;
 import xyz.iwolfking.woldsvaults.configs.ServerConfigs;
 import xyz.iwolfking.woldsvaults.configs.core.WoldsVaultsConfig;
 import xyz.iwolfking.woldsvaults.core.AddonLoader;
-import xyz.iwolfking.woldsvaults.core.vault.challenge.protectvillager.ProtectVillagerChallengeManager;
+// VH 4.3 disabled: import xyz.iwolfking.woldsvaults.core.vault.challenge.protectvillager.ProtectVillagerChallengeManager;
 import xyz.iwolfking.woldsvaults.api.util.DelayedExecutionHelper;
 import xyz.iwolfking.woldsvaults.client.overworld.OverworldVaultCompassHandler;
 import xyz.iwolfking.woldsvaults.client.overworld.OverworldVaultKeybinds;
@@ -77,7 +79,15 @@ public class WoldsVaults {
     public static final String MOD_ID = "woldsvaults";
 
     public WoldsVaults() {
-        ProtectVillagerChallengeManager.registerAdapter();
+        // Register before common setup so both the initial load and reloadcfg use the stable addon event.
+        CommonEvents.CONFIG_LOAD.at(ConfigLoadEvent.Phase.POST).of(ConfigLoadEvent.Group.CONFIGS)
+                .register(this, data -> {
+                    xyz.iwolfking.woldsvaults.configs.Configs.registerCustomConfigs();
+                    LOGGER.info("Successfully loaded custom Vault Configs");
+                    xyz.iwolfking.woldsvaults.configs.overworld.VaultConfigRegistry.registerCustomConfigs();
+                    LOGGER.info("Successfully loaded custom OverworldVaults Vault Configs");
+                });
+// VH 4.3 disabled:         ProtectVillagerChallengeManager.registerAdapter();
         xyz.iwolfking.woldsvaults.core.vault.challenge.temple.TempleChallengeManager.registerAdapter();
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, WoldsVaultsConfig.COMMON_SPEC, "woldsvaults-common.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, ServerConfigs.SPEC, "woldsvaults-server.toml");

@@ -1,5 +1,7 @@
 # Protect Villager rewards
 
+**Suspended for VH 4.3:** the implementation and registrations are commented out. These notes are retained for restoration; see the [migration log](vault-hunters-43-migration.md).
+
 The controller accepts `floatingItemActions`, a list using VH's standard challenge
 action format. These actions are added to each of the four initial reward choices,
 resolved when the player chooses a reward, and doubled along with that reward by

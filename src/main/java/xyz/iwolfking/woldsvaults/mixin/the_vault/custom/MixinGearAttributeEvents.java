@@ -82,17 +82,18 @@ public class MixinGearAttributeEvents {
         return false;
     }
 
-    /**
-     * @author aida
-     * @reason add activeflag checks to cleave
-     */
-    @Inject(method = "triggerAoEAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;", shift = At.Shift.AFTER), cancellable = true, remap = true)
-    private static void triggerAoEAttack(LivingHurtEvent event, CallbackInfo ci) {
-        if(ActiveFlags.IS_SMITE_ATTACKING.isSet() && !ActiveFlags.IS_SMITE_BASE_ATTACKING.isSet())
-            ci.cancel();
-    }
-
-
+    // VH 4.3: legacy triggerAoEAttack is removed; CleaveSweep/lucky-hit owns cleave now.
+//     /**
+//      * @author aida
+//      * @reason add activeflag checks to cleave
+//      */
+//     @Inject(method = "triggerAoEAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;", shift = At.Shift.AFTER), cancellable = true, remap = true)
+//     private static void triggerAoEAttack(LivingHurtEvent event, CallbackInfo ci) {
+//         if(ActiveFlags.IS_SMITE_ATTACKING.isSet() && !ActiveFlags.IS_SMITE_BASE_ATTACKING.isSet())
+//             ci.cancel();
+//     }
+//
+//
     /**
      * @author aida
      * @reason chain falloff reduction stat

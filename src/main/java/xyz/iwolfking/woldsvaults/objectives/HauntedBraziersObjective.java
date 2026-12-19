@@ -29,6 +29,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import xyz.iwolfking.woldsvaults.api.util.ObjectiveHelper;
 import xyz.iwolfking.woldsvaults.objectives.haunted_braziers.HauntedBrazierHold;
+import iskallia.vault.core.vault.objective.brazier.BrazierWaves;
 
 import java.util.Optional;
 
@@ -102,8 +103,10 @@ public class HauntedBraziersObjective extends MonolithObjective {
 
         CommonEvents.MONOLITH_UPDATE.register(this, data -> {
             if (data.getWorld() == world) {
+                MonolithTileEntity tile = data.getEntity();
+                // VH 4.3 stages fallback waves on the tile, including mobs still rising after the hold ends.
+                BrazierWaves.tickWave(world, vault, tile, data.getPos());
                 if (data.getState().getValue(MonolithBlock.STATE) == MonolithBlock.State.EXTINGUISHED) {
-                    MonolithTileEntity tile = data.getEntity();
                     if (tile.isHolding()) {
                         HauntedBrazierHold.tick(world, vault, this, tile, data.getPos());
                     } else if (tile.getBlessing().isEmpty()
