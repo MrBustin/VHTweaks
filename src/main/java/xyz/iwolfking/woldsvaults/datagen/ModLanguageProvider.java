@@ -209,8 +209,8 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModBlocks.DECO_VELARA_ALTAR_BLOCK, "God Altar (Velara - Decorative)");
         add(ModBlocks.DECO_WENDARR_ALTAR_BLOCK, "God Altar (Wendarr - Decorative)");
         add(ModBlocks.DECO_TENOS_ALTAR_BLOCK, "God Altar (Tenos - Decorative)");
-        add(ModBlocks.PROTECT_VILLAGER_CONTROLLER, "Protect The Villager Controller");
-        add(ModBlocks.PROTECT_VILLAGER_CONTROLLER_PROXY, "Protect The Villager Proxy");
+        // add(ModBlocks.PROTECT_VILLAGER_CONTROLLER, "Protect The Villager Controller");
+        // add(ModBlocks.PROTECT_VILLAGER_CONTROLLER_PROXY, "Protect The Villager Proxy");
 
         add("container.vault.power", "Powers");
 
