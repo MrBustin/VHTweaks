@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = VaultPortalBlock.class, remap = false)
+@Mixin(value = VaultPortalBlock.class)
 public class VaultPortalBlockMixin {
     @Unique private static final ResourceLocation BEGINNERS_INSURANCE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_insurance");
     @Unique private static final ResourceLocation BEGINNERS_GRACE_ID = ResourceLocation.fromNamespaceAndPath("the_vault", "beginners_grace");
