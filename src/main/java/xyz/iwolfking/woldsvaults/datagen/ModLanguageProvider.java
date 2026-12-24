@@ -255,7 +255,6 @@ public class ModLanguageProvider extends LanguageProvider {
         add(ModItems.CRYSTAL_SEAL_DOOMSAYER, "Seal of the Doomsayer");
         add(ModItems.CRYSTAL_SEAL_SPIRITS, "Seal of the Exorcist");
         add(ModItems.CRYSTAL_SEAL_ENCHANTER, "Seal of the Enchanter");
-        add(ModItems.CRYSTAL_SEAL_TITAN, "Seal of the Titan");
         add(ModItems.PLUSHIE, "Vault Plushie");
         add(ModItems.LOOT_SACK, "Vault Sack");
         add(ModItems.RANG, "Vaultarang");

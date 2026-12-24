@@ -39,7 +39,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         simpleItem(ModItems.CRYSTAL_SEAL_ENCHANTER);
         simpleItem(ModItems.CRYSTAL_SEAL_DOOMSAYER);
         simpleItem(ModItems.CRYSTAL_SEAL_SPIRITS);
-        simpleItem(ModItems.CRYSTAL_SEAL_TITAN);
         simpleItem(ModItems.CRYSTAL_SEAL_ALCHEMY);
         simpleItem(ModItems.CRYSTAL_SEAL_UNHINGED);
         simpleItem(ModItems.ECCENTRIC_FOCUS);

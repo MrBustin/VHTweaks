@@ -216,7 +216,8 @@
     "vault_gecko_compat.MixinModDynamicModels",
     "vault_gecko_compat.MixinVaultArmorItem",
     "vault_gecko_compat.MixinVaultArmorRenderProperties",
-    "vault_gecko_compat.MixinVaultGearItem"
+    "vault_gecko_compat.MixinVaultGearItem",
+    "vhapi.MixinVHAPIJeiPlugin"
   ],
   "injectors": {
     "defaultRequire": 1

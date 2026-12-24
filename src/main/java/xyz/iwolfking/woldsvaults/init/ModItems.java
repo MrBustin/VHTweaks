@@ -41,7 +41,6 @@ public class ModItems {
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_SPIRITS;
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_ENCHANTER;
 
-    public static ItemVaultCrystalSeal CRYSTAL_SEAL_TITAN;
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_DOOMSAYER;
     public static ItemVaultCrystalSeal CRYSTAL_SEAL_ZEALOT;
     public static VaultBattleStaffItem BATTLESTAFF;
@@ -212,7 +211,6 @@ public class ModItems {
         CRYSTAL_SEAL_ALCHEMY = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_alchemy"));
         CRYSTAL_SEAL_SPIRITS = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_spirits"));
         CRYSTAL_SEAL_ENCHANTER = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_enchanter"));
-        CRYSTAL_SEAL_TITAN = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_titan"));
         CRYSTAL_SEAL_DOOMSAYER = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_doomsayer"));
         CRYSTAL_SEAL_ZEALOT = new ItemVaultCrystalSeal(WoldsVaults.id("crystal_seal_zealot"));
         BATTLESTAFF =  new VaultBattleStaffItem(VaultMod.id("battlestaff"), (new Item.Properties()).tab(GEAR_GROUP).stacksTo(1));
@@ -360,7 +358,6 @@ public class ModItems {
         registry.register(CRYSTAL_SEAL_ALCHEMY);
         registry.register(CRYSTAL_SEAL_SPIRITS);
         registry.register(CRYSTAL_SEAL_ENCHANTER);
-        registry.register(CRYSTAL_SEAL_TITAN);
         registry.register(CRYSTAL_SEAL_DOOMSAYER);
         registry.register(BATTLESTAFF);
         registry.register(TRIDENT);
