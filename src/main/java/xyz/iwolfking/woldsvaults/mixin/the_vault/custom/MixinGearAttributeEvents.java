@@ -4,10 +4,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import iskallia.vault.core.event.CommonEvents;
 import iskallia.vault.core.event.common.EntityDamageBlockEvent;
 import iskallia.vault.core.event.common.EntityStunnedEvent;
-import iskallia.vault.event.ActiveFlags;
 import iskallia.vault.event.GearAttributeEvents;
 import iskallia.vault.gear.attribute.type.VaultGearAttributeTypeMerger;
-import iskallia.vault.init.ModGearAttributes;
 import iskallia.vault.snapshot.AttributeSnapshot;
 import iskallia.vault.snapshot.AttributeSnapshotHelper;
 import iskallia.vault.util.EffectInstances;
@@ -23,9 +21,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -37,7 +33,6 @@ import xyz.iwolfking.woldsvaults.init.ModEffects;
 import xyz.iwolfking.woldsvaults.init.ModSounds;
 import xyz.iwolfking.woldsvaults.mixin.LivingEntityAccessor;
 import xyz.iwolfking.woldsvaults.talent.VoltaicDistanceTalent;
-
 
 @Mixin (value = GearAttributeEvents.class, remap = false)
 public class MixinGearAttributeEvents {
@@ -82,18 +77,6 @@ public class MixinGearAttributeEvents {
         return false;
     }
 
-    // VH 4.3: legacy triggerAoEAttack is removed; CleaveSweep/lucky-hit owns cleave now.
-//     /**
-//      * @author aida
-//      * @reason add activeflag checks to cleave
-//      */
-//     @Inject(method = "triggerAoEAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/damagesource/DamageSource;getEntity()Lnet/minecraft/world/entity/Entity;", shift = At.Shift.AFTER), cancellable = true, remap = true)
-//     private static void triggerAoEAttack(LivingHurtEvent event, CallbackInfo ci) {
-//         if(ActiveFlags.IS_SMITE_ATTACKING.isSet() && !ActiveFlags.IS_SMITE_BASE_ATTACKING.isSet())
-//             ci.cancel();
-//     }
-//
-//
     /**
      * @author aida
      * @reason chain falloff reduction stat
