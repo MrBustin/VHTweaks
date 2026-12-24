@@ -85,6 +85,10 @@ public class WoldsVaultsJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(makeLootInfoCategory(guiHelper, INSCRIPTION_BOX, ModItems.INSCRIPTION_BOX));
         registration.addRecipeCategories(makeLootInfoCategory(guiHelper, CATALYST_BOX, ModItems.CATALYST_BOX));
         registration.addRecipeCategories(makeLootInfoCategory(guiHelper, VAULTAR_BOX, ModItems.VAULTAR_BOX));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, VA_ARENA_STATUE, ModBlocks.LOOT_STATUE_ARENA));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, VA_GIFT_STATUE, ModBlocks.LOOT_STATUE_GIFT));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, VA_MEGA_GIFT_STATUE, ModBlocks.LOOT_STATUE_GIFT_MEGA));
+        registration.addRecipeCategories(makeLabeledLootInfoCategory(guiHelper, VA_VAULT_STATUE, ModBlocks.LOOT_STATUE_VAULT));
     }
 
     @Override
