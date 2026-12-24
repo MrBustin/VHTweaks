@@ -1,7 +1,6 @@
 {
     "replace": false,
     "values": [
-        "the_vault:mystery_box",
         "the_vault:material_box",
         "the_vault:pandora_box",
         "woldsvaults:gem_box",
