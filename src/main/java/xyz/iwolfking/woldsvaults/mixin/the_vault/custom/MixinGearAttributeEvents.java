@@ -31,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.iwolfking.woldsvaults.init.ModEffects;
 import xyz.iwolfking.woldsvaults.init.ModSounds;
-import xyz.iwolfking.woldsvaults.mixin.LivingEntityAccessor;
+import xyz.iwolfking.woldsvaults.mixin.accessors.LivingEntityAccessor;
 import xyz.iwolfking.woldsvaults.talent.VoltaicDistanceTalent;
 
 @Mixin (value = GearAttributeEvents.class, remap = false)

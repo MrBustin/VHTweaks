@@ -1,7 +1,7 @@
 package xyz.iwolfking.woldsvaults.init;
 
 import net.minecraft.world.level.GameRules;
-import xyz.iwolfking.woldsvaults.mixin.GameRulesBooleanValueAccessor;
+import xyz.iwolfking.woldsvaults.mixin.accessors.GameRulesBooleanValueAccessor;
 
 public class ModGameRules {
     public static GameRules.Key<GameRules.BooleanValue> NORMALIZED_ENABLED;

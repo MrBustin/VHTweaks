@@ -1,4 +1,4 @@
-package xyz.iwolfking.woldsvaults.mixin;
+package xyz.iwolfking.woldsvaults.mixin.accessors;
 
 import net.minecraft.world.level.GameRules;
 import org.spongepowered.asm.mixin.Mixin;
